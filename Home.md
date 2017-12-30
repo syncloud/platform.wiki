@@ -7,6 +7,7 @@ Here's the list of supported boards and links to image files:
 | [Banana Pi M1](http://www.banana-pi.org/shop.html) | [Download](https://github.com/syncloud/platform/releases/download/17.10.1/syncloud-bananapim1-17.10.1-sam.img.xz) |
 | [Banana Pi M1+](http://www.banana-pi.org/shop.html) | [Download](https://github.com/syncloud/platform/releases/download/17.10.1/syncloud-bananapim1-17.10.1-sam.img.xz) |
 | [Banana Pi M2](http://www.banana-pi.org/shop.html) | [Download](https://github.com/syncloud/platform/releases/download/17.10.1/syncloud-bananapim2-17.10.1-sam.img.xz) |
+| [Banana Pi M3](http://www.banana-pi.org/shop.html) | [Download](https://github.com/syncloud/platform/releases/download/17.10.1/syncloud-bananapim3-17.10.1-sam.img.xz) |
 | [Cubieboard](http://cubieboard.org/buy) | [Download](https://github.com/syncloud/platform/releases/download/17.10.1/syncloud-cubieboard-17.10.1-sam.img.xz) |
 | [Cubieboard 2](http://cubieboard.org/buy) | [Download](https://github.com/syncloud/platform/releases/download/17.10.1/syncloud-cubieboard2-17.10.1-sam.img.xz) |
 | [Cubietruck](http://cubieboard.org/buy) | [Download](https://github.com/syncloud/platform/releases/download/17.10.1/syncloud-cubietruck-17.10.1-sam.img.xz) |

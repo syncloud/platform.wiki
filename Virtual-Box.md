@@ -1,5 +1,9 @@
 1. Install Virtual Box
-2. Create VM based on Debian x64
-3. Enable bridged networking. This will allow VM to be on a separate IP on your network so it can do port mappings and be visible for a phone discovery.
-4. Attach VDI file
+2. Extract vdi file
+3. Create VM based on Debian x64
+4. Use existing virtual hard drive and select extracted vdi file
+5. [Optional] Settings -> Network -> Adapter 1: Attach to "Bridged Adapter"
+
+    This will allow VM to be on a separate IP on your network so it can do port mappings and be visible for a phone discovery.
+
 5. Start

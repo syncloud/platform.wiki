@@ -17,7 +17,7 @@ Here's the list of supported boards and links to image files:
 | [ODROID-C2](http://www.hardkernel.com/main/shop/good_list.php?lang=en) | [Download](https://github.com/syncloud/platform/releases/download/17.10.1/syncloud-odroid-c2-17.10.1-sam.img.xz) |
 | [ODROID-XU3](http://www.hardkernel.com/main/shop/good_list.php?lang=en) | [Download](https://github.com/syncloud/platform/releases/download/17.10.1/syncloud-odroid-xu3and4-17.10.1-sam.img.xz) |
 | [ODROID-XU4](http://www.hardkernel.com/main/shop/good_list.php?lang=en) | [Download](https://github.com/syncloud/platform/releases/download/17.10.1/syncloud-odroid-xu3and4-17.10.1-sam.img.xz) |
-| [Virtual Box](https://www.virtualbox.org/wiki/Downloads) ([instruction](https://github.com/syncloud/platform/wiki/Virtual-Box)) | [Download](http://artifact.syncloud.org/image/syncloud-17.03.vdi.xz) |
+| [Virtual Box](https://www.virtualbox.org/wiki/Downloads) ([instruction](https://github.com/syncloud/platform/wiki/Virtual-Box)) | [Download](https://github.com/syncloud/platform/releases/download/17.10.1/syncloud-vbox-17.10.1-sam.vdi.xz) |
 
 #### Write Image
 Create microSD card (4GB or more) with Syncloud image:

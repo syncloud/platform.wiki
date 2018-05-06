@@ -5,3 +5,11 @@ Ways to activate:
 2. Browser activation is an alternative way by looking up IP of your device on your router page and using it to open this url in your browser: http://[device ip]:81
 
 If none of this works, you need to check network connection or correctness of image.
+
+You will need to run these commands (SSH or  hdmi) and send the output to Syncloud support:
+
+ifconfig
+systemctl status ssh
+systemctl status avahi-daemon
+systemctl status platform.uwsgi-internal
+systemctl status platform.nginx-internal

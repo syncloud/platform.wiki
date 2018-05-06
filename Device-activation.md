@@ -9,7 +9,7 @@ If none of this works, you need to check network connection or correctness of im
 You will need to run these commands (SSH or  hdmi) and send the output to Syncloud support:
 
     ifconfig
-    systemctl status ssh
-    systemctl status avahi-daemon
-    systemctl status platform.uwsgi-internal
-    systemctl status platform.nginx-internal
+    systemctl status ssh -l
+    systemctl status avahi-daemon -l
+    systemctl status platform.uwsgi-internal -l
+    systemctl status platform.nginx-internal -l

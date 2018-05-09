@@ -14,4 +14,5 @@ You will need to run these commands (SSH or  hdmi) and send the output to Synclo
     systemctl status platform.uwsgi-internal -l
     systemctl status platform.nginx-internal -l
     journalctl
+    cat /etc/hosts
     dmesg

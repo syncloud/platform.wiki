@@ -16,3 +16,4 @@ You will need to run these commands (SSH or  hdmi) and send the output to Synclo
     journalctl
     cat /etc/hosts
     dmesg
+    ip route

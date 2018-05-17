@@ -6,14 +6,4 @@ Ways to activate:
 
 If none of this works, you need to check network connection or correctness of image.
 
-You will need to run these commands (SSH or  hdmi) and send the output to Syncloud support:
-
-    ifconfig
-    systemctl status ssh -l
-    systemctl status avahi-daemon -l
-    systemctl status platform.uwsgi-internal -l
-    systemctl status platform.nginx-internal -l
-    journalctl
-    cat /etc/hosts
-    dmesg
-    ip route
+Check #Report Problems

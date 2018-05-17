@@ -6,4 +6,4 @@ Ways to activate:
 
 If none of this works, you need to check network connection or correctness of image.
 
-Check #Report Problems
+Check [Report Problems](https://github.com/syncloud/platform/wiki/Report-problems)

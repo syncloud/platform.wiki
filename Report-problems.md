@@ -14,3 +14,5 @@ You will need to run these commands (SSH or  hdmi) and send the output to Synclo
     cat /etc/hosts
     dmesg
     ip route
+    tail -200 /opt/data/platform/log/uwsgi_public.log
+    tail -200 /opt/data/platform/log/platform.log

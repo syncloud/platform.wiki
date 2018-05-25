@@ -20,7 +20,7 @@ Here's the list of supported boards and links to image files:
 | [ODROID-HC2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G151505170472) | [Download (stable)](https://github.com/syncloud/platform/releases/download/18.05/syncloud-odroid-xu3and4-18.05-sam.img.xz) | [Download (experimental)](https://github.com/syncloud/platform/releases/download/18.05/syncloud-odroid-xu3and4-18.05-snapd.img.xz) |
 | [ODROID-XU4](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825) | [Download (stable)](https://github.com/syncloud/platform/releases/download/18.05/syncloud-odroid-xu3and4-18.05-sam.img.xz) | [Download (experimental)](https://github.com/syncloud/platform/releases/download/18.05/syncloud-odroid-xu3and4-18.05-snapd.img.xz) |
 | [TINKER](https://www.asus.com/uk/Single-Board-Computer/Tinker-Board) | [Download (stable)](https://github.com/syncloud/platform/releases/download/18.05/syncloud-tinker-18.05-sam.img.xz) | [Download (experimental)](https://github.com/syncloud/platform/releases/download/18.05/syncloud-tinker-18.05-snapd.img.xz) |
-| [Virtual Box](https://www.virtualbox.org/wiki/Downloads) ([instruction](https://github.com/syncloud/platform/wiki/Virtual-Box)) | [Download](https://github.com/syncloud/platform/releases/download/17.10.1/syncloud-vbox-17.10.1-sam.vdi.xz) |
+| [Virtual Box](https://www.virtualbox.org/wiki/Downloads) ([instruction](https://github.com/syncloud/platform/wiki/Virtual-Box)) | [Download (stable)](https://github.com/syncloud/platform/releases/download/18.05/syncloud-vbox-18.05-sam.vdi.xz) | [Download (experimental)](https://github.com/syncloud/platform/releases/download/18.05/syncloud-vbox-18.05-snapd.vdi.xz) | 
 
 #### Write Image
 Create microSD card (4GB or more) with Syncloud image:

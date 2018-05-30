@@ -1,11 +1,16 @@
-Custom domain activation
+If you do not want to use our domain service (syncloud.it) you can activate device with your own custom domain.
 
 If you have a domain you own, make sure you have correct records on your DNS server:
 
-    A [Device IP] example.com
+    A [Public IP] example.com
     CNAME *.example.com example.com
 
 If you do not have a DNS server and want to try on your LAN, edit your hosts file:
 
-    [Device IP] example.com (device itself)
-    [Device IP] [app].example.com (line per app)
+    [Public IP] example.com (device itself)
+    [Public IP] [app].example.com (line per app)
+
+If you do not have public IP on your device you should use your Router's IP and  set port forwarding to your device:
+
+    80 -> [Device IP]:80
+    443 -> [Device IP]:443

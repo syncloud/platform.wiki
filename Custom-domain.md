@@ -1,5 +1,7 @@
 If you do not want to use our domain service (syncloud.it) you can activate device with your own custom domain.
 
+You will lose an option to update dinamyc IP address (syncloud.it feature)
+
 If you have a domain you own, make sure you have correct records on your DNS server:
 
     A [Public IP] example.com

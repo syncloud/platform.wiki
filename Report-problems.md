@@ -6,12 +6,8 @@ If that does not work by some reason try to gather more info manually:
 You will need to run these commands (SSH or  hdmi) and send the output to Syncloud support:
 
     ifconfig
-    systemctl status ssh -l
-    systemctl status avahi-daemon -l
-    systemctl status platform.uwsgi-internal -l
-    systemctl status platform.nginx-internal -l
+    systemctl list-units --state=inactive --all --no-pager
     journalctl
-    cat /etc/hosts
     dmesg
     ip route
     tail -200 /opt/data/platform/log/uwsgi_public.log

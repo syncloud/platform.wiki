@@ -1,0 +1,33 @@
+External.access can be enabled from Settings - Access section.
+
+### Automatic mode
+
+The easiest way to enable external access is to set Automatic IP detection and Automatic port mapping and save.
+
+If UPnP is enabled on your router than you should get port mappings created automatically for you.
+
+If you get non default ports created (80 and 443) then you may need to use manual port mapping mode.
+
+### Manual port mapping
+
+In case of UPnP is not available on the router or it creates non default ports you will need to create port mappings manually on your router.
+
+Follow documentation for your router. Usually it is very intuitive just open your routers web page.
+
+You need to create two port mappings:
+
+Router port 80 -> Device port 80
+
+Router port 443 -> Device port 443
+
+### Manual IP
+
+Automatic IP detection allows DNS server to use source IP address of the DNS update request.
+
+In rare cases it is not your public IP then you will need to specify it manually.
+
+### Non default ports
+
+Default certificate validation port is 80. When it is not available on your router device will not be able to get real certificate from Let's Encrypt service. That is their requirement. Browser will not be able to validate your server validity.
+
+Default access port is 443 (HTTPS). When this port is not available on your router you may not be able to access your device from some networks with strict firewall rules.

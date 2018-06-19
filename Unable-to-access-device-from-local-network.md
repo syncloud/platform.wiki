@@ -6,7 +6,15 @@ Check DNS info from the machine you are trying to access your device with nslook
 
     nslookup [device name].syncloud.it
 
+#### If you see incorrect IP
+
 You may want to switch your DNS server to 8.8.8.8 (Google DNS)
+
+#### If you see timeout message
+
+Probably your router does not allow DNS which points to a local IP.
+
+Fritzbox for example allows to add an exception: https://en.avm.de/service/fritzbox/fritzbox-7390/knowledge-base/publication/show/663_No-DNS-resolution-of-private-IP-addresses/
 
 ### External access is enabled
 

@@ -10,6 +10,10 @@ Check DNS info from the machine you are trying to access your device with nslook
 
 You may want to switch your DNS server to 8.8.8.8 (Google DNS)
 
+Test it first:
+
+    nslookup [device name].syncloud.it 8.8.8.8
+
 #### If you see timeout message
 
 Probably your router does not allow DNS which points to a local IP.

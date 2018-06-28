@@ -2,16 +2,23 @@ If you do not want to use our domain service (syncloud.it) you can activate devi
 
 You will lose an option to update dinamyc IP address (syncloud.it feature)
 
+### DNS Server
 If you have a domain you own, make sure you have correct records on your DNS server:
 
     A [Public IP] example.com
     CNAME *.example.com example.com
 
+### Hosts file
 If you do not have a DNS server and want to try on your LAN, edit your hosts file:
 
     [Public IP] example.com (device itself)
     [Public IP] [app].example.com (line per app)
 
+Linix: /etc/hosts
+
+Windows: c:\System32\drivers\etc\hosts
+
+### Port mappings
 If you do not have public IP on your device you should use your Router's IP and  set port forwarding to your device:
 
     80 -> [Device IP]:80

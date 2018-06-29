@@ -14,7 +14,7 @@ This section is about hosts file on each client PC which you are using to access
 
 Hosts file on a device should stay untouched.
 
-If you do not have a DNS server and want to try on your LAN, edit your hosts file:
+If you do not have a DNS server and want to try Syncloud on your LAN, edit your hosts file:
 
     [Public IP] example.com (device itself)
     [Public IP] [app].example.com (line per app)

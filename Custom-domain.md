@@ -9,6 +9,11 @@ If you have a domain you own, make sure you have correct records on your DNS ser
     CNAME *.example.com example.com
 
 ### Hosts file
+
+This section is about hosts file on each client PC which you are using to access Syncloud device.
+
+Hosts file on a device should stay untouched.
+
 If you do not have a DNS server and want to try on your LAN, edit your hosts file:
 
     [Public IP] example.com (device itself)

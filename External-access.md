@@ -16,9 +16,11 @@ Follow documentation for your router. Usually it is very intuitive just open you
 
 You need to create two port mappings:
 
-Router port 80 -> Device port 80
+Router port 80 -> Device port 80, TCP
 
-Router port 443 -> Device port 443
+Router port 443 -> Device port 443, TCP
+
+Many Routers use Application form under Firewall settings. You should create application (Syncloud) with the above two port mappings and then assign it to your Syncloud device. After that you should be able to enable external access.
 
 ### Manual IP
 

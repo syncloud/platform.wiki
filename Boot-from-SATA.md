@@ -1,6 +1,6 @@
 Some boards like Odroid HC1/HC2 have SATA slot. Unfortunately you cannot boot directly from it at the moment. Here is the workaround we use.
 
-#### On a PC
+#### On a PC (prepare)
 
 1. SD card
 
@@ -20,7 +20,7 @@ Some boards like Odroid HC1/HC2 have SATA slot. Unfortunately you cannot boot di
 
 3. Insert both into the board and boot
 
-#### On device
+#### On device (validate)
 
 To check if you did everything correclt, run this after the boot on the device:
 

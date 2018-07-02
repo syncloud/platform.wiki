@@ -11,7 +11,7 @@ Some boards like Odroid HC1/HC2 have SATA slot. Unfortunately you cannot boot di
        ````
     3. Reset boot partition label with the following command:
        ````
-       tune2fs -U clear /dev/mmcblk0p1
+       tune2fs -U clear /dev/mmcblk0p2
        ````
 
 2. SATA disk

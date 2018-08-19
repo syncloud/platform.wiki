@@ -2,25 +2,25 @@ Building Syncloud device is easy. You will need some hardware: single-board comp
 #### Download Image
 Here's the list of supported boards and links to image files:
 
-| Board Name | Syncloud Image | 
+| Board Name | Syncloud Image |
 |:-----------|:---------------|
-| [Banana Pi M1](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-bananapim1-18.08-snapd.img.xz) |
-| [Banana Pi M1+](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-bananapim1-18.08-snapd.img.xz) |
-| [Banana Pi M2](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-bananapim2-18.08-snapd.img.xz) |
-| [Banana Pi M3](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-bananapim3-18.08-snapd.img.xz) |
-| [Cubieboard](http://cubieboard.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-cubieboard-18.08-snapd.img.xz) |
-| [Cubieboard 2](http://cubieboard.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-cubieboard2-18.08-snapd.img.xz) |
-| [Cubietruck](http://cubieboard.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-cubietruck-18.08-snapd.img.xz) |
-| [BeagleBone Black](http://beagleboard.org/Products/BeagleBone+Black) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-beagleboneblack-18.08-snapd.img.xz) |
-| [Raspberry Pi 2 (B)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-raspberrypi2-18.08-snapd.img.xz) |
-| [Raspberry Pi 3 (B, B+)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-raspberrypi3-18.08-snapd.img.xz) |
-| [Odroid C2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G145457216438) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-odroid-c2-18.08-snapd.img.xz) |
-| [Odroid XU3](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G140448267127) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-odroid-xu3and4-18.08-snapd.img.xz) |
-| [Odroid HC1](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G150229074080) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-odroid-xu3and4-18.08-snapd.img.xz) |
-| [Odroid HC2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G151505170472) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-odroid-xu3and4-18.08-snapd.img.xz) |
-| [Odroid XU4](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-odroid-xu3and4-18.08-snapd.img.xz) |
-| [Tinker](https://www.asus.com/uk/Single-Board-Computer/Tinker-Board) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-tinker-18.08-snapd.img.xz) |
-| [Virtual Box](https://www.virtualbox.org/wiki/Downloads) ([instruction](https://github.com/syncloud/platform/wiki/Virtual-Box)) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-vbox-18.08-snapd.vdi.xz) |
+| [Banana Pi M1](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-bananapim1-18.08.img.xz) |
+| [Banana Pi M1+](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-bananapim1-18.08.img.xz) |
+| [Banana Pi M2](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-bananapim2-18.08.img.xz) |
+| [Banana Pi M3](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-bananapim3-18.08.img.xz) |
+| [Cubieboard](http://cubieboard.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-cubieboard-18.08.img.xz) |
+| [Cubieboard 2](http://cubieboard.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-cubieboard2-18.08.img.xz) |
+| [Cubietruck](http://cubieboard.org) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-cubietruck-18.08.img.xz) |
+| [BeagleBone Black](http://beagleboard.org/Products/BeagleBone+Black) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-beagleboneblack-18.08.img.xz) |
+| [Raspberry Pi 2 (B)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-raspberrypi2-18.08.img.xz) |
+| [Raspberry Pi 3 (B, B+)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-raspberrypi3-18.08.img.xz) |
+| [Odroid C2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G145457216438) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-odroid-c2-18.08.img.xz) |
+| [Odroid XU3](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G140448267127) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-odroid-xu3and4-18.08.img.xz) |
+| [Odroid HC1](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G150229074080) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-odroid-xu3and4-18.08.img.xz) |
+| [Odroid HC2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G151505170472) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-odroid-xu3and4-18.08.img.xz) |
+| [Odroid XU4](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-odroid-xu3and4-18.08.img.xz) |
+| [Tinker](https://www.asus.com/uk/Single-Board-Computer/Tinker-Board) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-tinker-18.08.img.xz) |
+| [Virtual Box](https://www.virtualbox.org/wiki/Downloads) ([instruction](https://github.com/syncloud/platform/wiki/Virtual-Box)) | [Download](https://github.com/syncloud/platform/releases/download/18.08/syncloud-vbox-18.08.vdi.xz) |
 
 #### Write Image
 Create microSD card (4GB or more) with Syncloud image:

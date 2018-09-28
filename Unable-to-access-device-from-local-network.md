@@ -22,7 +22,9 @@ Fritzbox for example allows to add an exception: https://en.avm.de/service/fritz
 
 ### External access is enabled
 
-Some routers do not support accessing devices in local network by their external router IP address.
+Some routers do not support accessing devices in local network by their external router IP address (NAT Loopback).
 More details here: https://en.m.wikipedia.org/wiki/Hairpinning
 
 You may need to buy a better router with this feature.
+
+You may check your router by googling: [your router name and model] nat loopback

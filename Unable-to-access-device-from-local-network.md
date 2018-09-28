@@ -27,4 +27,7 @@ More details here: https://en.m.wikipedia.org/wiki/Hairpinning
 
 You may need to buy a better router with this feature.
 
-You may check your router by googling: [your router name and model] nat loopback
+You may check your router here:
+http://opensimulator.org/wiki/NAT_Loopback_Routers
+
+Or by googling: [your router name and model] nat loopback

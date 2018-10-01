@@ -10,5 +10,5 @@ You will need to run these commands (SSH or  hdmi) and send the output to Synclo
     journalctl
     dmesg
     ip route
-    tail -200 /opt/data/platform/log/uwsgi_public.log
-    tail -200 /opt/data/platform/log/platform.log
+    tail -200 /var/snap/platform/common/log/uwsgi_public.log
+    tail -200 /var/snap/platform/common/log/platform.log

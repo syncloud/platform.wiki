@@ -20,6 +20,7 @@ Here's the list of supported boards and links to image files:
 | [Odroid HC2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G151505170472) | [Download](https://github.com/syncloud/platform/releases/download/18.09/syncloud-odroid-xu3and4-18.09.img.xz) |
 | [Odroid XU4](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825) | [Download](https://github.com/syncloud/platform/releases/download/18.09/syncloud-odroid-xu3and4-18.09.img.xz) |
 | [Tinker](https://www.asus.com/uk/Single-Board-Computer/Tinker-Board) | [Download](https://github.com/syncloud/platform/releases/download/18.09/syncloud-tinker-18.09.img.xz) |
+| [Helios4](http://kobol.io/helios4) | [Download](https://github.com/syncloud/platform/releases/download/18.09/syncloud-helios4-18.09.img.xz) |
 | [Virtual Box](https://www.virtualbox.org/wiki/Downloads) ([instruction](https://github.com/syncloud/platform/wiki/Virtual-Box)) | [Download](https://github.com/syncloud/platform/releases/download/18.09/syncloud-vbox-18.09.vdi.xz) |
 
 #### Write Image

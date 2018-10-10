@@ -31,3 +31,9 @@ You may check your router here:
 http://opensimulator.org/wiki/NAT_Loopback_Routers
 
 Or by googling: [your router name and model] nat loopback
+
+#### Bridge mode
+
+Sometimes you may want to put your new router with NAT Loopback feature in front of your provider's router when you cannot just replace it. In this case you need to put provider's router into a bridge mode first and then your internal router will be able to get a public IP.
+
+https://kb.netgear.com/000028987/When-to-put-modem-into-bridge-mode

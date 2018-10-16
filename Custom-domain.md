@@ -28,3 +28,7 @@ If you do not have public IP on your device you should use your Router's IP and 
 
     80 -> [Device IP]:80
     443 -> [Device IP]:443
+
+#### Let's Encrypt certificate
+
+Device should automatically get a real certificate only if port 80 is visible from Internet (see port mapping above)

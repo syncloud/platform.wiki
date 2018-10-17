@@ -36,7 +36,7 @@ Default access port is 443 (HTTPS). When this port is not available on your rout
 
 ### Public IP (IPv4) on device
 
-If you have a public IP you do not need to enable external access as your device ia already visible from the Internet.
+If you have a public IP you do not need to enable external access as your device is already visible from the Internet.
 
 ### IPv6 on device
 
@@ -44,4 +44,4 @@ If you have IPv6 it is public by definition and you do not need to enable extern
 
 You will be able to access your devcie from IPv6 networks only.
 
-To be able to access your device from any network (until everyone migrates to IPv6) you need to ask your provider to give you public IPv4 (for your router) address and enable IPv4 for your device (on your router). After that you should be able to enable external access.
+To be able to access your device from any network (until everyone migrates to IPv6) you need to ask your provider to give you public IPv4 (for your router) address and enable IPv4 mode for your device (on your router). After that you should be able to enable external access.

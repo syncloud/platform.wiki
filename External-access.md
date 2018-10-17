@@ -33,3 +33,15 @@ In rare cases it is not your public IP then you will need to specify it manually
 Default certificate validation port is 80. When it is not available on your router device will not be able to get real certificate from Let's Encrypt service. That is their requirement. Browser will not be able to validate your server validity.
 
 Default access port is 443 (HTTPS). When this port is not available on your router you may not be able to access your device from some networks with strict firewall rules.
+
+### Public IP (IPv4) on device
+
+If you have a public IP you do not need to enable external access as your device ia already visible from the Internet.
+
+### IPv6 on device
+
+If you have IPv6 it is public by definition and you do not need to enable external access.
+
+You will be able to access your devcie from IPv6 networks only.
+
+To be able to access your device from any network (until everyone migrates to IPv6) you need to ask your provider to give you public IPv4 (for your router) address and enable IPv4 for your device (on your router). After that you should be able to enable external access.

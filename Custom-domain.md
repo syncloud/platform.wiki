@@ -32,3 +32,9 @@ If you do not have public IP on your device you should use your Router's IP and 
 #### Let's Encrypt certificate
 
 Device should automatically get a real certificate only if port 80 is visible from Internet (see port mapping above)
+
+### Activate you device
+
+Access your device with ip address or use Android Syncloud app.
+
+Activate using your custom domain.

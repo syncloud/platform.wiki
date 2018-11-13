@@ -5,14 +5,14 @@ You have create a user yourself and make it an admin for now.
 To make youself an admin you need to run diaspora console:
 
 ````
-. /var/snap/diaspora/common/config/diaspora.env
-cd /snap/diaspora/current/diaspora/
+source /var/snap/diaspora/common/config/diaspora.env
+cd /snap/diaspora/current/diaspora
 bundle exec rails console
 ````
 
 Do not worry about logging error.
 
-Then run one of these commands with your username:
+Then run one or more of these commands with your username to add needed roles:
 
 ````
 Role.add_admin User.where(username: "the_username").first.person

@@ -10,14 +10,16 @@ cd /snap/diaspora/current/diaspora/
 bundle exec rails console
 ````
 
+Do not worry about logging error.
+
 Then run one of these commands with your username:
 
 ````
-Role.add_admin User.where(username: "the_username").first.person           # Add an user as admin by username
-Role.add_admin User.where(email: "the_email").first.person                 # Add an user as admin by email
-Role.add_moderator User.where(username: "the_username").first.person       # Add an user as moderator by username
-Role.add_moderator User.where(email: "the_email").first.person             # Add an user as moderator by email
-Role.add_spotlight User.where(username: "the_username").first.person       # Add an user to the 'community spotlight' by username
-Role.add_spotlight User.where(email: "the_email").first.person             # Add an user to the 'community spotlight' by email
-Role.add_spotlight Person.where(diaspora_handle: "username@pod.tld").first # Add an user to the 'community spotlight' by diaspora handle (other pod), make sure that at least one user of your pod follows that account
+Role.add_admin User.where(username: "the_username").first.person
+        
+Role.add_moderator User.where(username: "the_username").first.person
+
+Role.add_spotlight User.where(username: "the_username").first.person
 ````
+
+More info: https://wiki.diasporafoundation.org/FAQ_for_pod_maintainers#What_are_roles_and_how_do_I_use_them.3F_.2F_Make_yourself_an_admin_or_assign_moderators

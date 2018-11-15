@@ -6,3 +6,9 @@ docker create --name syncloud -p 443:443 -p 80;80 -p 81:81 -v /storage:/opt/disk
 docker start syncloud
 
 ````
+
+Where /storage is a directory on your host with ext4 filesystem
+
+It should work on any Linux OS woth docker installed.
+
+Open https://localhost in your browser and follow the activation procedure.

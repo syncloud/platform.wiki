@@ -22,6 +22,7 @@ Here's the list of supported boards and links to image files:
 | [Tinker](https://www.asus.com/uk/Single-Board-Computer/Tinker-Board) | [Download](https://github.com/syncloud/platform/releases/download/18.09/syncloud-tinker-18.09.img.xz) |
 | [Helios4](http://kobol.io/helios4) | [Download](https://github.com/syncloud/platform/releases/download/18.09/syncloud-helios4-18.09.img.xz) |
 | [Virtual Box](https://www.virtualbox.org/wiki/Downloads) ([instruction](https://github.com/syncloud/platform/wiki/Virtual-Box)) | [Download](https://github.com/syncloud/platform/releases/download/18.09/syncloud-vbox-18.09.vdi.xz) |
+| Docker| [instruction][(https://github.com/syncloud/platform/wiki/Docker)) |
 
 #### Write Image
 Create microSD card (4GB or more) with Syncloud image:

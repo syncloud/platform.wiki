@@ -34,7 +34,7 @@ To check if you did everything correclt, run this after the boot on the device:
 lsblk -f
 ````
 
-You should see this output:
+You should see something like this output:
 ````
 root@odroid-xu3and4:~# lsblk -f
 NAME        FSTYPE LABEL UUID                                 MOUNTPOINT

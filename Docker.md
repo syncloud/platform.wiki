@@ -9,6 +9,6 @@ docker start syncloud
 
 Where /storage is a directory on your host with ext4 filesystem
 
-It should work on any Linux OS woth docker installed.
+It should work on any Linux OS with docker installed.
 
 Open https://localhost in your browser and follow the activation procedure.

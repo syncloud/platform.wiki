@@ -11,5 +11,5 @@ Here are steps:
 3. Execute the following command in terminal to install an app from master channel.
 
 ````
-snap.install [app] --channel=master
+snap install [app] --channel=master
 ````

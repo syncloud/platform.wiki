@@ -21,6 +21,7 @@ Here's the list of supported boards and links to image files:
 | [Odroid XU4](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-odroid-xu3and4-18.11.img.xz) |
 | [Tinker](https://www.asus.com/uk/Single-Board-Computer/Tinker-Board) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-tinker-18.11.img.xz) |
 | [Helios4](http://kobol.io/helios4) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-helios4-18.11.img.xz) |
+| [Rock64](https://www.pine64.org) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-rock64-18.11.img.xz) |
 | [Virtual Box](https://www.virtualbox.org/wiki/Downloads) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-vbox-18.11.vdi.xz) [instruction](https://github.com/syncloud/platform/wiki/Virtual-Box) |
 | [Docker](https://www.docker.com/) | [instruction](https://github.com/syncloud/platform/wiki/Docker) |
 

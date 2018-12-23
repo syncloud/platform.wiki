@@ -8,3 +8,14 @@ Gmail for example is very aggressive on spam, while Yahoo is not.
 You should create a mapping for port 25 (router port 25 -> device port 25)
 
 This will allow you to receive email sent to your device mail.
+
+## Mail apps
+
+While default web interface will allow you to do all you need it is possible to use alternative mail apps.
+You can use standalone mail apps to read and send email using your Syncloud mail server. For that you will have to open a few more ports on your router:
+
+1. 110 (POP)
+2. 143 (IMAP)
+3. 587 (Sumbission)
+
+Then use them in setting up your mail app.

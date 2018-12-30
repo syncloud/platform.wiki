@@ -1,4 +1,4 @@
-## Commanline tool (occ)
+## Command line tool (occ)
 ````
 DATA_DIR=/var/snap/nextcloud/common /snap/nextcloud/current/bin/occ-runner
 ````

@@ -1,6 +1,6 @@
 ## Command line tool (occ)
 ````
-DATA_DIR=/var/snap/nextcloud/common /snap/nextcloud/current/bin/occ-runner
+snap run nextcloud.occ
 ````
 
 This has to be simplified with snap run in future.
@@ -10,7 +10,7 @@ This has to be simplified with snap run in future.
 Sometimes you may want to copy files directly to user's data directory or use disk with existing Nextcloud data directory, run this command to discover them:
 
 ````
-DATA_DIR=/var/snap/nextcloud/common /snap/nextcloud/current/bin/occ-runner files:scan --all
+snap run nextcloud.occ files:scan --all
 ````
 
 ## Database
@@ -18,5 +18,5 @@ DATA_DIR=/var/snap/nextcloud/common /snap/nextcloud/current/bin/occ-runner files
 To enter a database shell use the folowing command:
 
 ````
-/snap/nextcloud/current/postgresql/bin/psql -U nextcloud -h /var/snap/nextcloud/common/database -p 5436
+snap run nextcloud.psql
 ````

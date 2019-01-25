@@ -29,6 +29,14 @@ If you do not have public IP on your device you should use your Router's IP and 
     80 -> [Device IP]:80
     443 -> [Device IP]:443
 
+#### Dynamic IP address
+
+In many cases your Internet provider by default will provide your router/modem with dynamic piblic IP address which will change every day or so.
+
+In that case you may want to buy a static public IP which never changes feom your Internet peovider.
+
+Another option is to check your dns provider if they have a way to update your IP every day, many dns providera have that feature. In that case you will have to run a simple command (they should provide more info) on your device every 10 minutes.
+
 #### Let's Encrypt certificate
 
 Device should automatically get a real certificate only if port 80 is visible from Internet (see port mapping above)

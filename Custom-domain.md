@@ -8,6 +8,8 @@ If you have a domain you own, make sure you have correct records on your DNS ser
     A [Public IP] example.com
     CNAME *.example.com example.com
 
+Second line is a wildcard record, on some DNS providers you can just enable wildcard feature for your domain.
+
 ### Hosts file (only if you have no DNS Server)
 
 This section is about hosts file on each client PC which you are using to access Syncloud device.

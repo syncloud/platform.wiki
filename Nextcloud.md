@@ -19,7 +19,7 @@ To enter a database shell use the folowing command:
 snap run nextcloud.psql
 ````
 
-## Revert to a specific version
+## Upgrade to a specific version
 
 Version 14
 

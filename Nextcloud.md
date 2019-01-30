@@ -28,3 +28,9 @@ wget apps.syncloud.org/apps/nextcloud_190129406_$(dpkg --print-architecture).sna
 
 snap install nextcloud_190129406_$(dpkg --print-architecture).snap --devmode
 ````
+
+Go back to stable
+
+````
+snap refresh nextcloud --amend
+````

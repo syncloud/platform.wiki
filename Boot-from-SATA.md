@@ -28,7 +28,7 @@ Some boards like Odroid HC1/HC2 have SATA slot. Unfortunately you cannot boot di
 
 #### On device (validate)
 
-To check if you did everything correclt, run this after the boot on the device:
+To check if you did everything correctly, run this after the boot on the device:
 
 ````
 lsblk -f

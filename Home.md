@@ -23,8 +23,8 @@ Here's the list of supported boards and links to image files:
 | [Helios4](http://kobol.io/helios4) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-helios4-18.11.img.xz) |
 | [Rock64](https://www.pine64.org) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-rock64-18.11.img.xz) |
 | [Virtual Box](https://www.virtualbox.org/wiki/Downloads) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-vbox-18.11.vdi.xz), [info](https://github.com/syncloud/platform/wiki/Virtual-Box) |
-| [Docker](https://www.docker.com/) | [info](https://github.com/syncloud/platform/wiki/Docker)|
-| amd64 | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-amd64-19.02.img.xz) |
+| x86: [Docker](https://www.docker.com/) | [info](https://github.com/syncloud/platform/wiki/Docker)|
+| x86: amd64 Disk image | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-amd64-19.02.img.xz) |
 
 #### Write Image
 

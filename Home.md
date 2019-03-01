@@ -1,4 +1,4 @@
-Building Syncloud device is easy. You will need arm or x86 computer, power adapter, ethernet cable, disk or SD card. You will also need a computer to create a boot disk or SD. Just follow the instruction below.
+Building Syncloud device is easy. You will need arm or x86 computer, power adapter, ethernet cable, disk or SD card. You will also need a computer to create a boot disk or SD card. Just follow the instruction below.
 #### Download Image
 Here's the list of supported boards and links to image files:
 

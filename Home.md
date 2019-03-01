@@ -27,13 +27,12 @@ Here's the list of supported boards and links to image files:
 | amd64 | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-amd64-19.02.img.xz) |
 
 #### Write Image
-Create microSD card (4GB or more) with Syncloud image:
 
-1. Write image to SD card with [Etcher image writer](https://etcher.io)
+1. Write image to a disk or SD card with [Etcher image writer](https://etcher.io)
 
 Be careful and detach other external drives before writing so you do not erase everything from it accidentally.
 
-2. Insert SD card into device and boot it
+2. Insert disk or SD card into device and boot it.
 
 Your Syncloud device is ready. Follow [this instruction](http://syncloud.org/setup.html) to activate it.
 

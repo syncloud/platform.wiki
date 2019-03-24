@@ -38,6 +38,6 @@ Your Syncloud device is ready. Follow [this instruction](http://syncloud.org/set
 
 #### SSH
 
-Here are SSH credentials for the device. Login: root, password: syncloud
+Default SSH credentials for non-activated device. Login: root, password: syncloud
 
-After activation, root password will be set to device password.
+During the activation you will set your own device password which will become also your ssh root password.

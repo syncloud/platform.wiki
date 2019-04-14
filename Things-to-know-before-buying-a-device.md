@@ -10,3 +10,7 @@ FAQ
 
 Device always uses https so connection between you and device is encrypted.
 Device data itself is not encrypted, so you should dlnot allow physical access to non-trusted people.
+
+2. What us the differentlce between device apps and mobile apps:
+
+Almost any application out there consists of two parts server side (device) and client side (mobile, see desktop). 

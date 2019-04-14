@@ -1,2 +1,2 @@
 1. What is the difference between device app and a client app?
-All the cloud apps (gmail, dropbox ...) consist of two parts server (device) and client (mobile, desktop). Server contains all the logic and is much more complex to create and run. Client is an app which is used by a user to interact with Server.
+    All the cloud apps (gmail, dropbox ...) consist of two parts server (device) and client (mobile, desktop). Server contains all the logic and is much more complex to create and run. Client is an app which is used by a user to interact with Server.

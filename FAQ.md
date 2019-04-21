@@ -9,4 +9,4 @@ Device data itself is not encrypted, so you should dlnot allow physical access t
 
 3. What micro SD card is used for?
 
-    It is used for booting the device (boot partition) as most arm devices cannot boot directly from usb or SATA. Also it is used for file storage in the apps. File storage disk can be selected in the storage settings and it can use only one disk at a time. By default file storage is located on internal sd card or internal sata disk if available.
+    It is used for booting the device (boot partition) as most arm devices cannot boot directly from usb or SATA. Also it is used as internal disk (unless your device is equipped with internal SSD disk) which is a default file storage for the apps. File storage disk can be selected in the storage settings and it can use only one disk at a time.

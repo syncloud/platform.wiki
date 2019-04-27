@@ -3,6 +3,12 @@
 snap run nextcloud.occ
 ````
 
+### Preview generator
+
+````
+snap run nextcloud.occ preview:generate-all -vvv
+
+````
 ## File scan
 
 Sometimes you may want to copy files directly to user's data directory or use disk with existing Nextcloud data directory, run this command to discover them:

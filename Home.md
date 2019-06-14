@@ -19,7 +19,7 @@ Here's the list of supported boards and links to image files:
 | [Odroid HC1](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G150229074090) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-odroid-xu3and4-18.11.img.xz) |
 | [Odroid HC2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G151505170472) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-odroid-xu3and4-18.11.img.xz) |
 | [Odroid XU4](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-odroid-xu3and4-18.11.img.xz) |
-| [Odroid N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-odroid-n2-18.11.img.xz) |
+| [Odroid N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-odroid-n2-18.11.img.xz) |
 | [Tinker](https://www.asus.com/uk/Single-Board-Computer/Tinker-Board) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-tinker-18.11.img.xz) |
 | [Helios4](http://kobol.io/helios4) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-helios4-18.11.img.xz) |
 | [Rock64](https://www.pine64.org) | [Download](https://github.com/syncloud/platform/releases/download/18.11/syncloud-rock64-18.11.img.xz) |

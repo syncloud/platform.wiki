@@ -26,7 +26,7 @@ Here's the list of supported boards and links to image files:
 | [Rock64](https://www.pine64.org) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-rock64-19.08.img.xz) |
 | Any x86 [Virtual Box](https://www.virtualbox.org/wiki/Downloads) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-amd64-19.08.vdi.xz), [info](https://github.com/syncloud/platform/wiki/Virtual-Box) |
 | Any x86 Linux [Docker](https://www.docker.com/) | [info](https://github.com/syncloud/platform/wiki/Docker)|
-| Any x86 Syncloud OS | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-amd64-19.02.img.xz) |
+| Any x86 Syncloud OS | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-amd64-19.08.img.xz) |
 
 #### Write Image
 

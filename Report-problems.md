@@ -3,9 +3,11 @@ Usually to help with issue we need logs from a device.
 You can send them to us from settings page by checking "Send a copy to support" and clicking on send logs button.
 
 If that does not work by some reason try to gather more info manually:
-You will need to run these commands (SSH or  hdmi) and send the output to Syncloud support:
+You will need to run these commands (SSH or hdmi) and send the output to Syncloud support:
 
     ifconfig
+    hostname -I
+    ping google.com -c1
     systemctl list-units --state=inactive --all --no-pager
     journalctl
     dmesg
@@ -15,6 +17,12 @@ You will need to run these commands (SSH or  hdmi) and send the output to Synclo
 
 # SSH
 To run the commands above you will need to use SSH which is allows to run commands on a device and send us the output.
+
+IP adress should be taken from the router or the output of this command on the device using attached screen (HDMI):
+
+````
+hostname -I
+````
 
 On Windows use [Pytty](https://the.earth.li/~sgtatham/putty/latest/w64/putty-64bit-0.71-installer.msi)
 

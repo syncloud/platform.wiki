@@ -6,7 +6,7 @@ The easiest way to enable external access is to set Automatic IP detection and A
 
 If UPnP is enabled on your router than you should get port mappings created automatically for you.
 
-If you get non default ports created (80 and 443) then you may need to use manual port mapping mode.
+If you get default ports created (80 and 443) you are good otherwise you may need to use manual port mapping mode.
 
 ### Manual port mapping
 

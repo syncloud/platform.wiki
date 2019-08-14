@@ -1,7 +1,7 @@
 ## Sending email
 You should be able to send email from Roundcube out of the box.
 
-In rare cases your Internet provider may block outbound port 25.
+In rare cases your Internet provider may block outbound port 25. Use the following command to check, if you get a timeout that means outbound port 25 is blocked.
 
 ````
 nc -vz gmail-smtp-in.l.google.com 25

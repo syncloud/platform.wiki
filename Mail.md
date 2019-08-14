@@ -1,6 +1,12 @@
 ## Sending email
 You should be able to send email from Roundcube out of the box.
 
+In rare cases your Internet provider may block outbound port 25.
+
+````
+nc -vz gmail-smtp-in.l.google.com 25
+````
+
 Most likely your email will end up in spam, so make sure to check spam folder and mark it as non spam.
 Gmail for example is very aggressive on spam, while Yahoo is not.
 

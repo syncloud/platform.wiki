@@ -45,3 +45,11 @@ If you have IPv6 it is public by definition and you do not need to enable extern
 You will be able to access your devcie from IPv6 networks only.
 
 To be able to access your device from any network (until everyone migrates to IPv6) you need to ask your provider to give you public IPv4 address (for your router) and enable IPv4 mode for your device (on your router). After that you should be able to enable external access.
+
+### IPv6 Port Sharing
+
+For Fritzbox you may need to enable under Internet > Permit Access > Port Sharing > Device name
+
+*Enable PING6.
+*Open firewall for delegated IPv6 prefixes of this device.
+*Open this device completely for Internet sharing via IPv6 (exposed host).

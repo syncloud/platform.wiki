@@ -50,6 +50,6 @@ To be able to access your device from any network (until everyone migrates to IP
 
 For Fritzbox you may need to enable under Internet > Permit Access > Port Sharing > Device name
 
-*Enable PING6.
-*Open firewall for delegated IPv6 prefixes of this device.
-*Open this device completely for Internet sharing via IPv6 (exposed host).
+* Enable PING6.
+* Open firewall for delegated IPv6 prefixes of this device.
+* Open this device completely for Internet sharing via IPv6 (exposed host).

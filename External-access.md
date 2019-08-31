@@ -53,3 +53,7 @@ For Fritzbox you may need to enable under Internet > Permit Access > Port Sharin
 * Enable PING6.
 * Open firewall for delegated IPv6 prefixes of this device.
 * Open this device completely for Internet sharing via IPv6 (exposed host).
+
+### DNS Rebind Protection
+
+If you have dynamic ip you may need to add an exception for syncloud.it (or your custom domain) to your browser so it does not cache old address.

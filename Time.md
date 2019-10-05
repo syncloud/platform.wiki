@@ -4,5 +4,7 @@ Please run this commands to see the problem:
 
 ````
 date
-systemctl status ntpd -l
+systemctl status ntp -l
+systemctl restart ntp
+date
 ````

@@ -20,7 +20,7 @@ To run the commands above you will need to use SSH which is allows to run comman
 
 On Windows use [Pytty](https://the.earth.li/~sgtatham/putty/latest/w64/putty-64bit-0.71-installer.msi)
 
-Install and connect to your device by it's IP address. Use root as username and your device password set during the activation. Then you should see a terminal window where you can enter SSH commands and user Enter key to execute them.
+Install and connect to your device by it's IP address. Use root as username and your device password set during the activation. Then you should see a terminal window where you can enter SSH commands and use Enter key to execute them.
 
 # IP
 

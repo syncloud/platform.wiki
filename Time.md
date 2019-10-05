@@ -1,6 +1,6 @@
-Sometimes device may get date and time out of sync.
+Sometimes device's time and date may get out of sync.
 
-Please run this commands to see the problem:
+Please run these commands to see if that fixes the problem:
 
 ````
 date

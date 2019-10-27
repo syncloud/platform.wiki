@@ -4,29 +4,29 @@ Here's the list of supported boards and links to image files:
 
 | Board Name | Syncloud Image |
 |:-----------|:---------------|
-| [Banana Pi M1](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-bananapim1-19.08.img.xz) |
-| [Banana Pi M1+](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-bananapim1-19.08.img.xz) |
-| [Banana Pi M2](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-bananapim2-19.08.img.xz) |
-| [Banana Pi M3](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-bananapim3-19.08.img.xz) |
-| [Cubieboard](http://cubieboard.org) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-cubieboard-19.08.img.xz) |
-| [Cubieboard 2](http://cubieboard.org) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-cubieboard2-19.08.img.xz) |
-| [Cubietruck](http://cubieboard.org) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-cubietruck-19.08.img.xz) |
-| [BeagleBone Black](http://beagleboard.org/Products/BeagleBone+Black) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-beagleboneblack-19.08.img.xz) |
-| [Raspberry Pi 2 (B)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-raspberrypi2-19.08.img.xz) |
-| [Raspberry Pi 3 (B, B+)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-raspberrypi3-19.08.img.xz) |
-| [Odroid C2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G145457216438) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-odroid-c2-19.08.img.xz) |
-| [Odroid XU3](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G140448267127) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-odroid-xu3and4-19.08.img.xz) |
-| [Odroid HC1](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G150229074090) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-odroid-xu3and4-19.08.img.xz) |
-| [Odroid HC2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G151505170472) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-odroid-xu3and4-19.08.img.xz) |
-| [Odroid XU4](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-odroid-xu3and4-19.08.img.xz) |
-| [Odroid N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-odroid-n2-19.08.img.xz) |
-| [Odroid U3](https://www.hardkernel.com/shop/odroid-u3) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-odroid-u3-19.08.img.xz) |
-| [Tinker](https://www.asus.com/uk/Single-Board-Computer/Tinker-Board) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-tinker-19.08.img.xz) |
-| [Helios4](http://kobol.io/helios4) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-helios4-19.08.img.xz) |
-| [Rock64](https://www.pine64.org) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-rock64-19.08.img.xz) |
-| Any x86 [Virtual Box](https://www.virtualbox.org/wiki/Downloads) | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-amd64-19.08.vdi.xz), [info](https://github.com/syncloud/platform/wiki/Virtual-Box) |
+| [Banana Pi M1](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-bananapim1-19.10.img.xz) |
+| [Banana Pi M1+](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-bananapim1-19.10.img.xz) |
+| [Banana Pi M2](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-bananapim2-19.10.img.xz) |
+| [Banana Pi M3](http://www.banana-pi.org) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-bananapim3-19.10.img.xz) |
+| [Cubieboard](http://cubieboard.org) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-cubieboard-19.10.img.xz) |
+| [Cubieboard 2](http://cubieboard.org) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-cubieboard2-19.10.img.xz) |
+| [Cubietruck](http://cubieboard.org) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-cubietruck-19.10.img.xz) |
+| [BeagleBone Black](http://beagleboard.org/Products/BeagleBone+Black) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-beagleboneblack-19.10.img.xz) |
+| [Raspberry Pi 2 (B)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-raspberrypi2-19.10.img.xz) |
+| [Raspberry Pi 3 (B, B+)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-raspberrypi3-19.10.img.xz) |
+| [Odroid C2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G145457216438) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-odroid-c2-19.10.img.xz) |
+| [Odroid XU3](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G140448267127) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-odroid-xu3and4-19.10.img.xz) |
+| [Odroid HC1](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G150229074090) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-odroid-xu3and4-19.10.img.xz) |
+| [Odroid HC2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G151505170472) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-odroid-xu3and4-19.10.img.xz) |
+| [Odroid XU4](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-odroid-xu3and4-19.10.img.xz) |
+| [Odroid N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-odroid-n2-19.10.img.xz) |
+| [Odroid U3](https://www.hardkernel.com/shop/odroid-u3) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-odroid-u3-19.10.img.xz) |
+| [Tinker](https://www.asus.com/uk/Single-Board-Computer/Tinker-Board) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-tinker-19.10.img.xz) |
+| [Helios4](http://kobol.io/helios4) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-helios4-19.10.img.xz) |
+| [Rock64](https://www.pine64.org) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-rock64-19.10.img.xz) |
+| Any x86 [Virtual Box](https://www.virtualbox.org/wiki/Downloads) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-amd64-19.10.vdi.xz), [info](https://github.com/syncloud/platform/wiki/Virtual-Box) |
 | Any x86 Linux [Docker](https://www.docker.com/) | [info](https://github.com/syncloud/platform/wiki/Docker)|
-| Any x86 Syncloud OS | [Download](https://github.com/syncloud/platform/releases/download/19.08/syncloud-amd64-19.08.img.xz) |
+| Any x86 Syncloud OS | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-amd64-19.10.img.xz) |
 
 #### Write Image
 

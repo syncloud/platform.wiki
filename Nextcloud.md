@@ -34,6 +34,14 @@ wget apps.syncloud.org/apps/nextcloud_190129406_$(dpkg --print-architecture).sna
 
 snap install nextcloud_190129406_$(dpkg --print-architecture).snap --devmode
 ````
+Version 15
+
+````
+wget apps.syncloud.org/apps/nextcloud_19102646_$(dpkg --print-architecture).snap
+
+snap install nextcloud_19102646_$(dpkg --print-architecture).snap --devmode
+````
+
 
 Go back to stable
 

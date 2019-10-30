@@ -27,13 +27,6 @@ snap run nextcloud.psql
 
 ## Upgrade to a specific version
 
-Version 14
-
-````
-wget apps.syncloud.org/apps/nextcloud_190129406_$(dpkg --print-architecture).snap
-
-snap install nextcloud_190129406_$(dpkg --print-architecture).snap --devmode
-````
 Version 15
 
 ````

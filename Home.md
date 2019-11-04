@@ -14,6 +14,7 @@ Here's the list of supported boards and links to image files:
 | [BeagleBone Black](http://beagleboard.org/Products/BeagleBone+Black) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-beagleboneblack-19.10.img.xz) |
 | [Raspberry Pi 2 (B)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-raspberrypi2-19.10.img.xz) |
 | [Raspberry Pi 3 (B, B+)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-raspberrypi3-19.10.img.xz) |
+| [Raspberry Pi 4 (B)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-raspberrypi4-19.10.img.xz) |
 | [Odroid C2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G145457216438) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-odroid-c2-19.10.img.xz) |
 | [Odroid XU3](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G140448267127) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-odroid-xu3and4-19.10.img.xz) |
 | [Odroid HC1](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G150229074090) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-odroid-xu3and4-19.10.img.xz) |

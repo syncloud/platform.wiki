@@ -1,4 +1,4 @@
-Syncloud uses a nodifued version of snapd to be able to use a plain http based backend app store.
+Syncloud uses a modified version of snapd to be able to use a plain http based backend app store.
 
 ### Manual upgrade
 

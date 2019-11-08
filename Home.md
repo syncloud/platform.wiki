@@ -1,4 +1,4 @@
-Building Syncloud device is easy. You will need arm or x86 computer, power adapter, ethernet cable, disk or SD card. You will also need a computer to create a boot disk or SD card. Just follow the instruction below.
+Building Syncloud device is easy. You will need an arm or an x64 computer, power adapter, ethernet cable, disk or SD card. You will also need a computer to create a boot disk or SD card. Just follow the instruction below.
 #### Download Image
 Here's the list of supported boards and links to image files:
 
@@ -26,8 +26,8 @@ Here's the list of supported boards and links to image files:
 | [Helios4](http://kobol.io/helios4) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-helios4-19.10.img.xz) |
 | [Rock64](https://www.pine64.org) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-rock64-19.10.img.xz) |
 | Any x86 [Virtual Box](https://www.virtualbox.org/wiki/Downloads) | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-amd64-19.10.vdi.xz), [info](https://github.com/syncloud/platform/wiki/Virtual-Box) |
-| Any x86 Linux [Docker](https://www.docker.com/) | [info](https://github.com/syncloud/platform/wiki/Docker)|
-| Any x86 Syncloud OS | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-amd64-19.10.img.xz) |
+| Any x64 Linux [Docker](https://www.docker.com/) | [info](https://github.com/syncloud/platform/wiki/Docker)|
+| Any x64 Syncloud OS | [Download](https://github.com/syncloud/platform/releases/download/19.10/syncloud-amd64-19.10.img.xz) |
 
 #### Write Image
 

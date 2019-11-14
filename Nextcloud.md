@@ -11,8 +11,13 @@ snap run nextcloud.occ preview:generate-all -vvv
 ````
 ## File scan
 
-Sometimes you may want to copy files directly to user's data directory or use disk with existing Nextcloud data directory, run this command to discover them:
+Sometimes you may want to copy files directly to user's data directory or use disk with existing Nextcloud data directory.
 
+Copy your files by attaching storage disk to your PC to this
+disk directory: /nextcloud/[user]/files
+Then reattach it back to Syncloud device and activate in storage settings.
+
+Scan files to Nextcloud by running this command on the device:
 ````
 snap run nextcloud.occ files:scan --all
 ````

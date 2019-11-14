@@ -22,7 +22,7 @@ You can use standalone mail apps (like K-9 Mail) to read and send email using yo
 
 Fetching: 993 (IMAP SSL/TLS)
 
-Sending: 587 (Sumbission)
+Sending: 465 (SMTP SSL/TLS)
 
 Then use them in setting up your mail app.
 

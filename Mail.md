@@ -25,3 +25,7 @@ You can use standalone mail apps to read and send email using your Syncloud mail
 3. 587 (Sumbission)
 
 Then use them in setting up your mail app.
+
+You should use your device domain name: [user].syncloud.it (or corresponding custom domain) 
+
+

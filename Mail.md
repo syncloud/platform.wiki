@@ -21,7 +21,7 @@ While default web interface will allow you to do all you need it is possible to 
 You can use standalone mail apps to read and send email using your Syncloud mail server. For that you will have to open a few more ports on your router:
 
 1. 110 (POP)
-2. 143 (IMAP)
+2. 993 (IMAP SSL/TLS)
 3. 587 (Sumbission)
 
 Then use them in setting up your mail app.

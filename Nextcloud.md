@@ -9,13 +9,15 @@ snap run nextcloud.occ
 snap run nextcloud.occ preview:generate-all -vvv
 
 ````
+
+## Large existing file collections
+
+Use Nextcloud Client to sync your local files to Nextcloud device, it may take some time.
+
 ## File scan
 
-Sometimes you may want to copy files directly to user's data directory or use disk with existing Nextcloud data directory.
-
-Copy your files by attaching storage disk to your PC to this
-disk directory: /nextcloud/[user]/files
-Then reattach it back to Syncloud device and activate in storage settings.
+If you decide to attach a disk with existing files to Syncloud, make sure they are in the right directory: /nextcloud/[user]/files
+Then Attach it to Syncloud device and activate in storage settings.
 
 Scan files to Nextcloud by running this command on the device:
 ````

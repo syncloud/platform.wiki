@@ -20,9 +20,8 @@ This will allow you to receive email sent to your device mail.
 While default web interface will allow you to do all you need it is possible to use alternative mail apps.
 You can use standalone mail apps (like K-9 Mail) to read and send email using your Syncloud mail server. For that you will have to open a few more ports on your router:
 
-Fetching: 993 (IMAP SSL/TLS)
-
-Sending: 465 (SMTP SSL/TLS)
+1. Fetching: 993 (IMAP SSL/TLS)
+2. Sending: 465 (SMTP SSL/TLS)
 
 Then use them in setting up your mail app.
 

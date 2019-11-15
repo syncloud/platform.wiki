@@ -5,15 +5,16 @@ You will lose an option to update dinamyc IP address (syncloud.it feature)
 ### DNS Server
 If you have a domain you own, make sure you have correct records on your DNS server:
 
-    A [IP] example.com
+    A [IPv4] example.com
+    AAAA [IPv6] example.com
     CNAME *.example.com example.com
 
 Second line is a wildcard record, on some DNS providers you can just enable wildcard feature for your domain.
 
 ## IPv4
 It should be one of these:
-* Device IP If you device has a public IP
-* Router's IP otherwise (request public IP from ISP you do not have one). Create corresponding port mappings to your device.
+* Device IP If your device has a public IP
+* Router's IP (request public IP from ISP you do not have one). Create corresponding port mappings to your device.
 
 ## IPv6 
 DNS should point to device IP as IPv6 is always public.

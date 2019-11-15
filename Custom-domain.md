@@ -11,12 +11,12 @@ If you have a domain you own, make sure you have correct records on your DNS ser
 Second line is a wildcard record, on some DNS providers you can just enable wildcard feature for your domain.
 
 ## IPv4
-It should one of these:
+It should be one of these:
 * Device IP If you device has a public IP
-* Router's IP otherwise (request public IP from ISP you do noylt have one). Create corresponding port mappings to your device.
+* Router's IP otherwise (request public IP from ISP you do not have one). Create corresponding port mappings to your device.
 
 ## IPv6 
-DNS should point to device IP as IPv6 is aleays public.
+DNS should point to device IP as IPv6 is always public.
 
 ### Hosts file (only if you have no DNS Server)
 

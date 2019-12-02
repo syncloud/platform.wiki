@@ -6,8 +6,8 @@ Apps are usual snaps plus Syncloud specific configuration snap hooks.
 
 ### Examples
 Any Syncloud app can be used as an example for building a new one.
-Ccomplex app: https://github.com/syncloud/nextcloud
-Simple app: https://github.com/syncloud/users
+* Complex app: https://github.com/syncloud/nextcloud
+* Simple app: https://github.com/syncloud/users
 
 ### App directory structure:
 

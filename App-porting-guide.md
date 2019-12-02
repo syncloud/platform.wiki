@@ -11,18 +11,34 @@ Any Syncloud app can be used as an example for building a new one.
 
 ### App directory structure:
 
-* bin: service start scripts
-* config: app configs
-* hooks: app lifecycle events, currently platform exposes a python library for interaction. Hooks include snap events (install, configure, post refresh) and Syncloud platform events (access change, storage change)
-* snap: snap package definition (name, services, commands)
-* integration: app integration and ui tests
+* **bin**: service start scripts
+* **config**: app configs
+* **hooks**: app lifecycle events, currently platform exposes a python library for interaction. Hooks include snap events (install, configure, post refresh) and Syncloud platform events (access change, storage change)
+* **snap**: snap package definition (name, services, commands)
+* **integration**: app integration and ui tests
+* **build.sh**: build script
+* **.drone.jsonnet**: CI build pipeline
 
 ### Building a package locally
+
+#### Build
+````
+./build.sh
+````
+
 We use Drone build server for automated builds.
-The simplest way to build a snap package locally is to run [drone cli](https://docs.drone.io/cli/install):
+It is possible to run done pipelin locally by using [drone cli](https://docs.drone.io/cli/install):
+
+#### Generate .drone.yml from .drone.jsonnet
+````
+/path/to/cli/drone jsonnet --stream
+````
+
+
 ````
 sudo arch=[amd64|arm] /path/to/cli/drone exec --trusted
 ````
+
 
 ### Install a package on a device
 ````

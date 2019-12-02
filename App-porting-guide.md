@@ -4,4 +4,16 @@ Changes include: Syncloud store support, more systemd parameters and no restrict
 
 Apps are usual snaps plus Syncloud specific configuration snap hooks.
 
-Check the following example: https://github.com/syncloud/nextcloud/tree/master/snap
+### Examples
+Any Syncloud app can be used as an example for building a new one.
+Ccomplex app: https://github.com/syncloud/nextcloud
+Simple app: https://github.com/syncloud/users
+
+#### App directory structure:
+
+* bin: service start scripts
+* config: app configs
+* hooks: app lifecycle events, currently platform exposes a python library for interaction. Hooks include snap events (install, configure, post refresh) and Syncloud platform events (access change, storage change)
+* snap: snap package definition (name, services, commands)
+
+

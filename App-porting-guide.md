@@ -19,7 +19,7 @@ Any Syncloud app can be used as an example for building a new one.
 
 ### Building a package locally
 We use Drone build server for automated builds.
-The simplest way to build a snap package locally is to run [drone cli](http://docs.drone.io/cli-installation):
+The simplest way to build a snap package locally is to run [drone cli](https://docs.drone.io/cli/install):
 ````
 sudo arch=[amd64|arm] /path/to/cli/drone exec
 ````

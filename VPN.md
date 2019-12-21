@@ -6,7 +6,7 @@ If your device is behind a router create a port forwarding rule:
 
 Open OpenVPN app on your device and create a certificate in certificates section and click on it to download [you name].ovpn file.
 
-## Android/IPhone
+## Android/iPhone
 You can use official OpenVPN Connect app and load saved ovpn file.
 
 Now you can activate the connection and all the apps on the phone will access internet through your Syncloud device.

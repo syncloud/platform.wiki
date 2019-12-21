@@ -1,8 +1,8 @@
-To be able to use VPN on the device you need to install OpenVPN Syncloud app.
+Install OpenVPN Syncloud app.
 
 If your device is behind a router create a port forwarding rule:
 * Protocol: UDP
-* Port 1194
+* Port: 1194
 
 Open OpenVPN app on your device and create a certificate in certificates section and click on it to download [you name].ovpn file.
 

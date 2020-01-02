@@ -1,4 +1,4 @@
-External.access can be enabled from Settings - Network section.
+External access can be enabled from Settings - Network section.
 
 ### Automatic mode
 

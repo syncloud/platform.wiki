@@ -27,4 +27,6 @@ Then use them in setting up your mail app.
 
 You should use your device domain name: [user].syncloud.it (or corresponding custom domain) 
 
+## SPAM
 
+If you are using dynamic IPv4 address your mail may be marked as spam by mail providers. In this case you need to get a static IPv4 or switch to IPv6 ready Internet Provider.

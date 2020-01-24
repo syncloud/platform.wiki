@@ -5,7 +5,7 @@ Some boards like Odroid HC1/HC2 have SATA slot. Unfortunately you cannot boot di
 
 2. Write Syncloud image to SD card using USB/SD adapter (with Etcher).
 
-#### On device (validate)
+#### On device
 
 1. Attach both SD card and SATA disk to the board and power on.
 2. Install pciutils

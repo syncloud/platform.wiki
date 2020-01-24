@@ -8,9 +8,9 @@ Some boards like Odroid HC1/HC2 have SATA slot. Unfortunately you cannot boot di
 #### On device
 
 1. Attach both SD card and SATA disk to the board and power on.
-2. Install pciutils
+2. Install utils
 ````
-sudo apt install pciutils
+sudo apt install pciutils e2fsprogs
 ````
 3. Disable SD card boot mode
 ````

@@ -1,25 +1,24 @@
 Some boards like Odroid HC1/HC2 have SATA slot. Unfortunately you cannot boot directly from it at the moment. Here is the workaround we use.
 
 #### On a PC (prepare)
-
+Install pciutils
+````
+sudo apt install pciutils
+````
 1. SD card
 
-    1. Install pciutils
-       ````
-       sudo apt install pciutils
-       ````
-    2. Write Syncloud image to SD card using USB/SD adapter (with Etcher).
-    3. Find you sd card
+    1. Write Syncloud image to SD card using USB/SD adapter (with Etcher).
+    2. Find you sd card
        ````
        lsblk -f
        ````
-    4. You will see something like this:
+    3. You will see something like this:
        ````
        sdb                                                        
        ├─sdb1 vfat     boot  52AA-6867                            
        └─sdb2 ext4           e139ce78-9841-40fe-8823-96a304a09859
        ````
-    5. Reset boot partition label with the following command (for example: /dev/mmcblk0p2):
+    4. Reset boot partition label with the following command (for example: /dev/mmcblk0p2):
        ````
        sudo tune2fs -U clear /dev/sdb2
        ````

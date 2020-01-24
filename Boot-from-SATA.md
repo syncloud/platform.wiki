@@ -18,7 +18,7 @@ sudo apt install pciutils
        ├─sdb1 vfat     boot  52AA-6867                            
        └─sdb2 ext4           e139ce78-9841-40fe-8823-96a304a09859
        ````
-    4. Reset boot partition label with the following command (for example: /dev/mmcblk0p2):
+    4. Reset boot partition label with the following command (for example: /dev/sdb2):
        ````
        sudo tune2fs -U clear /dev/sdb2
        ````
@@ -53,4 +53,10 @@ mmcblk1
 sda                                                           
 ├─sda2      ext4         e139ce78-9841-40fe-8823-96a304a09859 /
 └─sda1      vfat   boot  52AA-6867
+````
+
+Fix (if no Linux PC is available)
+````
+sudo tune2fs -U clear /dev/mmcblk1p2
+````
 ````

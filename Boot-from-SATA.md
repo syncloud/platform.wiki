@@ -5,28 +5,6 @@ Some boards like Odroid HC1/HC2 have SATA slot. Unfortunately you cannot boot di
 
 2. Write Syncloud image to SD card using USB/SD adapter (with Etcher).
 
-#### Disable SD card boot mode on a Linux PC (optional)
-
-Install pciutils
-````
-sudo apt install pciutils
-````
-1. Insert SD using USB adapter
-2. Find you sd card
-       ````
-       lsblk -f
-       ````
-    3. You will see something like this:
-       ````
-       sdb                                                        
-       ├─sdb1 vfat     boot  52AA-6867                            
-       └─sdb2 ext4           e139ce78-9841-40fe-8823-96a304a09859
-       ````
-    4. Reset boot partition label with the following command (for example: /dev/sdb2):
-       ````
-       sudo tune2fs -U clear /dev/sdb2
-       ````
-
 #### On device (validate)
 
 1. Attach both SD card and SATA disk to the board and power on.
@@ -44,7 +22,7 @@ sudo tune2fs -U clear /dev/mmcblk1p2
 lsblk -f
 ````
 
-You should see something like this output (boot flag is on /dev/sda2 line):
+You should see something like this output (MOUNTPOINT flag '/' is on /dev/sda2 line):
 ````
 root@odroid-xu3and4:~# lsblk -f
 NAME        FSTYPE LABEL UUID                                 MOUNTPOINT

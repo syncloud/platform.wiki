@@ -22,6 +22,7 @@ sudo apt install pciutils
        ````
        sudo tune2fs -U clear /dev/sdb2
        ````
+It is not possible to fix boot on a running device.
 
 2. SATA disk
 

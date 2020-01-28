@@ -31,10 +31,6 @@ sudo apt install pciutils
 
 #### On device (validate)
 
-Install pciutils
-````
-sudo apt install pciutils
-````
 To check if you did everything correctly, run this after the boot on the device:
 
 ````
@@ -53,10 +49,4 @@ mmcblk1
 sda                                                           
 ├─sda2      ext4         e139ce78-9841-40fe-8823-96a304a09859 /
 └─sda1      vfat   boot  52AA-6867
-````
-
-Fix (if no Linux PC is available)
-````
-sudo tune2fs -U clear /dev/mmcblk1p2
-````
 ````

@@ -1,53 +1,5 @@
-Some boards like Odroid HC1/HC2 have SATA slot. Unfortunately you cannot boot directly from it at the moment. Here is the workaround we use.
+Some boards like Odroid HC1/HC2 have SATA slot. Unfortunately you cannot boot directly from it and not use SD card at the moment.
 
-#### On a PC (prepare)
-Install pciutils
-````
-sudo apt install pciutils
-````
-1. SD card
+The workaround is to write special SD image to SD card and SATA image to SATA disk. This way all OS related files and apps themselves will stay on SATA disk.
 
-    1. Write Syncloud image to SD card using USB/SD adapter (with Etcher).
-    2. Find you sd card
-       ````
-       lsblk -f
-       ````
-    3. You will see something like this:
-       ````
-       sdb                                                        
-       ├─sdb1 vfat     boot  52AA-6867                            
-       └─sdb2 ext4           e139ce78-9841-40fe-8823-96a304a09859
-       ````
-    4. Reset boot partition label with the following command (for example: /dev/sdb2):
-       ````
-       sudo tune2fs -U clear /dev/sdb2
-       ````
-It is not possible to fix boot on a running device.
-
-2. SATA disk
-
-    Write Syncloud image to SATA disk using any USB/SATA adapter (with Etcher).
-
-3. Insert both into the board and boot
-
-#### On device (validate)
-
-To check if you did everything correctly, run this after the boot on the device:
-
-````
-lsblk -f
-````
-
-You should see something like this output:
-````
-root@odroid-xu3and4:~# lsblk -f
-NAME        FSTYPE LABEL UUID                                 MOUNTPOINT
-sdb                                                           
-└─sdb1      ext4         902ac45e-f2ac-47e0-a39d-eaf8ec1e693a /opt/disk/external
-mmcblk1                                                       
-├─mmcblk1p1 vfat   boot  52AA-6867                            
-└─mmcblk1p2 ext4                                              
-sda                                                           
-├─sda2      ext4         e139ce78-9841-40fe-8823-96a304a09859 /
-└─sda1      vfat   boot  52AA-6867
-````
+You still need to keep SD card inserted as it is used to load kernel at the boot.

@@ -4,4 +4,13 @@ The workaround is to write special SD image to SD card and SATA image to SATA di
 
 You still need to keep SD card inserted as it is used to load kernel at the boot.
 
-Do not forget to expand file system from Settings - Storage before installing any app.
+### Size
+
+By default image size is 3GB.
+To expand file system to take real disk size use Settings - Storage - Boot expand before installing any app.
+
+If disk still shows 3GB run this command:
+
+````
+/snap/platform/current/bin/resize-sd-partition.sh
+````

@@ -24,6 +24,15 @@ Scan files to Nextcloud by running this command on the device:
 snap run nextcloud.occ files:scan --all
 ````
 
+## Trash cleanup
+
+This will permanently remove all deleted files.
+It is also a workaround for Trash problems when Nextcloud is installed over existing deleted files in user storage directory.
+
+```
+snap run nextcloud.occ trashbin:cleanup --all-users
+```
+ 
 ## Database
 
 To enter a database shell use the folowing command:

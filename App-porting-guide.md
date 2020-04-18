@@ -19,7 +19,13 @@ Any Syncloud app can be used as an example for building a new one.
 * **build.sh**: build script
 * **.drone.jsonnet**: CI build pipeline
 
+### What to include into an app
+
+According snap and to common sense you need to include everything app needs to run and it should not depend on anything except kernel API. This includes databases, web servers, caches and etc. This allows us to safely update apps anytime we want for a fix or a newer version. In future all Linux distributions will be organized like this.
+
 ### Building a package locally
+
+Any package requires a build, as you cannot commit binaries to the git. Build script brings all the dependant services (database, language ...) into the right places and creates a single archive using a squashfs (app-[version].snap) which you can install later on the device or publish to our store for everyone to use.
 
 #### Build
 ````
@@ -30,6 +36,9 @@ We use Drone build server for automated builds.
 It is possible to run done pipelin locally by using [drone cli](https://docs.drone.io/cli/install):
 
 #### Generate .drone.yml from .drone.jsonnet
+
+Jsonnet format is not supported by drone ci but they encourage developers to use it for complex pipeline definition and provide a converter to a supported yml format. Usually both files are stored in the source and every time you change jsonnet you regenerate yml. This may change in future if drone starts to support jsonnet natively.
+
 ````
 /path/to/cli/drone jsonnet --stream
 ````

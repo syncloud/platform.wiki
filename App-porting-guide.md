@@ -28,6 +28,9 @@ According snap and to common sense you need to include everything app needs to r
 Any package requires a build, as you cannot commit binaries to the git. Build script brings all the dependant services (database, language ...) into the right places and creates a single archive using a squashfs (app-[version].snap) which you can install later on the device or publish to our store for everyone to use.
 
 #### Build
+
+This file is a key step of the build process and must be run on Linux while development. Later it is run using drone ci which will download needed docker images for clean build also only on Linux with docker.
+
 ````
 ./build.sh
 ````

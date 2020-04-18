@@ -32,8 +32,8 @@ Any package requires a build, as you cannot commit binaries to the git. Build sc
 ./build.sh
 ````
 
-We use Drone build server for automated builds.
-It is possible to run done pipelin locally by using [drone cli](https://docs.drone.io/cli/install):
+We use Drone CI build server for automated builds with high level steps (pipeline) defined in .drone.yml
+It is possible to run done pipeline locally by using [drone cli](https://docs.drone.io/cli/install):
 
 #### Generate .drone.yml from .drone.jsonnet
 

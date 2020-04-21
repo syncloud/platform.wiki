@@ -27,18 +27,12 @@ According snap and to common sense you need to include everything app needs to r
 
 Any package requires a build, as you cannot commit binaries to the git. Build script brings all the dependant services (database, language ...) into the right places and creates a single archive using a squashfs (app-[version].snap) which you can install later on the device or publish to our store for everyone to use.
 
-#### Build
+### Build
 
-This file is a key step of the build process and must be run on Linux while development. Later it is run using drone ci which will download needed docker images for clean build also only on Linux with docker.
+We use [Drone CI](https://docs.drone.io) build server for automated builds with high level steps (pipeline) defined in .drone.yml
+It is possible to run done pipeline locally by using [drone cli](https://docs.drone.io/cli/install)
 
-````
-./build.sh
-````
-
-We use Drone CI build server for automated builds with high level steps (pipeline) defined in .drone.yml
-It is possible to run done pipeline locally by using [drone cli](https://docs.drone.io/cli/install):
-
-#### Generate .drone.yml from .drone.jsonnet
+#### Convert .drone.jsonnet to .drone.yml (if modified)
 
 Jsonnet format is not supported by drone ci but they encourage developers to use it for complex pipeline definition and provide a converter to a supported yml format. Usually both files are stored in the source and every time you change jsonnet you regenerate yml. This may change in future if drone starts to support jsonnet natively.
 
@@ -46,13 +40,14 @@ Jsonnet format is not supported by drone ci but they encourage developers to use
 /path/to/cli/drone jsonnet --stream
 ````
 
+#### Build snap package
 
 ````
-sudo arch=[amd64|arm] /path/to/cli/drone exec --trusted
+sudo /path/to/cli/drone exec --pipeline=[amd64|arm] --trusted
 ````
 
 
-### Install a package on a device
+#### Install a package on a device
 ````
 snap install --devmode /path/to/package.snap
 ````

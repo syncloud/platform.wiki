@@ -25,7 +25,7 @@ According snap and to common sense you need to include everything app needs to r
 
 ### Building a package locally
 
-Any package requires a build, as you cannot commit binaries to the git. Build script brings all the dependant services (database, language ...) into the right places and creates a single archive using a squashfs (app-[version].snap) which you can install later on the device or publish to our store for everyone to use.
+Build script brings all the dependent services (database, language ...) into the right places and creates a single archive using a squashfs (app-[version].snap) which you can install later on the device or publish to our store for everyone to use.
 
 ### Build
 

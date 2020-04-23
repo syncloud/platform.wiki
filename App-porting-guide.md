@@ -1,4 +1,4 @@
-We run a modified Snapd instance on device (https://github.com/syncloud/snapd)
+We run a modified [Snapd](https://snapcraft.io) instance on device (https://github.com/syncloud/snapd)
 
 Changes include: Syncloud store support, more systemd parameters and no restrictions (confine, apparmor)
 

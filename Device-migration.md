@@ -4,7 +4,7 @@ First of all you need another device bought or built.
 
 ### Your are using external usb hard disk (recommend)
 
-Attach your USB disk to new device and install your apps.
+Attach your USB disk to new device and install your apps. They will detect your existing data.
 
 ### Using internal disk only (not recommended)
 

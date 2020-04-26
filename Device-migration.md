@@ -2,9 +2,9 @@ Depending on your setup there are few options to migrate your data between devic
 
 First of all you need another device bought or built.
 
-### Your are using external usb hard disk (recommend)
+### Your have activated and  using external usb hard disk (recommend)
 
-Attach your USB disk to new device and install your apps. They will detect your existing data.
+Attach your USB disk to the new device and install your apps. They will detect your existing data.
 
 ### Using internal disk only (not recommended)
 

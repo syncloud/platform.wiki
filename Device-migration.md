@@ -1,6 +1,6 @@
 Depending on your setup there are few options to migrate your data between devices.
 
-First of all you need another device bought at built.
+First of all you need another device bought or built.
 
 ### Your are using external usb hard disk (recommend)
 

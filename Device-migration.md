@@ -1,4 +1,11 @@
 Depending on your setup there are few options to migrate your data between devices.
 
-* Your are using external usb hard
-* Using internal disk only
+First of all you need another device bought at built.
+
+### Your are using external usb hard disk (recommend)
+
+Attach your USB disk to new device and install your apps.
+
+### Using internal disk only (not recommended)
+
+Manually copy /data dir to your new device.

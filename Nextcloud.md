@@ -49,9 +49,7 @@ git clone https://codeberg.org/BernieO/calcardbackup.git
 cd calcardbackup
 mkdir backup
 sudo chown -R nextcloud:nextcloud .
-sed 's/psql/snap run nextcloud\.psql/g' -i calcardbackup
-sed 's/nextcloud.mysql-client/snap run nextcloud\.psql/g' -i calcardbackup
-sudo -u nextcloud ./calcardbackup "/var/snap/nextcloud/current/nextcloud" -o backup
+sudo -u nextcloud PATH="${PATH}:/snap/bin" ./calcardbackup /var/snap/nextcloud/current/nextcloud -p -o backup
 ```
 
 ## Upgrade to a specific version

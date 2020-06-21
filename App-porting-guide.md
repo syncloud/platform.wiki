@@ -6,8 +6,9 @@ Apps are usual snaps plus Syncloud specific configuration snap hooks.
 
 ### Examples
 Any Syncloud app can be used as an example for building a new one.
-* Complex app (PHP): https://github.com/syncloud/nextcloud
-* Simple app (Python): https://github.com/syncloud/users
+* PHP: https://github.com/syncloud/nextcloud
+* Python: https://github.com/syncloud/users
+* JavaScript (NodeJS): https://github.com/syncloud/rocketchat
 
 ### App directory structure:
 

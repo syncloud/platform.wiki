@@ -4,6 +4,10 @@ Changes include: Syncloud store support, more systemd parameters and no restrict
 
 Apps are usual snaps plus Syncloud specific configuration snap hooks.
 
+### Before porting
+Ideally app should have a web interface and a way to authenticate against LDAP.
+LDAP authentication can be implemented by Syncloud for an app project if they are ready to accept it upstream.
+
 ### Examples
 Any Syncloud app can be used as an example for building a new one.
 * PHP: https://github.com/syncloud/nextcloud

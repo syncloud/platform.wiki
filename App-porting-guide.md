@@ -1,6 +1,14 @@
 We run a modified [Snapd](https://snapcraft.io) instance on device (https://github.com/syncloud/snapd)
 
-Changes include: Syncloud store support, more systemd parameters and no restrictions (confine, apparmor)
+### Syncloud Snapd differences 
+* Syncloud store support
+* More systemd parameters
+* No restrictions (confine, apparmor)
+
+### Syncloud Snap package building differences
+* No confine/apparmor definitions needed
+* We try to reuse [pre-built binaries](github.com/syncloud/3rdparty) for complex dependencies like languages or databases
+* We do not use [snapcraft](https://snapcraft.io/snapcraft) tool and just a plain build.sh to download/compile needed dependencies.
 
 Apps are usual snaps plus Syncloud specific configuration snap hooks.
 

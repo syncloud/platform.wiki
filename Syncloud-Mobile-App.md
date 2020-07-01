@@ -1,6 +1,6 @@
 There are two use cases for the app:
 
-1. It helps you to discovery your device in local network and opens its Web UI ([how to activate](https://github.com/syncloud/platform/wiki/Device-activation)).
+1. It helps you to discover your device in local network and opens its Web UI ([how to activate](https://github.com/syncloud/platform/wiki/Device-activation)).
 2. Shows your existing devices (same as here [Syncloud.it account](https://www.syncloud.it))
 
 Mobile markets:

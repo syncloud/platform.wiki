@@ -4,9 +4,17 @@ First of all you need another device bought or built.
 
 ### Your have activated and  using external usb hard disk (recommend)
 
-* Attach your USB disk to the new device. Go to Settings - Storage and
-make it active (no "Format", in order to preserve your data)
+* Upgrade all the installed apps and system.
+
+* Backup all the installed apps.
+
+* Detach USB disk.
+
+* Attach your USB disk to the new device.
+* Activate your disk in Settings - Storage (do not "Format", in order to preserve your data)
 * Install your apps. They will detect your existing data.
+* Restore your app backups.
+* Recreate your users with Users app. Users will automatically see their data in apps if their account names are the same as before the migration.
 
 ### Using internal disk only (not recommended)
 

@@ -5,9 +5,7 @@ You have create a user yourself and make it an admin for now.
 To make youself an admin you need to run diaspora console:
 
 ````
-source /var/snap/diaspora/common/config/diaspora.env
-cd /snap/diaspora/current/diaspora
-bundle exec rails console
+snap run diaspora.console
 ````
 
 Do not worry about logging error.

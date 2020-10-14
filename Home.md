@@ -13,7 +13,7 @@ Here's the list of supported boards and links to image files:
 | [Cubietruck](http://cubieboard.org) | [Download](https://github.com/syncloud/platform/releases/download/20.06/syncloud-cubietruck-20.06.img.xz) |
 | [BeagleBone Black](http://beagleboard.org/Products/BeagleBone+Black) | [Download](https://github.com/syncloud/platform/releases/download/20.06/syncloud-beagleboneblack-20.06.img.xz) |
 | [Raspberry Pi 2 (B)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/20.06/syncloud-raspberrypi2-20.06.img.xz) |
-| [Raspberry Pi 3/4 (B, B+)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/20.06/syncloud-raspberrypi4-20.06.img.xz) |
+| [Raspberry Pi 3/4 (B/B+, 4G/8G)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/platform/releases/download/20.06/syncloud-raspberrypi-20.06.img.xz) |
 | [Odroid C2](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G145457216438) | [Download](https://github.com/syncloud/platform/releases/download/20.06/syncloud-odroid-c2-20.06.img.xz) |
 | [Odroid XU3](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G140448267127) | [Download](https://github.com/syncloud/platform/releases/download/20.06/syncloud-odroid-xu3and4-20.06.img.xz) |
 | [Odroid HC1](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G150229074090) | [SD](https://github.com/syncloud/platform/releases/download/20.06/syncloud-odroid-xu3and4-sd-20.06.img.xz), [SATA](https://github.com/syncloud/platform/releases/download/20.06/syncloud-odroid-xu3and4-20.06.img.xz), [info](https://github.com/syncloud/platform/wiki/Boot-from-SATA) |

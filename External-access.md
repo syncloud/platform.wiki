@@ -8,7 +8,7 @@ If UPnP is enabled on your router than you should get port mappings created auto
 
 If you get default ports created (80 and 443) you are good otherwise you may need to use manual port mapping mode.
 
-### Manual port mapping (recommend)
+### Manual port mapping (recommended)
 
 In case of UPnP is not available on the router or it creates non default ports you will need to create port mappings manually on your router.
 

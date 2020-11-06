@@ -52,6 +52,13 @@ sudo chown -R nextcloud:nextcloud .
 sudo -u nextcloud PATH="${PATH}:/snap/bin" ./calcardbackup /var/snap/nextcloud/current/nextcloud -p -o backup
 ```
 
+## Fix admin rights
+
+```
+snap run nextcloud.psql -c "update oc_ldap_group_mapping set owncloud_name = 'admin'"
+
+snap run nextcloud.psql -c "update oc_ldap_group_members set owncloudname = 'admin'"
+```
 ## Upgrade to a specific version
 
 Version 15

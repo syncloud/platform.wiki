@@ -2,7 +2,7 @@
 2. Extract syncloud-vbox-[version].vdi.xz file into syncloud-vbox-[version].vdi
 3. Extend disk (default is only 3GB). This will give you 50GB.
 ````
-VBoxManage modifymedium disk syncloud-vbox-[version].vdi --resize 50000
+VBoxManage modifymedium disk syncloud-amd64-[version].vdi --resize 50000
 ````
 
 4. Create VM based on Debian x64

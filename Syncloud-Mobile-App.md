@@ -6,7 +6,7 @@ There are two use cases for the app:
 Mobile markets:
 1. [Android](https://play.google.com/store/apps/details?id=org.syncloud.android) app is available.
 
-1. IPhone app was removed and not working (feel free to [help us](https://github.com/syncloud/platform/issues/386))
+2. IPhone app
 
 Q: Do I have to use Syncloud App to access Syncloud apps?<br />
 A: No, all the apps provide their own Web or Mobile apps.

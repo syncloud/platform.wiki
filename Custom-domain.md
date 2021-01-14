@@ -1,6 +1,6 @@
 If you do not want to use our domain service (syncloud.it) you can activate device with your own custom domain.
 
-You will lose an option to update dinamyc IP address (syncloud.it feature)
+You will lose an option to update dinamyc IP address (syncloud.it feature). Other than this there is no limitation in device or apps.
 
 ### DNS Server
 If you have a domain you own, make sure you have correct records on your DNS server:

@@ -1,7 +1,7 @@
 To run Syncloud image under docker use the following command:
 
 ````
-docker create --privileged --name syncloud -p 443:443 -p 80:80 -v /storage:/opt/disk/internal syncloud/platform-buster-[amd64|arm] /sbin/init
+docker create --privileged --name syncloud -p 443:443 -p 80:80 -v /storage:/opt/disk/internal syncloud/platform-buster-amd64 /sbin/init
 
 docker start syncloud
 

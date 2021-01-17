@@ -33,11 +33,11 @@ Here's the list of supported boards and links to image files:
 
 #### Write Image
 
-1. Write image to a disk or SD card with [Etcher image writer](https://etcher.io)
+1. Write image to a disk and/or SD card with [Etcher image writer](https://etcher.io)
 
 Be careful and detach other external drives before writing so you do not erase everything from it accidentally.
 
-2. Insert disk or SD card into device and boot it.
+2. Insert disk and/or SD card into device and boot it.
 
 Your Syncloud device is ready. Follow [this instruction](http://syncloud.org/setup.html) to activate it.
 

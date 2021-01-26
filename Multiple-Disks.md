@@ -13,8 +13,10 @@ But there are many options on the market (arm, amd64), here a list of relatively
 ### RAID
 Refer to this documentation to create a RAID: https://wiki.kobol.io/helios4/mdadm
 
-* Format of Raid disks is not yet implemented ()
-* Raid disk should not be mounted before activation
+1. Create a single partition table on raid disk
+2. Format the partition with ext4 filesystem (manually, not using Syncloud UI https://github.com/syncloud/platform/issues/571)
+3. Make sure it is not mounted
+3. Activate
 
 You can activate a raid disk from Storage
 

@@ -1,5 +1,5 @@
 #### Activate external disk
-Syncloud allows you to activate an external disk (USB or SATA) and automatically use it for data files in your apps.
+Syncloud allows you to activate additional external disk (USB or SATA) for data storage in your apps.
 
 Supported file system with a partition: ext4.
 

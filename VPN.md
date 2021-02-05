@@ -1,3 +1,5 @@
+OpenVPN app allows you to access your home/office network from outside. Also it allows you to browse Internet through your home/office Internet provider while being anywhere in the world.
+
 Install OpenVPN Syncloud app.
 
 If your device is behind a router create a port forwarding rule:

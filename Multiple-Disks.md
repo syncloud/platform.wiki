@@ -14,7 +14,9 @@ But there are many options on the market (arm, amd64), here a list of relatively
 Refer to this documentation to create a RAID: https://wiki.kobol.io/helios4/mdadm
 
 1. Create a single partition table on raid disk
-2. Format the partition with ext4 filesystem (manually, not using Syncloud UI https://github.com/syncloud/platform/issues/571)
+2. Format the partition with ext4 filesystem
 3. Make sure it is not mounted
 4. Activate from Settings - Storage
 
+### Proper Syncloud UI support
+Issue: https://github.com/syncloud/platform/issues/571

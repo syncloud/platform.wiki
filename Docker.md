@@ -15,6 +15,14 @@ Restart:
 sudo systemctl restart docker
 ```
 
+Otherwise container will not function after restart and you will see something like this in your /var/log/syslog:
+```
+kernel: systemd[1]: Failed to attach 1 to compat systemd cgroup /docker/.../init.scope: No such file or directory
+kernel: systemd[1]: Failed to open pin file: No such file or directory
+kernel: systemd[1]: Failed to allocate manager object: No such file or directory
+kernel: systemd[1]: Freezing execution.
+```
+
 ### Start Syncloud container
 
 ````

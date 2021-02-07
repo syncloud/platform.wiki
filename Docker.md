@@ -1,5 +1,21 @@
 To run Syncloud image under docker use the following command:
 
+### Prepare docker
+
+Make sure you are using systemd cgroupdriver
+
+Edit: `/etc/docker/daemon.json`
+```
+{
+  "exec-opts": ["native.cgroupdriver=systemd"]
+}
+```
+Restart: 
+```
+sudo systemctl restart docker
+```
+
+### Start Syncloud container
 
 ````
 docker run \

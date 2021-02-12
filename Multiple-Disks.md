@@ -16,7 +16,8 @@ Refer to this documentation to create a RAID: https://wiki.kobol.io/helios4/mdad
 1. Create a single partition table on raid disk
 2. Format the partition with ext4 filesystem
 3. Make sure it is not mounted
-4. Activate from Settings - Storage
+4. Do not use Storage Format button
+5. Activate: Settings - Storage Activate 
 
 ### Proper Syncloud UI support
 Issue: https://github.com/syncloud/platform/issues/571

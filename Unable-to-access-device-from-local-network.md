@@ -20,6 +20,13 @@ Probably your router does not allow DNS which points to a local IP.
 
 Fritzbox for example allows to add an exception: https://en.avm.de/service/fritzbox/fritzbox-7390/knowledge-base/publication/show/663_No-DNS-resolution-of-private-IP-addresses/
 
+### Phone DNS issue
+
+Install DNS app [DNSDig on Android](https://play.google.com/store/apps/details?id=com.a2raco.dnsdig) or [Deep Dig on iPhone](https://apps.apple.com/us/app/isc-dig/id1115648880)
+
+Enter your domain name and get IP. This will tell you if your local DNS provider is good or if you need to switch to 8.8.8.8 for example.
+
+
 ### External access is enabled
 
 Some routers do not support accessing devices in local network by their external router IP address (NAT Loopback).

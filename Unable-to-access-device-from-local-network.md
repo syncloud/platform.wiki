@@ -26,6 +26,7 @@ Install DNS app [DNSDig on Android](https://play.google.com/store/apps/details?i
 
 Enter your domain name and if get IP. This will tell you if your local DNS provider is good or if you need to switch to 8.8.8.8 (dns.google) for example.
 
+If you do not know how to switch DNS on your phone google can help you.
 
 ### External access is enabled
 

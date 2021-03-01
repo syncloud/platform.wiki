@@ -24,7 +24,7 @@ Fritzbox for example allows to add an exception: https://en.avm.de/service/fritz
 
 Install DNS app [DNSDig on Android](https://play.google.com/store/apps/details?id=com.a2raco.dnsdig) or [Deep Dig on iPhone](https://apps.apple.com/us/app/isc-dig/id1115648880)
 
-Enter your domain name and get IP. This will tell you if your local DNS provider is good or if you need to switch to 8.8.8.8 for example.
+Enter your domain name and if get IP. This will tell you if your local DNS provider is good or if you need to switch to 8.8.8.8 (dns.google) for example.
 
 
 ### External access is enabled

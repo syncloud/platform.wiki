@@ -1,4 +1,4 @@
-You could use FileZilla to connect to your device   files.
+You can use FileZilla to connect to your device to manage files.
 
 Download: https://filezilla-project.org/download.php
 

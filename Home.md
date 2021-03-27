@@ -27,7 +27,7 @@ Here's the list of supported boards and links to image files:
 | [Odroid U3](https://www.hardkernel.com/shop/odroid-u3) | [Download](https://github.com/syncloud/platform/releases/download/21.01/syncloud-odroid-u3-21.01.img.xz) |
 | [Tinker](https://www.asus.com/uk/Single-Board-Computer/Tinker-Board) | [Download](https://github.com/syncloud/platform/releases/download/21.01/syncloud-tinker-21.01.img.xz) |
 | [Helios4](http://kobol.io/helios4) | [Download](https://github.com/syncloud/platform/releases/download/21.01/syncloud-helios4-21.01.img.xz) |
-| [Helios64](http://kobol.io/helios64) | [Download](https://github.com/syncloud/platform/releases/download/20.10-rc1/syncloud-helios64-21.01.img.xz) |
+| [Helios64](http://kobol.io/helios64) | [Download](https://github.com/syncloud/platform/releases/download/21.01/syncloud-helios64-21.01.img.xz) |
 | [Rock64](https://www.pine64.org) | [Download](https://github.com/syncloud/platform/releases/download/21.01/syncloud-rock64-21.01.img.xz) |
 | x64 [Virtual Box](https://www.virtualbox.org/wiki/Downloads) | [Download](https://github.com/syncloud/platform/releases/download/21.01/syncloud-amd64-21.01.vdi.xz), [info](https://github.com/syncloud/platform/wiki/Virtual-Box) |
 | x64 Linux [Docker](https://www.docker.com/) | [info](https://github.com/syncloud/platform/wiki/Docker)|

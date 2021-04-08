@@ -8,5 +8,5 @@ Device file storage (/data) is located either on an internal disk or on an exter
 
 #### Automatic data backup
 
-Current solution is to have a second Syncloud device and install Syncthing app from the store on both.
+Current solution is to have a second device (Syncloud or not) and install Syncthing app from the store on both.
 Then using relatively simple and intuitive Syncthing user interface configure what part of your disk to backup form the main device to the second.

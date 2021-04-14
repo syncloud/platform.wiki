@@ -11,3 +11,11 @@ Also you will need to assign your device credentials to secure your device.
 If none of this works, you need to check network connection or correctness of image.
 
 Check [Report Problems](https://github.com/syncloud/platform/wiki/Report-problems)
+
+### Forgot device password
+
+The only way to reset device activation if you do not remember the password is to remove the following file on the main disk:
+
+```
+/var/snap/platform/common/platform.db
+```

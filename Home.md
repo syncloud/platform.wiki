@@ -43,9 +43,3 @@ Be careful and detach other external drives before writing so you do not erase e
 2. Insert disk and/or SD card into device and boot it.
 
 Your Syncloud device is ready. Follow [this instruction](http://syncloud.org/setup.html) to activate it.
-
-#### SSH
-
-Default SSH credentials for non-activated device. Login: root, password: syncloud
-
-During the activation you will set your own device password which will become also your ssh root password.

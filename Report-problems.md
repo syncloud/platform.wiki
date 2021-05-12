@@ -9,7 +9,7 @@ You will need to run these commands using SSH (preferable way as you can copy pa
     ifconfig
     hostname -I
     ping google.com -c1
-    systemctl list-units --state=inactive --all --no-pager
+    systemctl status --state=inactive snap.* --no-pager
     journalctl -e | tail -100
     dmesg | tail -100
     ip route

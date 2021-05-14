@@ -1,3 +1,7 @@
+## Address
+
+If you install Mail app you can send and receive email using the address like: [user]@[domain name].syncloud.it
+
 ## Sending email
 You should be able to send email from Roundcube out of the box.
 

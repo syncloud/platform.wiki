@@ -1,5 +1,7 @@
 **WARNING**: you do not need to do this if you buy a device from us, it is all done and tested.
 
+### SD Card
+
 Some boards like Odroid HC1/HC2 have SATA slot. Unfortunately you cannot boot directly from it and not use SD card at the moment.
 
 The workaround is to write special SD image to SD card and SATA image to SATA disk. This way all OS related files and apps themselves will stay on SATA disk.

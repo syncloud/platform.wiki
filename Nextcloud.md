@@ -59,7 +59,7 @@ snap run nextcloud.psql -c "update oc_ldap_group_mapping set owncloud_name = 'ad
 
 snap run nextcloud.psql -c "update oc_ldap_group_members set owncloudname = 'admin'"
 ```
-## Upgrade to a specific version
+## Cannot upgrade from UI
 
 For Nextcloud app if you skip more than one version you need to run the following commands to the end of the list starting with the version next to your current one. For example if you are on v17 you need to run commands starting from Version 18 and continue to the end.
 

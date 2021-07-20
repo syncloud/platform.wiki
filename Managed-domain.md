@@ -7,6 +7,6 @@ To do that you need to:
 2. Activate device with Premium Plan and enter **example.com** as a device name.
 3. Go to https://syncloud.it and copy Name Servers under your domain.
 4. Go to Domain Registrar management web and enter name servers
-5. Wait for some time for DNS to update (~10 mins)
+5. Wait for DNS to update (~10 mins)
 6. Open **https//example.com** in a browser and install Nextcloud (if not installed already)
 7. Open **https//nextcloud.example.com** in a browser

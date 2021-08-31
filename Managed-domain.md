@@ -4,9 +4,10 @@ For example you own **example.com** with GoDaddy (or any other domain registrar)
 
 To do that you need to:
 1. Subscribe for Premium Services at https://syncloud.it/account
-2. Activate device with Premium Plan and enter **example.com** as a device name.
-3. Go to https://syncloud.it and copy Name Servers under your domain.
-4. Go to Domain Registrar management web and enter name servers
-5. Wait for DNS to update (~10 mins)
-6. Open **https//example.com** in a browser and install Nextcloud (if not installed already)
-7. Open **https//nextcloud.example.com** in a browser
+2. Update System from Settings - Updates
+3. Activate device with Premium Plan and enter **example.com** as a device name.
+4. Go to https://syncloud.it and copy Name Servers under your domain.
+5. Go to Domain Registrar management web and enter name servers
+6. Wait for DNS to update (~10 mins)
+7. Open **https//example.com** in a browser and install Nextcloud (if not installed already)
+8. Open **https//nextcloud.example.com** in a browser

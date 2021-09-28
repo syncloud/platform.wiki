@@ -19,5 +19,5 @@ The only way to reset device activation if you do not remember the password is t
 ```
 /var/snap/platform/common/platform.db # before version 2109251054
 
-/var/snap/platform/current/platform.db # before version 2109251054
+/var/snap/platform/current/platform.db # after version 2109251054
 ```

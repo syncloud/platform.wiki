@@ -17,5 +17,7 @@ Check [Report Problems](https://github.com/syncloud/platform/wiki/Report-problem
 The only way to reset device activation if you do not remember the password is to remove the following file on the main disk:
 
 ```
-/var/snap/platform/common/platform.db
+/var/snap/platform/common/platform.db # before version 2109251054
+
+/var/snap/platform/current/platform.db # before version 2109251054
 ```

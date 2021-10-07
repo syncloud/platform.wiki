@@ -42,6 +42,7 @@ Where /storage is a directory on your host with ext4 filesystem
 Architectures:
 1. platform-amd64
 2. platform-arm
+3. platform-arm64
 
 It should work on any Linux OS with docker installed.
 

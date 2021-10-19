@@ -110,7 +110,7 @@ snap install nextcloud_210214199_$(dpkg --print-architecture).snap --devmode
 
 Version 21
 ```
-wget apps.syncloud.org/apps/nextcloud_ 210624280_$(dpkg --print-architecture).snap
+wget apps.syncloud.org/apps/nextcloud_210624280_$(dpkg --print-architecture).snap
 
 snap install nextcloud_210624280_$(dpkg --print-architecture).snap --devmode
 ```

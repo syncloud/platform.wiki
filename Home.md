@@ -32,7 +32,7 @@ Here's the list of supported boards and links to image files:
 | x64 [Virtual Box](https://www.virtualbox.org/wiki/Downloads) | [Download](https://github.com/syncloud/platform/releases/download/21.09/syncloud-amd64-21.09.vdi.xz), [info](https://github.com/syncloud/platform/wiki/Virtual-Box) |
 | x64 Linux [Docker](https://www.docker.com/) | [info](https://github.com/syncloud/platform/wiki/Docker)|
 | x64 Syncloud OS [Legacy BIOS] | [Download](https://github.com/syncloud/platform/releases/download/21.09/syncloud-amd64-21.09.img.xz), [info](https://github.com/syncloud/platform/wiki/PC)|
-| x64 Syncloud OS [UEFI]| [Download](https://github.com/syncloud/platform/releases/download/21.09/syncloud-amd64-uefi-21.09.img.xz), [info](https://github.com/syncloud/platform/wiki/PC)|
+| x64 Syncloud OS [UEFI] recommended for NUC or any other Intel/AMD system| [Download](https://github.com/syncloud/platform/releases/download/21.09/syncloud-amd64-uefi-21.09.img.xz), [info](https://github.com/syncloud/platform/wiki/PC)|
 
 #### Write Image
 

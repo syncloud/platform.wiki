@@ -45,18 +45,10 @@ Build script brings all the dependent services (database, language ...) into the
 We use [Drone CI](https://docs.drone.io) build server for automated builds with high level steps (pipeline) defined in .drone.yml
 It is possible to run done pipeline locally by using [drone cli](https://docs.drone.io/cli/install)
 
-#### Convert .drone.jsonnet to .drone.yml (if modified)
-
-Jsonnet format is not supported by drone ci but they encourage developers to use it for complex pipeline definition and provide a converter to a supported yml format. Usually both files are stored in the source and every time you change jsonnet you regenerate yml. This may change in future if drone starts to support jsonnet natively.
-
-````
-/path/to/cli/drone jsonnet --stream
-````
-
 #### Build snap package
 
 ````
-sudo /path/to/cli/drone exec --pipeline=[amd64|arm] --trusted
+sudo /path/to/cli/drone exec --pipeline=[amd64|arm|arm64] --trusted
 ````
 
 

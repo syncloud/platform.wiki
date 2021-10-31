@@ -57,7 +57,7 @@ sudo /path/to/cli/drone exec --pipeline=[amd64|arm|arm64] --trusted
 snap install --devmode /path/to/package.snap
 ````
 
-#### Update version
+### Update version
 
 Over time you need to update versions of the upstream app and repackage Syncloud snaps, you can do this by doing the following:
 1. change VERSION variable in `build.sh`

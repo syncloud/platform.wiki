@@ -34,7 +34,7 @@ Any Syncloud app can be used as an example for building a new one.
 
 ### What to include into an app
 
-According snap and to common sense you need to include everything app needs to run and it should not depend on anything except kernel API. This includes databases, web servers, caches and etc. This allows us to safely update apps anytime we want for a fix or a newer version. In future all Linux distributions will be organized like this.
+According to snap and to common sense you need to include everything app needs to run and it should not depend on anything except kernel API. This includes databases, web servers, caches etc. This allows us to safely update apps anytime we want for a fix or a newer version. In future all Linux distributions will be organized like this.
 
 ### Building a package locally
 

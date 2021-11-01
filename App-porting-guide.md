@@ -42,17 +42,16 @@ Build script brings all the dependent services (database, language ...) into the
 
 ### Build
 
-We use [Drone CI](https://docs.drone.io) build server for automated builds with high level steps (pipeline) defined in .drone.yml
+We use [Drone CI](https://docs.drone.io) build server for automated builds with high level steps (pipeline) defined in .drone.jsonnet
 It is possible to run done pipeline locally by using [drone cli](https://docs.drone.io/cli/install)
 
-#### Build snap package
 
 ````
 sudo /path/to/cli/drone exec --pipeline=[amd64|arm|arm64] --trusted
 ````
 
 
-#### Install a package on a device
+### Install a package on a device
 ````
 snap install --devmode /path/to/package.snap
 ````

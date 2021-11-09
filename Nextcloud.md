@@ -115,7 +115,14 @@ wget apps.syncloud.org/apps/nextcloud_210624280_$(dpkg --print-architecture).sna
 snap install nextcloud_210624280_$(dpkg --print-architecture).snap --devmode
 ```
 
-Version 22 (latest)
+Version 22
+```
+wget apps.syncloud.org/apps/nextcloud_211101376_$(dpkg --print-architecture).snap
+
+snap install nextcloud_211101376_$(dpkg --print-architecture).snap --devmode
+```
+
+Latest
 
 ````
 snap refresh nextcloud --amend

@@ -125,6 +125,6 @@ snap install nextcloud_211101376_$(dpkg --print-architecture).snap --devmode
 Latest
 
 ````
-snap refresh nextcloud --amend
+snap refresh nextcloud --channel=stable
 ````
 

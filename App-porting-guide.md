@@ -63,3 +63,19 @@ Over time you need to update versions of the upstream app and repackage Syncloud
 2. build package which will run all the needed tests
 3. install package on your device
 4. create a PR (pull request) so we can review it and accept for the store publishing
+
+### Request publishing to Syncloud store
+
+Create an [issue](https://github.com/syncloud/platform/issues). You can link to your repository in the respective issue. It's functionality and compatibility will be reviewed, and to fit our guidelines (open source). If yes, it will then be published.
+
+### Add badges to your website
+
+If you are the owner of an app, you can refer from your website to Syncloud store.
+
+Bright version
+
+![](https://github.com/syncloud/syncloud.org/blob/master/images/badge_bright.svg)
+
+Dark version
+
+![](https://github.com/syncloud/syncloud.org/blob/master/images/badge_dark.svg)

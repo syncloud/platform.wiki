@@ -7,7 +7,7 @@ But there are many options on the market (arm, amd64), here a list of relatively
 * Shuttle XH270, 4 disks (barebone)
 * Shuttle XH110V, 2 disks (barebone)
 * Asus VM65N, 2 disks (not barebone)
-* Gigabyte BRIX Gaming BNi7HG4-950 (barebpne)
+* Gigabyte BRIX Gaming BNi7HG4-950 (barebone)
 * Many Intel NUK support multiple disks (barebone)
 
 ### RAID

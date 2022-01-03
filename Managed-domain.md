@@ -5,7 +5,7 @@ For example you own **example.com** with GoDaddy (or any other domain registrar)
 To do that you need to:
 1. Subscribe for Premium Services at https://syncloud.it/account
 2. Update System from Settings - Updates
-3. Activate device with Premium Plan and enter **example.com** as a device name.
+3. Activate (or Reactivate from Settings - Activation) device with Premium Plan and enter **example.com** as a device name.
 4. Go to https://syncloud.it and copy Name Servers under your domain.
 5. Go to Domain Registrar management web and enter name servers
 6. Wait for DNS to update (~10 mins)

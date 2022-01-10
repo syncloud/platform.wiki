@@ -28,7 +28,7 @@ Fetching: 993 (IMAP SSL/TLS)
 
 Sending: 587 (SMTP STARTTLS)
 
-Server: [user].syncloud.it (or corresponding custom domain) 
+Server: [name].syncloud.it (or corresponding custom domain) 
 
 User: user name without domain name part.
 

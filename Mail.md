@@ -30,6 +30,8 @@ Sending: 587 (SMTP STARTTLS)
 
 Server: [name].syncloud.it (or corresponding custom domain) 
 
+Authentication method: Normal password
+
 User: user name without domain name part.
 
 ## SPAM

@@ -11,3 +11,19 @@ To do that you need to:
 6. Wait for DNS to update (~10 mins)
 7. Open **https//example.com** in a browser and install Nextcloud (if not installed already)
 8. Open **https//nextcloud.example.com** in a browser
+
+## Troubleshooting
+
+Check that you have updated name servers correctly:
+
+```
+dig ns [your-domain] +short
+```
+
+Should return the same list as your Syncloud domain page at https://syncloud.it
+If it is empty something is wrong with your Domain Registrar name server update and may need to contact them to get more help.
+The question you need to ask them:
+```
+How can I update the list of name servers for my domain as I am using my own DNS server?
+```
+ 

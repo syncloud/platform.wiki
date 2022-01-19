@@ -3,7 +3,7 @@
 snap run nextcloud.occ
 ````
 
-### Preview generator
+## Preview generator
 
 ````
 snap run nextcloud.occ preview:generate-all -vvv
@@ -17,7 +17,7 @@ You may want to attach a disk with existing files, make sure they are in the rig
 Then Attach it to Syncloud device and activate in storage settings.
 Another way is to copy files to device into `/data/nextcloud[user]/files`
 
-# Fix permissions
+## Fix permissions
 
 ```
 sudo chown -R nextcloud:nextcloud /data/nextcloud

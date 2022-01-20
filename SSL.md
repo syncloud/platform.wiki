@@ -1,3 +1,9 @@
+# Generate new certificate
+
+```
+snap run platform.cli cert
+```
+
 # Debug
 
 ```

@@ -1,4 +1,4 @@
-We are offering a Managed DNS service as part of our Premium Services.
+We are offering a Managed DNS service as part of our [Premium Services](https://github.com/syncloud/platform/wiki/Premium).
 
 For example you own **example.com** with GoDaddy (or any other domain registrar) and want our device apps appear like **https//nextcloud.example.com**
 

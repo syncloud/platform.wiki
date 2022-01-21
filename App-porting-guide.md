@@ -7,7 +7,7 @@ We run a modified [Snapd](https://snapcraft.io) instance on device (https://gith
 
 ### Syncloud Snap package building differences
 * No confine/apparmor definitions needed
-* We try to reuse [pre-built binaries](github.com/syncloud/3rdparty) for complex dependencies like languages or databases
+* We try to take binaries from corresponding docker images for complex dependencies like languages or databases
 * We do not use [snapcraft](https://snapcraft.io/snapcraft) tool and just a plain build.sh to download/compile needed dependencies.
 
 Apps are usual snaps plus Syncloud specific configuration snap hooks.

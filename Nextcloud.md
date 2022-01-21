@@ -5,6 +5,7 @@ snap run nextcloud.occ
 
 ## Preview generator
 
+Install the app https://apps.nextcloud.com/apps/previewgenerator
 ````
 snap run nextcloud.occ preview:generate-all -vvv
 

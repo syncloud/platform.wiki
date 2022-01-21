@@ -15,7 +15,7 @@ snap run nextcloud.occ preview:generate-all -vvv
 Use Nextcloud Client to sync your local files to Nextcloud device, it may take some time.
 You may want to attach a disk with existing files, make sure they are in the right directory: /nextcloud/[user]/files
 Then Attach it to Syncloud device and activate in storage settings.
-Another way is to copy files to device into `/data/nextcloud[user]/files`
+Another way is to copy files to device into `/data/nextcloud/[user]/files`
 
 ## Fix permissions
 

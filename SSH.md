@@ -1,3 +1,5 @@
+SSH allows you to execute commands on the device. To connect you will need an ssh app, IP address of the device and password it activated with.
+
 * IP: internal IP address can be found on the router or at https://www.syncloud.it if you use Syncloud DNS.
 
   IP address look like this `8.8.8.8` (IPv4) or `2001:4860:4860::8888` (IPv6)

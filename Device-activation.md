@@ -21,5 +21,6 @@ There are two options to reset the device:
 ```
 /var/snap/platform/current/platform.db
 ```
+On Windows you may try this tool to mount the disk: https://sourceforge.net/projects/ext2fsd
 
 * Rewrite the device image again.

@@ -21,7 +21,7 @@ There are two options to reset the device:
 ```
 /var/snap/platform/current/platform.db
 ```
-On Windows you may try these tools to mount the disk: 
+  On Windows you may try these tools to mount the disk: 
 * https://www.paragon-software.com/home/linuxfs-windows
 * https://sourceforge.net/projects/ext2fsd
 

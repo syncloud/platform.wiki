@@ -16,7 +16,7 @@ Check [Report Problems](https://github.com/syncloud/platform/wiki/Report-problem
 
 There are two options to reset the device:
 
-* Deactivate the device by removing the following file on the main disk:
+1. Deactivate the device by removing the following file on the main disk:
 
 ```
 /var/snap/platform/current/platform.db
@@ -25,4 +25,5 @@ On Windows you may try these tools to mount the disk:
 * https://www.paragon-software.com/home/linuxfs-windows
 * https://sourceforge.net/projects/ext2fsd
 
-* Rewrite the device image again.
+
+2. Rewrite the device image again.

@@ -18,4 +18,5 @@ First of all you need another device bought or built.
 
 ### Using internal disk only (not recommended)
 
-Manually copy /data dir to your new device.
+1. Manually copy /data dir to your new device.
+2. Install apps. It is required to reinstall app after copying the data.

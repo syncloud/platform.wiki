@@ -31,7 +31,6 @@ docker run \
   --name=syncloud \
   --volume=/storage:/opt/disk/internal \
   --privileged \
-  --cap-add=SYS_ADMIN \
   --detach=true \
   --publish=443:443 \
   syncloud/platform-buster-amd64:22.01

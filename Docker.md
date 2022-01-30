@@ -31,10 +31,10 @@ docker run \
   --name=syncloud \
   --volume=/storage:/opt/disk/internal \
   --privileged \
+  --cap-add=SYS_ADMIN \
   --detach=true \
   --publish=443:443 \
-  --publish=80:80 \
-  syncloud/platform-buster-amd64:21.10
+  syncloud/platform-buster-amd64:22.01
 ````
 
 Where /storage is a directory on your host with ext4 filesystem

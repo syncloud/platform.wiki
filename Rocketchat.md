@@ -1,3 +1,12 @@
+Version 1.1
+
+```
+wget apps.syncloud.org/apps/rocketchat_190609478_$(dpkg --print-architecture).snap
+
+snap install rocketchat_190609478_$(dpkg --print-architecture).snap --devmode
+
+```
+
 Version 1.2 (only x64)
 
 ```

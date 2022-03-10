@@ -1,11 +1,11 @@
-Building Syncloud device is easy. You will need: ARM or x64 computer, power adapter, ethernet cable, disk or SD card. You will also need a computer to create a boot disk or SD card. Just follow the instruction below.
+Building Syncloud device is easy. You will need: Arm, Arm64 or x64 device, power adapter, ethernet cable, disk or SD card. You will also need a computer to create a boot disk or SD card. Just follow the instruction below.
 
 More information can be found on the wiki pages on the right.
 
 #### Download Image
 Here's the list of supported boards and links to image files:
 
-| Board Name | Syncloud Image |
+| Device | Image |
 |:-----------|:---------------|
 | [Banana Pi M1](http://www.banana-pi.org) | [Download](https://github.com/syncloud/image/releases/download/22.02/syncloud-bananapim1-22.02.img.xz) |
 | [Banana Pi M1+](http://www.banana-pi.org) | [Download](https://github.com/syncloud/image/releases/download/22.02/syncloud-bananapim1-22.02.img.xz) |

@@ -35,12 +35,16 @@ Here's the list of supported boards and links to image files:
 | x64 Syncloud OS [Legacy BIOS] | [Download](https://github.com/syncloud/image/releases/download/22.02/syncloud-amd64-22.02.img.xz), [info](https://github.com/syncloud/platform/wiki/PC)|
 | x64 Syncloud OS [UEFI] | [Download](https://github.com/syncloud/image/releases/download/22.02/syncloud-amd64-uefi-22.02.img.xz), [info](https://github.com/syncloud/platform/wiki/PC)|
 
-#### Write Image
+#### Prepare device
 
 1. Write image to a disk and/or SD card with [Etcher image writer](https://etcher.io)
 
-Be careful and detach other external drives before writing so you do not erase everything from it accidentally.
+    Be careful and detach other external drives before writing so you do not erase everything from it accidentally.
 
 2. Insert disk and/or SD card into device and boot it.
+
+3. Extend boot disk:
+
+    `/snap/platform/current/bin/boot_extend.sh`
 
 Your Syncloud device is ready. Follow [this instruction](http://syncloud.org/setup.html) to activate it.

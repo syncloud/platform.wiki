@@ -58,6 +58,14 @@ wget apps.syncloud.org/apps/rocketchat_337_$(dpkg --print-architecture).snap
 snap install rocketchat_337_$(dpkg --print-architecture).snap --devmode
 
 ```
+Version 3.10 (only x64)
+
+```
+wget apps.syncloud.org/apps/rocketchat_347_$(dpkg --print-architecture).snap
+
+snap install rocketchat_347_$(dpkg --print-architecture).snap --devmode
+
+```
 
 Version latest
 

@@ -6,4 +6,4 @@ Premium Services improve your Syncloud experience.
 * Dedicated mail support
 * More benefits to come
 
-Subscribe today at https://syncloud.it/account
+Subscribe today at https://syncloud.it/account for just £5/month

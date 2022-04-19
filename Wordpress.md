@@ -1,0 +1,1 @@
+To manage your WordPress site use this url: [wordpress]/wp-login.php

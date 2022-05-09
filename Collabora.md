@@ -8,6 +8,6 @@ You can edit various office documents using this app enabled in Nextcloud Office
 4. Set Collabora URL in Nextcloud - Administration - Office - Use your own server to `https://collabora.[your domain]`
 
 Url examples:
-* `https://collabors.example.com` where `example.com` is your Premium domain
-* `https://collabors.me.syncloud.it` where `me.syncloud.it` is your Free domain
-* `https://collabors.me.syncloud.it:444` where 444 is your non standard device port
+* `https://collabora.example.com` where `example.com` is your Premium domain
+* `https://collabora.me.syncloud.it` where `me.syncloud.it` is your Free domain
+* `https://collabora.me.syncloud.it:444` where 444 is your non standard device port

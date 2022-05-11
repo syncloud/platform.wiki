@@ -4,7 +4,7 @@ You can edit various office documents using this app enabled in Nextcloud Office
 
 1. Install Collabora (Syncloud store)
 2. Install Nextcloud (Syncloud store)
-3. Install Nextcloud Office (Nextcloud store)
+3. Install [Collabora Online](https://apps.nextcloud.com/apps/richdocuments) (Nextcloud store)
 4. Set Collabora URL in Nextcloud - Administration - Office - Use your own server to `https://collabora.[your domain]`
 
 Url examples:

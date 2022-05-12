@@ -3,7 +3,7 @@ External access can be enabled from Settings - Access section.
 
 ### Port mapping
 
-To access your devicw from Internet you will need to create a port mapping manually on your router.
+To access your device from the Internet you need to create a port mapping on your router.
 
 Follow documentation for your router. Usually it is very intuitive just open you router's web page.
 

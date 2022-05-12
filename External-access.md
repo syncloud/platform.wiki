@@ -1,16 +1,9 @@
 External access can be enabled from Settings - Access section.
 
-### Automatic mode (not stable)
 
-The easiest way to enable external access is to set Automatic IP detection and Automatic port mapping and save.
+### Port mapping
 
-If UPnP is enabled on your router than you should get port mappings created automatically for you.
-
-If you get default port created (443) you are good otherwise you may need to use manual port mapping mode.
-
-### Manual port mapping (recommended)
-
-In case of UPnP is not available on the router or it creates a non default port you will need to create a port mapping manually on your router.
+To access your devicw from Internet you will need to create a port mapping manually on your router.
 
 Follow documentation for your router. Usually it is very intuitive just open you router's web page.
 
@@ -27,7 +20,6 @@ Automatic IP detection allows DNS server to use source IP address of the DNS upd
 In rare cases it is not your public IP then you will need to specify it manually.
 
 ### Non default ports
-
 
 Default port is 443 (HTTPS). When this port is not available on your router you may not be able to access your device from some networks with strict firewall rules.
 

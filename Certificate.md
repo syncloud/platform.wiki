@@ -6,6 +6,19 @@ Certificate retrieval may take few minutes.
 
 To see the logs use Settings -> Certificate -> Logs.
 
+## Regenerate
+
+This will force certificate regeneration.
+````
+cd /var/snap/platform/current/
+mv syncloud.crt syncloud.crt.orig
+mv syncloud.key syncloud.key.orig
+
+/snap/platform/current/bin/cli cert
+````
+
+Wait until it is finished, may take 10 minutes.
+
 ## Manual
 
 If you have your own certificate you can install it by replacing these files:

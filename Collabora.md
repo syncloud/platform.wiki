@@ -11,3 +11,6 @@ Url examples:
 * `https://collabora.example.com` where `example.com` is your Premium domain
 * `https://collabora.me.syncloud.it` where `me.syncloud.it` is your Free domain
 * `https://collabora.me.syncloud.it:444` where 444 is your non standard device port
+
+Supported platforms: x64 and arm64 (Syncloud N, Syncloud R 64 bit image)
+Not Supported platform: arm32 (Syncloud H)

@@ -9,4 +9,5 @@ It will only work in local network unless you open port 22 on your router.
 There are many apps which support SFTP for example:
 * FileZilla (Windows): https://filezilla-project.org/download.php
 * WinSCP (Windows)
-* Krusader (Linux)
+* Files (Gnome Linux)
+* Krusader (KDE Linux)

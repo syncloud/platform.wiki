@@ -30,24 +30,4 @@ If you do not know how to switch DNS on your phone google can help you.
 
 ### External access is enabled
 
-Some routers do not support accessing devices in local network by their external router IP address (NAT Loopback).
-More details here: https://en.m.wikipedia.org/wiki/Hairpinning
-
-You may need to buy a better router with this feature.
-
-You may check your router here:
-http://opensimulator.org/wiki/NAT_Loopback_Routers
-
-Or by googling: [your router name and model] nat loopback
-
-#### New router
-
-Sometimes you may want to put your new router with NAT Loopback feature in front of your provider's router when you cannot just replace it. In this case you need to put provider's router into a bridge mode first and then your internal router will be able to get a public IP.
-
-https://kb.netgear.com/000028987/When-to-put-modem-into-bridge-mode
-
-#### Hosts file
-
-You may workaround this problem by adding hosts records on each PC:
-
-https://github.com/syncloud/platform/wiki/Custom-domain#hosts-file-only-if-you-have-no-dns-server
+The main reason usually is a missing Nat Loopback feature on the router, more info: [Nat Loopback](https://github.com/syncloud/platform/wiki/NAT-Loopback)

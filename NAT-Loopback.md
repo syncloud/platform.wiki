@@ -9,7 +9,7 @@ Install Pi-Hole app on Syncloud device and make it your primary DNS Server on yo
 
 Then under `Pi-Hole -> Local DNS -> DNS Records` add an override per app you use, for example:
 
-nextcloud.me.syncloud.it -> 192.168.1.101
+`nextcloud.me.syncloud.it -> 192.168.1.101`
 
 Where `me.syncloud.it` is your domain name and `192.168.1.101` is your local network IP address of your device.
 

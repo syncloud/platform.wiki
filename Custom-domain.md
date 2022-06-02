@@ -1,4 +1,4 @@
-If you do not want to use our domain service (syncloud.it) you can activate device with your own custom domain.
+If you do not want to use our domain service (syncloud.it) you can activate device with your own custom domain which is mainly for development purposes.
 
 You will NOT be able to use the following features:
 1. Update dynamic IP address for your domain.

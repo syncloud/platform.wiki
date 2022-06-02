@@ -1,6 +1,11 @@
 If you do not want to use our domain service (syncloud.it) you can activate device with your own custom domain.
 
-You will lose an option to update dinamyc IP address (syncloud.it feature). Other than this there is no limitation in device or apps.
+You will NOT be able to use the following features:
+1. Update dynamic IP address for your domain.
+2. Real certificate for your domain.
+Both features are available for personal domain if you subscribe to our [Premium Plan](https://github.com/syncloud/platform/wiki/Managed-domain).
+
+Other than this there is no limitation in device or apps.
 
 ### DNS Server
 If you have a domain you own, make sure you have correct records on your DNS server:
@@ -37,7 +42,6 @@ Windows: c:\System32\drivers\etc\hosts
 ### Port mappings
 If you do not have public IP on your device you should use your Router's IP and  set port forwarding to your device:
 
-    80 -> [Device IP]:80
     443 -> [Device IP]:443
 
 #### Dynamic IP address
@@ -47,10 +51,6 @@ In many cases your Internet provider by default will provide your router/modem w
 In that case you may want to buy a static public IP which never changes feom your Internet peovider.
 
 Another option is to check your dns provider if they have a way to update your IP every day, many dns providera have that feature. In that case you will have to run a simple command (they should provide more info) on your device every 10 minutes.
-
-#### Let's Encrypt certificate
-
-Device should automatically get a real certificate only if port 80 is visible from Internet (see port mapping above)
 
 ### Activate you device
 

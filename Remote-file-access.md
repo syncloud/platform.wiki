@@ -1,7 +1,7 @@
 Files can be accessed remotely using SFTP protocol.
 
 * URL: sftp://[device].syncloud.it (or sftp://[IP])
-* Login: Device login
+* Login: root
 * Password: Device password
 
 It will only work in local network unless you open port 22 on your router.

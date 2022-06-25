@@ -33,7 +33,7 @@ docker run \
   --privileged \
   --detach=true \
   --publish=443:443 \
-  syncloud/platform-buster-amd64:22.01
+  syncloud/platform-buster-amd64:22.02
 ````
 
 Where /storage is a directory on your host with ext4 filesystem

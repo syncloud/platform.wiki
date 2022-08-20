@@ -15,8 +15,7 @@ Here's the list of supported boards and links to image files:
 | [Cubieboard 2](http://cubieboard.org) | [Download](https://github.com/syncloud/image/releases/download/22.02/syncloud-cubieboard2-22.02.img.xz) |
 | [Cubietruck](http://cubieboard.org) | [Download](https://github.com/syncloud/image/releases/download/22.02/syncloud-cubietruck-22.02.img.xz) |
 | [BeagleBone Black](http://beagleboard.org/Products/BeagleBone+Black) | [Download](https://github.com/syncloud/image/releases/download/22.02/syncloud-beagleboneblack-22.02.img.xz) |
-| [Raspberry Pi 2 (B)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/image/releases/download/22.02/syncloud-raspberrypi2-22.02.img.xz) |
-| [Raspberry Pi 3/4 32 bit (B/B+, 4G/8G)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/image/releases/download/22.02/syncloud-raspberrypi-22.02.img.xz) |
+| [Raspberry Pi 2/3/4 32 bit (B/B+, 4G/8G)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/image/releases/download/22.02/syncloud-raspberrypi-22.02.img.xz) |
 | [Raspberry Pi 3/4 64 bit (B/B+, 4G/8G) experimental](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/image/releases/download/22.02/syncloud-raspberrypi-64-22.02.img.xz) |
 | [Odroid C2](https://www.hardkernel.com/shop/odroid-c2) | [Download](https://github.com/syncloud/image/releases/download/22.02/syncloud-odroid-c2-22.02.img.xz) |
 | [Odroid XU3](https://www.hardkernel.com/shop/odroid-xu3) | [Download](https://github.com/syncloud/image/releases/download/22.02/syncloud-odroid-xu3and4-22.02.img.xz) |

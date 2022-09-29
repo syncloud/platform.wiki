@@ -61,6 +61,15 @@ sudo -u nextcloud PATH="${PATH}:/snap/bin" ./calcardbackup /var/snap/nextcloud/c
 
 ## Fix admin rights
 
+Check
+```
+snap run nextcloud.psql -c "select * from oc_ldap_group_mapping"
+
+snap run nextcloud.psql -c "select * from oc_ldap_group_members"
+```
+
+Make all admins
+
 ```
 snap run nextcloud.psql -c "update oc_ldap_group_mapping set owncloud_name = 'admin'"
 

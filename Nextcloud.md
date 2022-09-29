@@ -68,6 +68,11 @@ snap run nextcloud.psql -c "select * from oc_ldap_group_mapping"
 snap run nextcloud.psql -c "select * from oc_ldap_group_members"
 ```
 
+Show groups:
+```
+snap run nextcloud.occ group:list
+```
+
 Make all admins
 
 ```

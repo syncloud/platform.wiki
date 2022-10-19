@@ -4,6 +4,3 @@ Users app should be used to add more users and change their details: password, e
 
 Users is a preferred way of adding users comparing to internal user management tools in apps.
 
-Make sure `System username` matches `Username` and have only lowercase characters
-
- [[/images/users-new-account.png]]

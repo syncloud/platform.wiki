@@ -1,3 +1,7 @@
+Multiple disks can be managed under Settings - Storage.
+
+### RAID
+
 BTRFS based raid is supported.
 
 You can add any amount of disks with the following default mode:
@@ -6,8 +10,8 @@ You can add any amount of disks with the following default mode:
 * 2-4 disks: raid1
 * 4 and more disks: raid10
 
+### Devices
 
 Syncloud H4 supports two disks.
-Any Syncloud compatible hardware with multiple disks is also supported.
 
-Multiple disks can be managed under Settings - Storage.
+Any Syncloud compatible hardware with multiple disks is also supported.

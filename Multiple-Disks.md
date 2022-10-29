@@ -8,3 +8,6 @@ You can add any amount of disks with the following default mode:
 
 
 Syncloud H4 supports two disks.
+Any Syncloud compatible hardware with multiple disks is also supported.
+
+Multiple disks can be managed under Settings - Storage.

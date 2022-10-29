@@ -1,5 +1,7 @@
 Multiple disks can be managed under Settings - Storage.
 
+When saving you choose to format disks to initialize them otherwise it will try to use existing btrfs filesystem.
+
 ### RAID
 
 BTRFS based raid is supported.

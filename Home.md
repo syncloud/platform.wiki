@@ -40,7 +40,7 @@ Here's the list of supported boards and links to image files:
 
     Be careful and detach other external drives before writing so you do not erase everything from it accidentally.
 
-2. Insert disk and/or SD card into device and boot it.
+2. Power off device, insert disk and/or SD card into device and power it on.
 
 3.  Follow [this instruction](http://syncloud.org/setup.html) to activate it.
 

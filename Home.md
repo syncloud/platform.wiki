@@ -42,8 +42,6 @@ Here's the list of supported boards and links to image files:
 
 2. Insert disk and/or SD card into device and boot it.
 
-3. Extend boot disk:
+3.  Follow [this instruction](http://syncloud.org/setup.html) to activate it.
 
-    `/snap/platform/current/bin/boot_extend.sh`
-
-Your Syncloud device is ready. Follow [this instruction](http://syncloud.org/setup.html) to activate it.
+4. Do not forget to extend boot disk from Settings - Internal Memory

@@ -20,7 +20,8 @@ Add remote device
 
 Give it a name
 
-<img src="https://user-images.githubusercontent.com/885528/205261638-f2884d47-4bac-4401-9d56-e70bdcc4ab97.png" width="400"/>
+<img src="https://user-images.githubusercontent.com/885528/205263080-3f53a7cb-8ec6-47e3-bf1a-125b6acdf601.png" width="400"/>
+
 
 Share Data and save
 

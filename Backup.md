@@ -29,7 +29,7 @@ Select Hour
 ### Device Mirror
 
 This is a bit more complex setup allowing you to have a secondary device as a copy of your primary device.
-Read the [instruction](Device Mirror)
+Read the [instruction](https://github.com/syncloud/platform/wiki/Device-Mirror)
 
 ### Details
 

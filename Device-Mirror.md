@@ -27,3 +27,24 @@ Share Data and save
 
 <img src="https://user-images.githubusercontent.com/885528/205262416-b4e3f926-3efb-4461-b1f8-665341e2693a.png" width="400"/>
 
+5. [On Secondary] Open Syncloud
+
+Confirm Primary device request
+
+<img src="https://user-images.githubusercontent.com/885528/205263885-d1a69dcc-1ca8-49f4-93a8-3e85f4790047.png" width="400"/>
+
+Give it a name and save
+
+<img src="https://user-images.githubusercontent.com/885528/205264715-32ca80d6-5e4d-46b4-862c-7e5fa3545fe5.png" width="400"/>
+
+Confirm Data share
+
+<img src="https://user-images.githubusercontent.com/885528/205265552-472b60b8-e038-4ca7-b1f0-bb4cfcb97af3.png" width="400"/>
+
+Change Data folder
+
+<img src="https://user-images.githubusercontent.com/885528/205265225-1a24bbad-42c8-4d1b-8191-197e7b5728f7.png" width="400"/>
+
+Set Receive Only mode
+
+<img src="https://user-images.githubusercontent.com/885528/205266055-79b9ff2e-be47-4bd7-bb28-12f0a1699a1e.png" width="400"/>

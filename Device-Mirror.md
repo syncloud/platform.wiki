@@ -9,10 +9,7 @@ You need to have two Syncloud devices (primary and secondary)
 
 <img src="https://user-images.githubusercontent.com/885528/205252621-0c8d5fa0-146e-4259-b2e2-b1256ddf0674.png" width="400"/>
 
-3. [On Secondary] Enable Auto Restore
-<img src="https://user-images.githubusercontent.com/885528/205252771-3c3d6783-0c66-49e9-9ef7-0937549491eb.png" width="400"/>
-
-4. [On Primary] Open Syncthing
+3. [On Primary] Open Syncthing
 
 Add remote device
 
@@ -27,7 +24,10 @@ Share Data and save
 
 <img src="https://user-images.githubusercontent.com/885528/205262416-b4e3f926-3efb-4461-b1f8-665341e2693a.png" width="400"/>
 
-5. [On Secondary] Open Syncloud
+4. [On Secondary] Enable Auto Restore
+<img src="https://user-images.githubusercontent.com/885528/205252771-3c3d6783-0c66-49e9-9ef7-0937549491eb.png" width="400"/>
+
+5. [On Secondary] Open Syncthing
 
 Confirm Primary device request
 

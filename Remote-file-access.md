@@ -20,10 +20,10 @@ There are many apps which support SFTP for example:
 
 ```
 mkdir /any/directory/on/client
-#Mount ./root/ folder with:
+# Mount ./root/ folder with:
 sshfs root@example.syncloud.it: /any/directory/on/client -o allow_other
-#Mount Syncloud root with:
+# Mount Syncloud root with:
 sshfs root@example.syncloud.it:'/' /any/directory/on/client -o allow_other
-#Unmound dir
+# Unmound dir
 umount /any/directory/on/client
 ```

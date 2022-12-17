@@ -2,6 +2,8 @@
 
 https://docs.rocket.chat/guides/administration/admin-panel/settings/push-notifications-admin-guide
 
+### Old Versions
+
 Version 1.1
 
 ```

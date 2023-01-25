@@ -2,7 +2,7 @@ This app manages it's users so you need to use Create Account button before you 
 
 #### Disable registration
 
-Currently there is no way to do it using the UI, as a workaround you can set this variable:
+Currently there is no way to do it using the UI, as a workaround you can change this variable:
 ```
 SIGNUPS_ALLOWED=false
 ```

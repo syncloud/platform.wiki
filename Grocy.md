@@ -1,7 +1,7 @@
 To change currency change this variable:
 
 ```
-
+Setting('CURRENCY', 'USD');
 ```
 In this file
 ```

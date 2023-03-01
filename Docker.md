@@ -46,3 +46,10 @@ Architectures:
 It should work on any Linux OS with docker installed.
 
 Open https://localhost (or https://[IP of your docker machine]) in your browser and follow the activation procedure.
+
+#### Zigbee usb device
+
+To use host usb device add this to the docker command:
+```
+--device /dev/ttyUSB0:/dev/ttyUSB0
+```

@@ -6,7 +6,7 @@ When using Syncloud project you have two accounts:
 
 ### Users
 
-On device users are created using Symcloud Users app which are then visible in all apps. Password changes in Users app reflected in all apps immediately.
+On device users are created using Syncloud Users app which are then visible in all apps. Password changes in Users app is reflected in all apps immediately.
 
 ### Admin
 

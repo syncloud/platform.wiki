@@ -10,4 +10,11 @@ On device users are created using Symcloud Users app which are then visible in a
 
 ### Admin
 
-In Syncloud Users there is a group called "syncloud". First user is automatically added to this group. Additional users can be added later. This group granta "admin" permissions. 
+In Syncloud Users there is a group called "syncloud". First user is automatically added to this group. Additional users can be added later. This group grant "admin" permissions.
+
+For example users not in syncloud group cannot login to main device web (install apps, enable external access).
+
+Many apps will see that and grant their "admin" permissions to users in syncloud group.
+
+Nextcloud unfortunately does not support granting admin permissions to syncloud group users yet: https://github.com/nextcloud/server/issues/6428
+Workaround is to add user to Nextcloud admin group in Nextcloud itself.

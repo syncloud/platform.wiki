@@ -8,7 +8,7 @@ Files can be accessed remotely using SFTP protocol.
 
 It will only work in local network unless you open port 22 on your router.
 
-### UI
+### UI Tools
 
 There are many apps which support SFTP for example:
 * FileZilla (Windows): https://filezilla-project.org/download.php
@@ -17,6 +17,8 @@ There are many apps which support SFTP for example:
 * Krusader (KDE Linux)
 
 ### Mount a dir on linux
+
+If you have a linux box (non Syncloud) and you want to mount remote Syncloud dir on then the following commands may help you.
 
 ```
 mkdir /any/directory/on/client

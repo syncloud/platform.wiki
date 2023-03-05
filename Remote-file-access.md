@@ -6,6 +6,8 @@ Files can be accessed remotely using SFTP protocol.
 * Login: root
 * Password: Device password
 
+* Data directory: /opt/disk/external or /opt/disk/internal
+
 It will only work in local network unless you open port 22 on your router.
 
 ### UI Tools

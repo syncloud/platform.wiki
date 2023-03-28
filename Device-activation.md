@@ -21,6 +21,8 @@ There are two options to reset the device:
 ```
 /var/snap/platform/current/platform.db
 ```
+This will reset device status and you can activate it again (just open IP in a browser)
+
   On Windows you may try these tools to mount the disk: 
 * https://www.paragon-software.com/home/linuxfs-windows
 * https://sourceforge.net/projects/ext2fsd

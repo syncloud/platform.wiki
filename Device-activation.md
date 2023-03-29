@@ -19,7 +19,7 @@ There are two options to reset the device:
 1. Deactivate the device by removing the following file on the main disk:
 
 ```
-/var/snap/platform/current/platform.db
+rm /var/snap/platform/current/platform.db
 ```
 This will reset device status and you can activate it again (just open IP in a browser)
 

@@ -46,3 +46,7 @@ Here's the list of supported boards and links to image files:
 3.  Follow [this instruction](http://syncloud.org/setup.html) to activate it.
 
 4. Do not forget to extend boot disk from Settings - Internal Memory
+
+5. For device and apps to be available from the Internet enable external access in Settings - Access.
+
+We will help you with any questions at https://syncloud.discourse.group

@@ -32,6 +32,7 @@ docker run \
   --volume=/storage:/opt/disk/internal \
   --privileged \
   --detach=true \
+  -–network=host \
   --publish=443:443 \
   syncloud/platform-buster-amd64:22.02
 ````

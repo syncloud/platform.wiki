@@ -12,8 +12,6 @@ Hello world, This is Syncloud and I will show you how to setup your device.
 
 ---
 
-<img src="https://github.com/syncloud/stuff/blob/master/demo/20200415/frames/2.png" alt="" width="400"/>
-
 Syncloud is [affordable and open source](https://github.com/syncloud/platform/blob/master/LICENSE). All your data will be stored at home, which you can easily access from all over the world.
 We offer one month free subscription.
 

@@ -2,7 +2,7 @@
 
 Screenshots belong to [release 20.04](https://github.com/syncloud/platform/releases/tag/20.04-rc1)
 
-You can watch our [video](https://www.youtube.com/watch?v=xI_I8yNOzNE) on youtube or follow this guide:
+You can watch our [video](https://www.youtube.com/watch?v=xI_I8yNOzNE) on youtube or follow this guide (Subscription was introduced since this video was made):
 
 ---
 

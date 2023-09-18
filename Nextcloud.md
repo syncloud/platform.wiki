@@ -173,7 +173,7 @@ wget apps.syncloud.org/apps/nextcloud_676_$(dpkg --print-architecture).snap
 snap install nextcloud_676_$(dpkg --print-architecture).snap --devmode
 ```
 
-Version 26
+Version 26 (last arm 32b)
 ```
 wget apps.syncloud.org/apps/nextcloud_706_$(dpkg --print-architecture).snap
 

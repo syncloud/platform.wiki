@@ -8,7 +8,7 @@ If your device is behind a router create a port forwarding rule:
 
 Open OpenVPN app on your device and create a certificate in certificates section and click on it to download [you name].ovpn file.
 
-## Android/iPhone
+## Mobile
 
 iPhone: https://apps.apple.com/gb/app/openvpn-connect-openvpn-app/id590379981
 

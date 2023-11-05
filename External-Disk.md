@@ -21,6 +21,7 @@ Also you can initialize exernal disk to make it compatible but this will erase a
 #### What is data
 
 Depending on the app, data is what app is generating on file system. For nextcloud it is files created by user, for mattix it is attachmemts to messages.
+
 Data is files app generates but should be able to work without it if disk is mulfunctioning or missing.
 Usually these files require extensive storage and simplified transfer to another device.
 

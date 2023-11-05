@@ -25,4 +25,4 @@ Usually these files require extensive storage and simplified transfer to another
 
 For nextcloud it is files created by user, for mattix it is attachmemts to messages. Some apps like ShairPort media player do not generate any files.
 
-Text or the other non file content is stored in databases usually so it always stays on internal disk as app cannot function without a database.
+Text or other non file content is stored in databases usually so it always stays on internal disk as app cannot function without a database.

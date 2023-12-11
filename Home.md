@@ -39,11 +39,11 @@ Here's the list of supported boards and links to image files:
 
 1. Write image to a disk and/or SD card with [Etcher image writer](https://etcher.io)
 
-    Be careful and detach other external drives before writing so you do not erase everything from it accidentally.
+   Be careful and detach other external drives before writing so you do not erase everything from it accidentally.
 
 2. Power off device, insert disk and/or SD card into device and power it on.
 
-3.  Follow [this instruction](http://syncloud.org/setup.html) to activate it.
+3. Follow [this instruction](http://syncloud.org/setup.html) to activate it.
 
 4. Do not forget to extend boot disk from Settings - Internal Memory
 

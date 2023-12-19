@@ -7,33 +7,33 @@ Here's the list of supported boards and links to image files:
 
 | Device | Image |
 |:-----------|:---------------|
-| [Banana Pi M1](http://www.banana-pi.org) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-bananapim1-23.12.img.xz) |
-| [Banana Pi M1+](http://www.banana-pi.org) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-bananapim1-23.12.img.xz) |
-| [Banana Pi M2](http://www.banana-pi.org) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-bananapim2-23.12.img.xz) |
-| [Banana Pi M3](http://www.banana-pi.org) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-bananapim3-23.12.img.xz) |
-| [Cubieboard](http://cubieboard.org) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-cubieboard-23.12.img.xz) |
-| [Cubieboard 2](http://cubieboard.org) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-cubieboard2-23.12.img.xz) |
-| [Cubietruck](http://cubieboard.org) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-cubietruck-23.12.img.xz) |
-| [BeagleBone Black](http://beagleboard.org/Products/BeagleBone+Black) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-beagleboneblack-23.12.img.xz) |
-| [Raspberry Pi 2/3/4 32 bit (B/B+, 4G/8G)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-raspberrypi-23.12.img.xz) |
-| [Raspberry Pi 3/4 64 bit (B/B+, 4G/8G)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-raspberrypi-64-23.12.img.xz) |
-| [Odroid C2](https://www.hardkernel.com/shop/odroid-c2) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-odroid-c2-23.12.img.xz) |
-| [Odroid XU3](https://www.hardkernel.com/shop/odroid-xu3) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-odroid-xu3and4-23.12.img.xz) |
-| [Odroid HC1](https://www.hardkernel.com/shop/odroid-hc1-home-cloud-one) | [SD](https://github.com/syncloud/image/releases/download/23.12/syncloud-odroid-xu3and4-sd-23.12.img.xz), [SATA](https://github.com/syncloud/image/releases/download/23.12/syncloud-odroid-xu3and4-23.12.img.xz), [info](https://github.com/syncloud/platform/wiki/Odroid-HC1-2) |
-| [Odroid HC2](https://www.hardkernel.com/shop/odroid-hc2-home-cloud-two) | [SD](https://github.com/syncloud/image/releases/download/23.12/syncloud-odroid-xu3and4-sd-23.12.img.xz), [SATA](https://github.com/syncloud/image/releases/download/23.12/syncloud-odroid-xu3and4-23.12.img.xz), [info](https://github.com/syncloud/platform/wiki/Odroid-HC1-2) |
-| [Odroid HC4](https://www.hardkernel.com/shop/odroid-hc4) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-odroid-hc4-23.12.img.xz) |
-| [Odroid XU4](https://www.hardkernel.com/shop/odroid-xu4-special-price) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-odroid-xu3and4-23.12.img.xz) |
-| [Odroid N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-odroid-n2-23.12.img.xz) |
-| [Odroid U3](https://www.hardkernel.com/shop/odroid-u3) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-odroid-u3-23.12.img.xz) |
-| [Tinker](https://www.asus.com/uk/Single-Board-Computer/Tinker-Board) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-tinker-23.12.img.xz) |
-| [Helios4](http://kobol.io/helios4) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-helios4-23.12.img.xz) |
-| [Helios64](http://kobol.io/helios64) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-helios64-23.12.img.xz) |
-| [Rock64](https://www.pine64.org) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-rock64-23.12.img.xz) |
-| [Jetson Nano](https://developer.nvidia.com/embedded/jetson-nano-developer-kit) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-jetson-nano-23.12.img.xz) |
-| x64 [Virtual Box](https://www.virtualbox.org/wiki/Downloads) | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-amd64-23.12.vdi.xz), [info](https://github.com/syncloud/platform/wiki/Virtual-Box) |
+| [Banana Pi M1](http://www.banana-pi.org) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-bananapim1-23.12.1.img.xz) |
+| [Banana Pi M1+](http://www.banana-pi.org) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-bananapim1-23.12.1.img.xz) |
+| [Banana Pi M2](http://www.banana-pi.org) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-bananapim2-23.12.1.img.xz) |
+| [Banana Pi M3](http://www.banana-pi.org) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-bananapim3-23.12.1.img.xz) |
+| [Cubieboard](http://cubieboard.org) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-cubieboard-23.12.1.img.xz) |
+| [Cubieboard 2](http://cubieboard.org) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-cubieboard2-23.12.1.img.xz) |
+| [Cubietruck](http://cubieboard.org) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-cubietruck-23.12.1.img.xz) |
+| [BeagleBone Black](http://beagleboard.org/Products/BeagleBone+Black) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-beagleboneblack-23.12.1.img.xz) |
+| [Raspberry Pi 2/3/4 32 bit (B/B+, 4G/8G)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-raspberrypi-23.12.1.img.xz) |
+| [Raspberry Pi 3/4 64 bit (B/B+, 4G/8G)](http://www.raspberrypi.org/) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-raspberrypi-64-23.12.1.img.xz) |
+| [Odroid C2](https://www.hardkernel.com/shop/odroid-c2) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-odroid-c2-23.12.1.img.xz) |
+| [Odroid XU3](https://www.hardkernel.com/shop/odroid-xu3) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-odroid-xu3and4-23.12.1.img.xz) |
+| [Odroid HC1](https://www.hardkernel.com/shop/odroid-hc1-home-cloud-one) | [SD](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-odroid-xu3and4-sd-23.12.1.img.xz), [SATA](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-odroid-xu3and4-23.12.1.img.xz), [info](https://github.com/syncloud/platform/wiki/Odroid-HC1-2) |
+| [Odroid HC2](https://www.hardkernel.com/shop/odroid-hc2-home-cloud-two) | [SD](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-odroid-xu3and4-sd-23.12.1.img.xz), [SATA](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-odroid-xu3and4-23.12.1.img.xz), [info](https://github.com/syncloud/platform/wiki/Odroid-HC1-2) |
+| [Odroid HC4](https://www.hardkernel.com/shop/odroid-hc4) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-odroid-hc4-23.12.1.img.xz) |
+| [Odroid XU4](https://www.hardkernel.com/shop/odroid-xu4-special-price) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-odroid-xu3and4-23.12.1.img.xz) |
+| [Odroid N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-odroid-n2-23.12.1.img.xz) |
+| [Odroid U3](https://www.hardkernel.com/shop/odroid-u3) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-odroid-u3-23.12.1.img.xz) |
+| [Tinker](https://www.asus.com/uk/Single-Board-Computer/Tinker-Board) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-tinker-23.12.1.img.xz) |
+| [Helios4](http://kobol.io/helios4) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-helios4-23.12.1.img.xz) |
+| [Helios64](http://kobol.io/helios64) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-helios64-23.12.1.img.xz) |
+| [Rock64](https://www.pine64.org) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-rock64-23.12.1.img.xz) |
+| [Jetson Nano](https://developer.nvidia.com/embedded/jetson-nano-developer-kit) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-jetson-nano-23.12.1.img.xz) |
+| x64 [Virtual Box](https://www.virtualbox.org/wiki/Downloads) | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-amd64-23.12.1.vdi.xz), [info](https://github.com/syncloud/platform/wiki/Virtual-Box) |
 | x64 Linux [Docker](https://www.docker.com/) | [info](https://github.com/syncloud/platform/wiki/Docker)|
-| x64 Syncloud OS [Legacy BIOS] | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-amd64-23.12.img.xz), [info](https://github.com/syncloud/platform/wiki/PC)|
-| x64 Syncloud OS [UEFI] | [Download](https://github.com/syncloud/image/releases/download/23.12/syncloud-amd64-uefi-23.12.img.xz), [info](https://github.com/syncloud/platform/wiki/PC)|
+| x64 Syncloud OS [Legacy BIOS] | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-amd64-23.12.1.img.xz), [info](https://github.com/syncloud/platform/wiki/PC)|
+| x64 Syncloud OS [UEFI] | [Download](https://github.com/syncloud/image/releases/download/23.12.1/syncloud-amd64-uefi-23.12.1.img.xz), [info](https://github.com/syncloud/platform/wiki/PC)|
 
 #### Prepare device
 

@@ -3,14 +3,13 @@ We are offering a Managed DNS service as part of our [Premium Services](https://
 For example you own **example.com** with GoDaddy (or any other domain registrar) and want your device apps appear like **https//nextcloud.example.com**
 
 To do that you need to:
-1. Subscribe for Premium Services at https://syncloud.it/account
-2. Update System from Settings - Updates
-3. Activate (or Reactivate from Settings - Activation) device with Premium Plan and enter **example.com** as a device name.
-4. Go to https://syncloud.it and copy Name Servers under your domain.
-5. Go to Domain Registrar management web and enter name servers.
-6. Wait for DNS to update (usually it takes 24 hours to update)
-7. Open **https//example.com** in a browser and install Nextcloud (if not installed already)
-8. Open **https//nextcloud.example.com** in a browser
+1. Subscribe at https://syncloud.it/account
+2. Activate (or Reactivate from Settings - Activation) device with Premium Plan and enter **example.com** as a device name.
+3. Go to https://syncloud.it and copy Name Servers under your domain.
+4. Go to Domain Registrar management web and enter name servers.
+5. Wait for DNS to update (usually it takes 24 hours to update)
+6. Open **https//example.com** in a browser and install Nextcloud (if not installed already)
+U. Open **https//nextcloud.example.com** in a browser
 
 ## Troubleshooting
 

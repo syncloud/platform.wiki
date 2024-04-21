@@ -13,9 +13,6 @@ You will need to run these commands using SSH (preferable way as you can copy pa
     journalctl -e | tail -100
     dmesg | tail -100
     ip route
-    tail -200 /var/snap/platform/common/log/uwsgi_public.log
-    tail -200 /var/snap/platform/common/log/platform.log
-
 # SSH
 To run the commands above you will need to use SSH which is allows to run commands on a device and send us the output.
 

@@ -1,4 +1,4 @@
-Usually to help with issue we need logs from a device.
+Usually to help with issue we need logs from the device.
 
 You can send them to us from settings page by checking "Send a copy to support" and clicking on send logs button.
 

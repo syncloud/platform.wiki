@@ -20,4 +20,4 @@ Nextcloud unfortunately does not support granting admin permissions to syncloud 
 Workaround is to add user to Nextcloud admin group in Nextcloud itself.
 
 ### SSH
-Currently SSH root account is set only during the activation.
+Currently SSH root account is set only during the activation. (More info)[https://github.com/syncloud/platform/wiki/ssh]

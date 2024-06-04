@@ -1,4 +1,4 @@
-Premium Services improve your Syncloud experience.
+Subscription keeps Syncloud alive and it required at the moment.
 
 * All [Basic features](https://github.com/syncloud/platform/wiki/Features)
 * Automatic IP updates for your [own domain name](https://github.com/syncloud/platform/wiki/Managed-domain)

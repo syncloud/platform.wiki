@@ -180,6 +180,13 @@ wget apps.syncloud.org/apps/nextcloud_706_$(dpkg --print-architecture).snap
 snap install nextcloud_706_$(dpkg --print-architecture).snap --devmode
 ```
 
+Version 27
+```
+wget apps.syncloud.org/apps/nextcloud_747_$(dpkg --print-architecture).snap
+
+snap install nextcloud_747_$(dpkg --print-architecture).snap --devmode
+```
+
 Latest
 
 ````

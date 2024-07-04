@@ -32,9 +32,9 @@ docker run \
   --volume=/storage:/opt/disk/internal \
   --privileged \
   --detach=true \
-  -–network=host \
+  --network=host \
   --publish=443:443 \
-  syncloud/platform-buster-amd64:22.02
+  syncloud/platform-buster-amd64:24.05
 ````
 
 Where /storage is a directory on your host with ext4 filesystem

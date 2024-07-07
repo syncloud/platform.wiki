@@ -1,6 +1,6 @@
 ## Command line tool (occ)
 
-Connect to your device using [SSH] then run
+Connect to your device using [SSH](https://github.com/syncloud/platform/wiki/SSH) then run
 ````
 snap run nextcloud.occ
 ````

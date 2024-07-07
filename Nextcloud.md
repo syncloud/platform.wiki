@@ -1,4 +1,6 @@
 ## Command line tool (occ)
+
+Connect to your device using [SSH] then run
 ````
 snap run nextcloud.occ
 ````

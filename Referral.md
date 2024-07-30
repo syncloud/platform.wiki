@@ -1,4 +1,4 @@
-**You**: Receive 6 months of user payments when and as long as they pay, per user (ex. 10 users = £5 * 6 (months) * 10 (users) = £300)\
+**You**: Receive first 6 monthly payment from each user. (ex. 10 users = £5 * 6 (months) * 10 (users) = £300)\
 **New User**: New users are getting an additional 1 month discount with referral code.
 
 **Steps**:

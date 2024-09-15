@@ -5,6 +5,19 @@ Connect to your device using [SSH](https://github.com/syncloud/platform/wiki/SSH
 snap run nextcloud.occ
 ````
 
+## Maintenance mode
+
+Usually if upgrade fails because of apps Nextcloud may be left in a maintenance mode. The way out is to identify which apps are failing to upgrade and sisable them.
+
+Here is the example for `passwords` app, apps will be different in your case:
+
+
+```
+snap run nextcloud.occ app:disable passwords
+snap run nextcloud.occ maintenance:repair
+snap run nextcloud.occ upgrade
+snap run nextcloud.occ maintenance:mode --off
+```
 ## Preview generator
 
 Install the app https://apps.nextcloud.com/apps/previewgenerator

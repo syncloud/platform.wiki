@@ -12,7 +12,7 @@ db.users.update({username:'user'}, {$set: {'roles' : [ "admin" ]}});
 
 ### Push Notifications
 
-https://docs.rocket.chat/guides/administration/admin-panel/settings/push-notifications-admin-guide
+https://docs.rocket.chat/docs/push
 
 ### Old Versions
 

@@ -1,3 +1,15 @@
+### Make existing user admin
+
+Open mongo shell
+```
+/snap/rocketchat/current/mongodb/bin/mongo.sh localhost/rocketchat
+```
+
+Run command (where "user" is your name)
+```
+db.users.update({username:'user'}, {$set: {'roles' : [ "admin" ]}});
+```
+
 ### Push Notifications
 
 https://docs.rocket.chat/guides/administration/admin-panel/settings/push-notifications-admin-guide

@@ -1,4 +1,4 @@
-SSH allows you to execute commands on the device. To connect you will need an ssh app, IP address of the device and password it activated with.
+SSH allows you to execute commands on the device. To connect you will need an ssh app, IP address of the device and password it was activated with.
 
 * IP: internal IP address can be found on the router or at https://www.syncloud.it if you use Syncloud DNS.
 

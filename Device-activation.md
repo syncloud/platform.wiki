@@ -16,7 +16,7 @@ Check [Report Problems](https://github.com/syncloud/platform/wiki/Report-problem
 
 There are two options to reset the device:
 
-1. Deactivate the device by removing the following file (either by using [SSH](https://github.com/syncloud/platform/wiki/SSH) or by taking kain disk to another PC):
+1. Deactivate the device by removing the following file (either by using [SSH](https://github.com/syncloud/platform/wiki/SSH) or by taking the main disk to another PC):
 
 ```
 rm /var/snap/platform/current/platform.db

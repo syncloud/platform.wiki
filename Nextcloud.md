@@ -21,10 +21,9 @@ snap run nextcloud.occ maintenance:mode --off
 ## Preview generator
 
 Install the app https://apps.nextcloud.com/apps/previewgenerator
-````
+```
 snap run nextcloud.occ preview:generate-all -vvv
-
-````
+```
 
 ## Large existing file collections
 

@@ -5,7 +5,7 @@
 VBoxManage modifymedium disk syncloud-amd64-[version].vdi --resize 50000
 ````
 
-4. Create VM based on Debian x64
+4. Create VM based on Debian x64 (do not select any ISO file)
 5. Use existing virtual hard drive and select extracted vdi file
 6. [Optional] Settings -> Network -> Adapter 1: Attach to "Bridged Adapter"
 

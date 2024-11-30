@@ -48,6 +48,12 @@ VBoxManage modifymedium disk syncloud-amd64-[version].vdi --resize 50000
 ![image](https://github.com/user-attachments/assets/2dd9192b-49b2-4878-819e-37e085d30a9b)
 
 
-11. Activate by opening VM IP address in the browser
+12. Open in browser
 
-11. Extend boot disk in Settings - Internal Memory
+![image](https://github.com/user-attachments/assets/43c106d7-ffca-4aec-8e3e-fab6634744b1)
+
+13. Activate by following the wizard
+
+![image](https://github.com/user-attachments/assets/bd27aae5-2b82-4be2-9a7c-be253cea0966)
+
+14. After activation you may need to refresh browser page to accept browser risk warning again (it will go away within few minutes as devices gets HTTPS certificate and you switch to DNS name from Settings - Activation)

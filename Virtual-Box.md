@@ -22,7 +22,7 @@ VBoxManage modifymedium disk syncloud-amd64-[version].vdi --resize 50000
 ![image](https://github.com/user-attachments/assets/09aa18bc-4de7-4e05-bd64-b7f0079e56f5)
 
 
-8. [Optional] Settings -> Network -> Adapter 1: Attach to "Bridged Adapter"
+8. Settings -> Network -> Adapter 1: Attach to "Bridged Adapter"
 
     This will allow VM to be on a separate IP on your network so it can do port mappings and be visible for a phone discovery.
 

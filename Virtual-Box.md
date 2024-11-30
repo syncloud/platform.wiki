@@ -17,8 +17,9 @@ VBoxManage modifymedium disk syncloud-amd64-[version].vdi --resize 50000
 
 ![image](https://github.com/user-attachments/assets/2292a604-1479-4ea4-86bf-852fb0ef55db)
 
-
 7. Use existing virtual hard drive and select extracted vdi file
+
+![image](https://github.com/user-attachments/assets/09aa18bc-4de7-4e05-bd64-b7f0079e56f5)
 
 
 1. [Optional] Settings -> Network -> Adapter 1: Attach to "Bridged Adapter"

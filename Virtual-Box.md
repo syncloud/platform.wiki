@@ -22,12 +22,32 @@ VBoxManage modifymedium disk syncloud-amd64-[version].vdi --resize 50000
 ![image](https://github.com/user-attachments/assets/09aa18bc-4de7-4e05-bd64-b7f0079e56f5)
 
 
-1. [Optional] Settings -> Network -> Adapter 1: Attach to "Bridged Adapter"
+8. [Optional] Settings -> Network -> Adapter 1: Attach to "Bridged Adapter"
 
     This will allow VM to be on a separate IP on your network so it can do port mappings and be visible for a phone discovery.
 
-1. Start
+![image](https://github.com/user-attachments/assets/e65c8d5c-179f-4c4b-b40a-e199584332fe)
 
-7. Activate by opening VM IP address in the browser
 
-8. Extend boot disk in Settings - Internal Memory
+9. Start
+
+![image](https://github.com/user-attachments/assets/1606cfdd-7ba9-4407-bbc4-f50beae48076)
+
+10. Login
+
+    User: root
+
+    Password: syncloud (it will not be visible when typing)
+
+![image](https://github.com/user-attachments/assets/5f053e91-e15d-4cc9-a357-0ea3ef28fb66)
+
+11. Get IP address
+
+    Run `hostname I` and IPv4 (left part of the output, 192.168.1.182 in my case)
+
+![image](https://github.com/user-attachments/assets/2dd9192b-49b2-4878-819e-37e085d30a9b)
+
+
+11. Activate by opening VM IP address in the browser
+
+11. Extend boot disk in Settings - Internal Memory

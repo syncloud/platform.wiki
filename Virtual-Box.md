@@ -48,7 +48,7 @@ VBoxManage modifymedium disk syncloud-amd64-[version].vdi --resize 50000
 ![image](https://github.com/user-attachments/assets/2dd9192b-49b2-4878-819e-37e085d30a9b)
 
 
-12. Open in browser
+12. Open in browser (ex: https://192.168.1.182)
 
 ![image](https://github.com/user-attachments/assets/43c106d7-ffca-4aec-8e3e-fab6634744b1)
 

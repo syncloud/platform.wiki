@@ -10,11 +10,9 @@ To see the logs use Settings -> Certificate -> Logs.
 
 This will force certificate regeneration.
 ````
-cd /var/snap/platform/current/
-mv syncloud.crt syncloud.crt.orig
-mv syncloud.key syncloud.key.orig
-
-/snap/platform/current/bin/cli cert
+rm /var/snap/platform/current/syncloud.crt
+rm /var/snap/platform/current/syncloud.key
+snap run platform.cli cert
 ````
 
 Wait until it is finished, may take 10 minutes.

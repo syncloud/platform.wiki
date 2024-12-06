@@ -13,6 +13,7 @@ You will need to run these commands using SSH (preferable way as you can copy pa
     journalctl -e | tail -100
     journalctl -u snap.platform.backend
     dmesg | tail -100
+    top -n 1
     ip route
 # SSH
 To run the commands above you will need to use SSH which is allows to run commands on a device and send us the output.

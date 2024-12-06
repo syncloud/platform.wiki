@@ -11,6 +11,7 @@ You will need to run these commands using SSH (preferable way as you can copy pa
     ping google.com -c1
     systemctl status --state=failed snap.* --no-pager
     journalctl -e | tail -100
+    journalctl -u snap.platform.backend
     dmesg | tail -100
     ip route
 # SSH

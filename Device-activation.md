@@ -19,7 +19,9 @@ There are two options to reset the device:
 1. Deactivate the device by removing the following file (either by using [SSH](https://github.com/syncloud/platform/wiki/SSH) or by taking the main disk to another PC):
 
 ```
+snap stop platform
 rm /var/snap/platform/current/platform.db
+snap start platform
 ```
 This will reset device status and you can activate it again (just open IP in a browser)
 

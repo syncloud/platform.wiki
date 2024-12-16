@@ -2,4 +2,4 @@ Every app in Syncloud has a dedicated domain name as this is the only way tell a
 
 Format: https://[app].[domain]
 
-Example: https://nextcloud.syncloud.it
+Example: https://nextcloud.example.syncloud.it or https://nextcloud.example.com

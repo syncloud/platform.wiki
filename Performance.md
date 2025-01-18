@@ -5,5 +5,5 @@
 ## Command:
 
 ```
-openssl speed -engine padlock -evp aes-256-cbc -multi [cores]
+openssl speed -engine padlock -evp aes-256-cbc -bytes 16 -multi [cores] 2>/dev/null | grep evp
 ```

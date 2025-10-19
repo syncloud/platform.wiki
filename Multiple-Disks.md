@@ -52,4 +52,4 @@ umount /recover
 rm -f /recover
 ```
 Reboot the device and activate the external disk from Settings - Storage.
-Later you can a new second disk to the array using Settings - Storage.
+Later you can add a new second disk to the array using Settings - Storage.

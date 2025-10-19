@@ -34,3 +34,18 @@ Btrfs
 ```
 snap run platform.btrfs
 ```
+
+### Recovery
+
+Two disk setup and one disk failed, migrate to single disk mode (will be implemented in UI at some point)
+
+```
+mkdir /recover
+mount -o degraded [device] /recover
+# the following step may take an hour or more
+snap run platform.btrfs balance start -f -mconvert=single -dconvert=single /recover
+snap run platform.btrfs device remove missing /recover
+snap run platform.btrfs balance start -mconvert=dup /recover
+```
+Reboot the device and activate the external disk from Settings - Storage.
+Later you can a new second disk to the array using Settings - Storage.

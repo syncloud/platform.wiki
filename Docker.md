@@ -34,15 +34,15 @@ docker run \
   --detach=true \
   --network=host \
   --publish=443:443 \
-  syncloud/platform-buster-amd64:24.05
+  syncloud/platform-bookworm-amd64:25.09
 ````
 
 Where /storage is a directory on your host with ext4 filesystem
 
 Architectures:
-1. platform-buster-amd64
-2. platform-buster-arm
-3. platform-buster-arm64
+1. platform-bookworm-amd64
+2. platform-bookworm-arm
+3. platform-bookworm-arm64
 
 It should work on any Linux OS with docker installed.
 

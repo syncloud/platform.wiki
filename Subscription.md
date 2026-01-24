@@ -1,6 +1,6 @@
-Subscription keeps Syncloud alive and it required at the moment.
+Subscription keeps Syncloud alive.
 
-* All [Basic features](https://github.com/syncloud/platform/wiki/Features)
+* Funds the development of all [Basic features](https://github.com/syncloud/platform/wiki/Features)
 * Automatic IP updates for your [own domain name](https://github.com/syncloud/platform/wiki/Managed-domain)
 * Certificate for your own domain
 * Helps us to improve the quality of Syncloud

@@ -8,15 +8,25 @@ Go to Settings -> Two-Factor Authentication and click "Enable 2FA". A QR code wi
 
 Go to Settings -> Two-Factor Authentication and click "Disable 2FA".
 
-### Recovery
+### Reset a user's authenticator
 
-If you have lost access to your authenticator app and cannot log in, you can disable 2FA via [SSH](SSH):
+If a user has lost access to their authenticator app, an admin can reset their TOTP registration via [SSH](SSH):
+
+```
+snap run platform.cli reset-totp <username>
+```
+
+The user will be prompted to scan a new QR code on their next login.
+
+### Disable 2FA
+
+If you want to disable the 2FA requirement entirely, run via [SSH](SSH):
 
 ```
 snap run platform.cli disable-2fa
 ```
 
-This will disable the 2FA requirement and allow you to log in with just your password.
+This will disable 2FA for all users and allow login with just a password.
 
 ### Recovery without SSH
 

@@ -91,6 +91,16 @@ Everything the app needs to run, with **zero dependency on the host OS beyond th
 - Prefer copying pre-built static binaries from official Docker images over rebuilding from source.
 - If building from source, pin the upstream version in `build.sh` (`VERSION=...`) and re-build deterministically.
 
+### Code comments
+Default to **zero comments** in source — Go, Vue, TypeScript, shell, jsonnet. Well-named identifiers carry intent; rationale goes in commit messages and PR descriptions, which survive refactors and don't need synchronizing with the code they describe.
+
+Exceptions worth keeping:
+- Hidden invariants or upstream constraints (`// S2 must not equal S1+56 — AmneziaWG requirement`).
+- Bug workarounds with a linkable root cause.
+- Non-obvious "why this weird thing" — ideally one short line.
+
+If removing a comment wouldn't confuse a future reader, remove it. No "// rewritten", "// added for ticket #…", or "// Mirror of ../other/…" breadcrumbs — those belong in `git log`.
+
 ---
 
 ## `snap.yaml` — modern minimal shape

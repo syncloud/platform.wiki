@@ -134,6 +134,28 @@ Note the absence of `confinement:`, `plugs:`, `slots:`, `meta:` nesting. These a
 
 ---
 
+## Logging — stdout/stderr or syslog, never files
+
+**Do not write to log files.** Every daemon should log to stdout/stderr (preferred) or syslog, so systemd captures output into the journal. Users then get a single, uniform way to read logs across all apps:
+
+```
+snap logs <app>
+journalctl -u snap.<app>.<daemon>
+```
+
+Platform-side tooling (the support-log bundle, the dashboard's log view) reads from the journal — app-private log files are invisible to it.
+
+Rules of thumb when porting:
+- Go backends: write to `os.Stdout` / `os.Stderr`. Don't add a file-rotation library.
+- Upstream binaries that default to a logfile: pass a flag or config option to redirect to stdout (`--log-file=-`, `ErrorLog stderr`, `log_destination = stderr`, etc.). If the upstream can only log to a file, point it at `/dev/stderr`.
+- nginx: `error_log /dev/stderr;` and `access_log /dev/stdout;`.
+- If stdout is genuinely impossible, use syslog (`logger`, Go `log/syslog`, upstream's syslog sink) — systemd-journald ingests syslog too.
+- No `logrotate` configs, no `/var/snap/<app>/common/log/*.log`, no bespoke log directories.
+
+Why: log files inside the snap fill up the data partition silently, bypass `journalctl` retention policy, and make support triage harder.
+
+---
+
 ## Internal communication — Unix sockets only
 
 External network exposure goes through the platform's reverse proxy. Internally the app uses Unix sockets, not localhost TCP. Standard paths:

@@ -34,7 +34,7 @@ Older apps (`openvpn`, `nextcloud`, `rocketchat`, `users`) are fine for *upstrea
 
 ## App directory structure
 
-Mirror `../owncast`:
+Mirror [`owncast`](https://github.com/syncloud/owncast/tree/4e5bf32875a10c1afdfc35d02adef4cdde9e46f5):
 
 ```
 <app>/
@@ -76,7 +76,7 @@ Everything the app needs to run, with **zero dependency on the host OS beyond th
 
 ### Go
 - **`CGO_ENABLED=0` by default** — fully static, no libc dependency, trivial cross-compile.
-- For C dependencies in vendored upstreams: build with `-ldflags "-linkmode external -extldflags -static"` (see `../owncast/backend/build.sh`).
+- For C dependencies in vendored upstreams: build with `-ldflags "-linkmode external -extldflags -static"` (see [`owncast/backend/build.sh`](https://github.com/syncloud/owncast/blob/fdb4bdd62d257621cbc46f0f317f9db70b3c71d9/backend/build.sh)).
 - SQLite driver: **`modernc.org/sqlite`** (pure Go) — `mattn/go-sqlite3` requires cgo and breaks the `CGO_ENABLED=0` story.
 
 ### CLI framework
@@ -142,7 +142,7 @@ External network exposure goes through the platform's reverse proxy. Internally 
 | nginx → backend            | `/var/snap/<app>/current/backend.sock`     |
 | nginx → upstream (if any)  | `/var/snap/<app>/current/<upstream>.sock`  |
 
-nginx config pattern (mirror `../owncast/config/nginx.conf`):
+nginx config pattern (mirror [`owncast/config/nginx.conf`](https://github.com/syncloud/owncast/blob/b28d4e4da932f6b46d5f583e9c4bd204434b1317/config/nginx.conf)):
 ```nginx
 upstream backend {
     server unix:/var/snap/<app>/current/backend.sock;
@@ -165,7 +165,7 @@ If the app needs an external port (e.g. VPN UDP port, mail SMTP/IMAP), that's th
 
 ## Installer (Go + Cobra)
 
-Mirror `../paperless/cli/` or `../owncast/cli/`. Installer responsibilities:
+Mirror [`paperless/cli/`](https://github.com/syncloud/paperless/tree/9529d07ce987191ad8a8abefe9bf0afb7636487f/cli) or [`owncast/cli/`](https://github.com/syncloud/owncast/tree/58d11c89adec0189612ab51f49196cab440db4dc/cli). Installer responsibilities:
 
 1. **Install hook** — initialize DB, lay out directories under `/var/snap/<app>/{current,common}/`.
 2. **Configure hook** — runs on every install/refresh:
@@ -198,7 +198,7 @@ password, err := i.platformClient.RegisterOIDCClient(
 // Persist `password` (the client_secret) where the backend can read it.
 ```
 
-Working reference: `../paperless/cli/installer/installer.go:275`.
+Working reference: [`paperless/cli/installer/installer.go#L275`](https://github.com/syncloud/paperless/blob/9529d07ce987191ad8a8abefe9bf0afb7636487f/cli/installer/installer.go#L275).
 
 ### Backend side
 
@@ -219,7 +219,7 @@ The old openvpn app uses Authelia forward-auth with a shared session cookie. Do 
 
 ## Frontend — Vue 3 + Element Plus + Vite + TypeScript
 
-The platform itself (`../platform/web/platform/`), redirect (`../redirect/www/`), and future apps all share this stack. Matching it gives you:
+The platform itself ([`platform/web/platform/`](https://github.com/syncloud/platform/tree/1b258b288ec9477aea238954dfaa7f7b80b2bd5a/web/platform)), redirect ([`redirect/www/`](https://github.com/syncloud/redirect/tree/5af442658848f3aaa0636797321fa7e465f6d54b/www)), and future apps all share this stack. Matching it gives you:
 
 - Visual consistency with the Syncloud dashboard
 - A `vite.config.js` to crib from (including Element Plus auto-import)
@@ -241,7 +241,7 @@ Keep SPA output in `www/dist/` and have nginx serve it statically from `/snap/<a
 
 SQLite is the default for app-local state. Path: `/var/snap/<app>/current/database.db` or `/var/snap/<app>/common/db/data.db`. Use `modernc.org/sqlite` (pure Go) to keep `CGO_ENABLED=0`.
 
-Apps that need more (Postgres, MySQL) vendor the database engine inside the snap. See `../paperless` (Postgres via `cli/installer/database.go`).
+Apps that need more (Postgres, MySQL) vendor the database engine inside the snap. See [`paperless/cli/installer/database.go`](https://github.com/syncloud/paperless/blob/49c8554a69701cc95774b94aa1606f226d3c947b/cli/installer/database.go) (Postgres).
 
 ---
 
@@ -253,10 +253,10 @@ Three tiers:
 Standard `go test ./...` in `cli/` and `backend/`.
 
 ### 2. Integration tests (Python + pytest)
-Install the snap on a fresh Syncloud image, exercise the API, assert behavior. Mirror `../owncast/test/` or `../owntracks/test/`.
+Install the snap on a fresh Syncloud image, exercise the API, assert behavior. Mirror [`owncast/test/`](https://github.com/syncloud/owncast/tree/4e5bf32875a10c1afdfc35d02adef4cdde9e46f5/test) or [`owntracks/test/`](https://github.com/syncloud/owntracks/tree/6d42db4503076e4dd89f390beeecb0381eecf994/test).
 
 ### 3. UI tests (Playwright)
-Mirror `../redirect/www/`:
+Mirror [`redirect/www/`](https://github.com/syncloud/redirect/tree/5af442658848f3aaa0636797321fa7e465f6d54b/www):
 
 - `www/e2e/*.spec.js` — Playwright specs
 - `www/playwright.config.js` — desktop + mobile projects, `baseURL = https://<app>.${PLAYWRIGHT_DOMAIN}`, workers=1, retries=1 in CI, HTML report
@@ -264,7 +264,7 @@ Mirror `../redirect/www/`:
 - `ci/ui.sh` — shell wrapper that CI invokes
 - CI image: `mcr.microsoft.com/playwright:v1.59.1-jammy`
 
-Reference: `../redirect/.drone.jsonnet` for the CI integration.
+Reference: [`redirect/.drone.jsonnet`](https://github.com/syncloud/redirect/blob/5af442658848f3aaa0636797321fa7e465f6d54b/.drone.jsonnet) for the CI integration.
 
 ---
 
@@ -275,7 +275,7 @@ Drone CI. Required coverage:
 - **Architectures**: `amd64`, `arm64` at minimum. `armhf` (arm/v7) is optional and has been dropped by newer apps — attempt it, drop if it breaks.
 - **Distros**: **`bookworm` AND `buster`**. Older devices still run buster, so coverage matters.
 
-### Buster pin pattern (from `../bitwarden/.drone.jsonnet`)
+### Buster pin pattern (from [`bitwarden/.drone.jsonnet`](https://github.com/syncloud/bitwarden/blob/147bea334cccc293b967c077debbd83e3ee8797f/.drone.jsonnet))
 
 ```jsonnet
 local platform = '...';           // latest

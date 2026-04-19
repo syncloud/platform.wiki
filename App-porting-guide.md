@@ -130,6 +130,8 @@ apps:
 
 Note the absence of `confinement:`, `plugs:`, `slots:`, `meta:` nesting. These are no-ops on Syncloud snapd.
 
+**Every long-running daemon must set `restart-delay: 10s`** alongside `restart-condition: always` — without it, a crashing service will be restarted in a tight loop that spams logs and masks the underlying failure. 10 seconds is the repo convention.
+
 ---
 
 ## Internal communication — Unix sockets only
@@ -287,18 +289,48 @@ image: 'syncloud/platform-' + distro + '-' + arch + ':' +
        (if distro == 'buster' then platform_buster else platform),
 ```
 
+### Every step calls a script — no inline commands in `.drone.jsonnet`
+
+**All CI steps must invoke a shell script committed in the repo**, not inline `commands: [...]` blocks. This includes the Go CLI build, the web build, packaging, and tests. The only things allowed inline are trivial one-liners like `echo $DRONE_BUILD_NUMBER > version`.
+
+Why:
+- Every step is reproducible locally with the same command CI runs — `./cli/build.sh` works on your laptop.
+- Linting and testing the shell is easier when it lives in `.sh` files, not inside JSON-escaped jsonnet strings.
+- Changes to build logic are reviewed as diffs against `*.sh`, not buried in `.drone.jsonnet`.
+
+Script placement:
+- Build scripts: colocated with what they build — `./cli/build.sh`, `./backend/build.sh`, `./www/build.sh`, `./nginx/build.sh`, `./<upstream>/build.sh`.
+- Test scripts: `./cli/test.sh`, `./www/test.sh`, `./nginx/test.sh` etc., plus top-level `./ci/<step>.sh` for CI-orchestration steps that don't belong to a single component (e.g. `./ci/ui.sh`, `./ci/integration.sh`, `./ci/upload.sh`).
+
+Drone jsonnet then looks like:
+```jsonnet
+{
+    name: 'cli',
+    image: 'golang:' + go,
+    commands: ['./cli/build.sh'],
+},
+{
+    name: 'package',
+    image: 'syncloud/build-deps-' + arch,
+    commands: ['./package.sh ' + name + ' $DRONE_BUILD_NUMBER'],
+},
+```
+
+Reference: `../owncast/.drone.jsonnet` follows this pattern (one-line `commands:` invoking `./nginx/build.sh`, `./ffmpeg/build.sh`, etc.). `../redirect/.drone.jsonnet` still inlines — do not mirror that.
+
 ### Pipeline steps (typical)
 
-1. `version` — write build number
-2. `nginx` / `nginx test` — build and test bundled nginx
-3. `build web` — npm install, test, lint, build Vue frontend
-4. `build` — compile Go backend + CLI (`CGO_ENABLED=0`)
-5. `package` — create `.snap` file
-6. `test {distro}` — integration tests per distro
-7. `selenium` / `test-ui-desktop` / `test-ui-mobile` — Playwright UI tests (amd64 only typically)
-8. `test-upgrade` — upgrade path
-9. `upload` / `promote` — publish to release repo (stable / master only)
-10. `artifact` — upload test artifacts via SCP
+1. `version` — write build number (trivial inline `echo`)
+2. `nginx` / `nginx test` — `./nginx/build.sh` / `./nginx/test.sh`
+3. `build web` — `./www/build.sh`
+4. `cli` — `./cli/build.sh`
+5. `backend` — `./backend/build.sh`
+6. `package` — `./package.sh`
+7. `test {distro}` — `./ci/integration.sh {distro}`
+8. `test-ui-desktop` / `test-ui-mobile` — `./ci/ui.sh desktop` / `./ci/ui.sh mobile`
+9. `test-upgrade` — `./ci/upgrade.sh`
+10. `upload` / `promote` — `./ci/upload.sh` / `./ci/promote.sh`
+11. `artifact` — `./ci/artifact.sh`
 
 ### Running locally
 

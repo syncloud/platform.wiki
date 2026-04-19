@@ -1,81 +1,341 @@
-We run a modified [Snapd](https://snapcraft.io) instance on device (https://github.com/syncloud/snapd)
+# Syncloud App Porting Guide
 
-### Syncloud Snapd differences 
-* Syncloud store support
-* More systemd parameters
-* No restrictions (confine, apparmor)
+This guide describes how to package a third-party application as a Syncloud app today. It reflects the current (2026) patterns — older apps in the repository may still follow earlier conventions; **do not mirror them blindly**.
 
-### Syncloud Snap package building differences
-* No confine/apparmor definitions needed
-* We try to take binaries from corresponding docker images for complex dependencies like languages or databases
-* We do not use [snapcraft](https://snapcraft.io/snapcraft) tool and just a plain build.sh to download/compile needed dependencies.
+---
 
-Apps are usual snaps plus Syncloud specific configuration snap hooks.
+## Background
 
-### Before porting
-Ideally app should have a web interface and a way to authenticate against LDAP.
-LDAP authentication can be implemented by Syncloud for an app project if they are ready to accept it upstream.
+Syncloud ships a [modified Snapd](https://github.com/syncloud/snapd) on each device. Relative to upstream snapd:
 
-### Examples
-Any Syncloud app can be used as an example for building a new one.
-* PHP: https://github.com/syncloud/nextcloud
-* Python: https://github.com/syncloud/users
-* JavaScript (NodeJS): https://github.com/syncloud/rocketchat
+- No confinement / apparmor / seccomp restrictions — apps run with full system access
+- Syncloud store support built in
+- Additional systemd parameters
 
-### App directory structure:
+Because there's no confinement, apps **do not** declare `confinement:`, `plugs:`, or `slots:` in `snap.yaml`. Older apps in the repo still carry these — they are no-ops on Syncloud snapd and should be dropped when porting anew.
 
-* **bin**: service start scripts
-* **config**: app configs
-* **hooks**: app lifecycle events, currently we have a python library for interaction (it is http based so any language can be used). Hooks include snap events (install, configure, post refresh) and Syncloud platform events (access change, storage change)
-* **snap**: snap package definition (name, services, commands)
-* **integration**: app integration and ui tests
-* **build.sh**: build script
-* **.drone.jsonnet**: CI build pipeline
+---
 
-### What to include into an app
+## Reference apps (2026)
 
-According to snap and to common sense you need to include everything app needs to run and it should not depend on anything except kernel API. This includes databases, web servers, caches etc. This allows us to safely update apps anytime we want for a fix or a newer version. In future all Linux distributions will be organized like this.
+Follow these, in this priority order, when porting a new app. Each one illustrates a specific pattern.
 
-### Building a package locally
+| App | What to crib |
+|---|---|
+| [`owncast`](https://github.com/syncloud/owncast) | Canonical modern shape: `snap.yaml` at repo root, Go + Cobra CLI in `cli/`, Unix-socket nginx, statically-built vendored upstream |
+| [`owntracks`](https://github.com/syncloud/owntracks) | Second reference for the owncast shape; useful nginx Unix-socket config |
+| [`paperless`](https://github.com/syncloud/paperless) | OIDC auth registration via `platformClient.RegisterOIDCClient(...)` — the only current reference for OIDC |
+| [`redirect`](https://github.com/syncloud/redirect) | Playwright UI test layout (`www/e2e/`, `playwright.config.js`, `ci/ui.sh`) and Vue 3 + Element Plus + Vite frontend stack |
+| [`bitwarden`](https://github.com/syncloud/bitwarden) | CI matrix covering both `bookworm` and `buster` with pinned platform version for buster |
 
-Build script brings all the dependent services (database, language ...) into the right places and creates a single archive using a squashfs (app-[version].snap) which you can install later on the device or publish to our store for everyone to use.
+Older apps (`openvpn`, `nextcloud`, `rocketchat`, `users`) are fine for *upstream-integration* reference but their packaging patterns (Python hooks, `meta/snap.yaml`, HTML templates) are outdated.
 
-### Build
+---
 
-We use [Drone CI](https://docs.drone.io) build server for automated builds with high level steps (pipeline) defined in .drone.jsonnet
-It is possible to run done pipeline locally by using [drone cli](https://docs.drone.io/cli/install)
+## App directory structure
 
+Mirror `../owncast`:
 
-````
-sudo /path/to/cli/drone exec --pipeline=[amd64|arm|arm64] --trusted
-````
+```
+<app>/
+├── snap.yaml                  # snap metadata — at repo ROOT, not meta/snap.yaml
+├── package.sh                 # builds the .snap via mksquashfs
+├── build.sh                   # top-level build orchestrator (optional)
+├── .drone.jsonnet             # CI pipeline
+├── cli/                       # Go + Cobra CLI: install, configure, storage-change, access-change, pre/post-refresh, backup/restore hooks
+│   ├── cmd/cli/main.go
+│   └── installer/             # Install, Configure, Upgrade, UpdateConfigs, OIDC register
+├── backend/                   # Go HTTP backend (if app has custom business logic; many apps just wrap upstream)
+│   ├── main.go                # listens on unix:/var/snap/<app>/current/backend.sock
+│   └── build.sh               # CGO_ENABLED=0 go build ...
+├── www/                       # Vue 3 + Element Plus + Vite + TypeScript SPA (if app has custom UI)
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── playwright.config.js
+│   ├── src/
+│   └── e2e/                   # Playwright specs
+├── bin/                       # service.<app>.sh launcher scripts
+├── config/                    # templated at install time: nginx.conf, app.conf, etc.
+├── <upstream>/                # upstream binary vendoring: build.sh, version pin
+├── nginx/                     # nginx build scripts (static build)
+└── test/ or integration/      # pytest integration tests + Playwright UI tests
+```
 
+---
 
-### Install a package on a device
-````
+## What to include in an app
+
+Everything the app needs to run, with **zero dependency on the host OS beyond the kernel ABI**. Bundle databases, web servers, runtimes, libraries. Guarantees:
+
+- Apps keep working across distro upgrades
+- Apps can be updated independently of the host
+
+---
+
+## Language & build conventions
+
+### Go
+- **`CGO_ENABLED=0` by default** — fully static, no libc dependency, trivial cross-compile.
+- For C dependencies in vendored upstreams: build with `-ldflags "-linkmode external -extldflags -static"` (see `../owncast/backend/build.sh`).
+- SQLite driver: **`modernc.org/sqlite`** (pure Go) — `mattn/go-sqlite3` requires cgo and breaks the `CGO_ENABLED=0` story.
+
+### CLI framework
+- [cobra](https://github.com/spf13/cobra) — all sibling apps use it.
+
+### Platform library
+- `github.com/syncloud/golib/platform` for platform interaction (app URLs, OIDC registration, storage init).
+- `github.com/syncloud/golib/config` for config-template generation.
+- `github.com/syncloud/golib/linux` for user creation, chown, etc.
+
+### Upstream binary vendoring
+- Prefer copying pre-built static binaries from official Docker images over rebuilding from source.
+- If building from source, pin the upstream version in `build.sh` (`VERSION=...`) and re-build deterministically.
+
+---
+
+## `snap.yaml` — modern minimal shape
+
+```yaml
+name: <app>
+summary: <Short Title>
+description: <Longer description>
+grade: stable
+
+apps:
+  backend:
+    command: bin/service.backend.sh
+    daemon: simple
+    restart-condition: always
+    start-timeout: 600s
+    restart-delay: 10s
+  nginx:
+    command: bin/service.nginx.sh
+    daemon: simple
+    restart-condition: always
+    start-timeout: 600s
+    restart-delay: 10s
+  cli:
+    command: bin/cli
+  storage-change:
+    command: bin/cli storage-change
+  access-change:
+    command: bin/cli access-change
+  backup-pre-stop:
+    command: bin/cli backup-pre-stop
+  restore-pre-start:
+    command: bin/cli restore-pre-start
+  restore-post-start:
+    command: bin/cli restore-post-start
+```
+
+Note the absence of `confinement:`, `plugs:`, `slots:`, `meta:` nesting. These are no-ops on Syncloud snapd.
+
+---
+
+## Internal communication — Unix sockets only
+
+External network exposure goes through the platform's reverse proxy. Internally the app uses Unix sockets, not localhost TCP. Standard paths:
+
+| Component                  | Path                                       |
+|----------------------------|--------------------------------------------|
+| platform → app (via nginx) | `/var/snap/<app>/common/web.socket`        |
+| nginx → backend            | `/var/snap/<app>/current/backend.sock`     |
+| nginx → upstream (if any)  | `/var/snap/<app>/current/<upstream>.sock`  |
+
+nginx config pattern (mirror `../owncast/config/nginx.conf`):
+```nginx
+upstream backend {
+    server unix:/var/snap/<app>/current/backend.sock;
+}
+
+server {
+    listen unix:/var/snap/<app>/common/web.socket;
+    location /api/ { proxy_pass http://backend; }
+    location /    { root /snap/<app>/current/www/dist; try_files $uri /index.html; }
+}
+```
+
+**No HTTPS on the app itself** — the platform reverse proxy terminates TLS using Syncloud platform certs.
+
+### External ports
+
+If the app needs an external port (e.g. VPN UDP port, mail SMTP/IMAP), that's the only port the app binds on a real network interface. Prefer **dynamic allocation** at install time (random high port, persisted) rather than hard-coded defaults, because other apps may have already taken a specific port. Surface the chosen port to the user in the app's UI so they can forward it on their router — **port forwarding is a user concern today; there is no platform-side auto-forwarding.**
+
+---
+
+## Installer (Go + Cobra)
+
+Mirror `../paperless/cli/` or `../owncast/cli/`. Installer responsibilities:
+
+1. **Install hook** — initialize DB, lay out directories under `/var/snap/<app>/{current,common}/`.
+2. **Configure hook** — runs on every install/refresh:
+   - Create app user via `linux.CreateUser(App)`.
+   - `platformClient.InitStorage(App, App)`.
+   - `platformClient.GetAppDomainName(App)`, `GetAppUrl(App)`.
+   - Generate config files from templates via `config.Generate(...)`.
+   - Register as OIDC client with the platform (see Auth section).
+   - Fix permissions.
+3. **Storage-change hook** — re-create storage dirs, chown.
+4. **Access-change hook** — regenerate configs that depend on domain/URL.
+5. **Pre-refresh / post-refresh** — DB backup and restore.
+6. **Backup-pre-stop / restore-pre-start / restore-post-start** — data backup/restore hooks.
+
+---
+
+## Auth — OIDC via the platform (Authelia)
+
+Current recommendation is OIDC. The platform runs Authelia and exposes a full OpenID Connect provider.
+
+### Installer side — one-liner per configure
+
+```go
+password, err := i.platformClient.RegisterOIDCClient(
+    App,                                 // app name, e.g. "amneziawg"
+    "/auth/callback",                    // redirect path on the app's domain
+    true,                                // require PKCE
+    "client_secret_basic",               // token endpoint auth method
+)
+// Persist `password` (the client_secret) where the backend can read it.
+```
+
+Working reference: `../paperless/cli/installer/installer.go:275`.
+
+### Backend side
+
+- OIDC discovery against `${authUrl}/.well-known/openid-configuration` (where `authUrl = platformClient.GetAppUrl("auth")`).
+- Standard auth-code + PKCE flow using `golang.org/x/oauth2` + `github.com/coreos/go-oidc/v3`.
+- On callback: validate ID token → mint signed session cookie → redirect to SPA.
+- Middleware verifies session cookie on `/api/*`.
+
+### Fallback: LDAP
+
+The platform also exposes LDAP (port, DN per `platformClient`). Older apps that have native LDAP support upstream (nextcloud, gitea, etc.) use this instead of OIDC. Choose OIDC for new apps when you're implementing auth in your own Go backend; choose LDAP when the upstream app already has LDAP support.
+
+### Historical: forward-auth cookies
+
+The old openvpn app uses Authelia forward-auth with a shared session cookie. Do not use this pattern for new apps — OIDC is cleaner and gives the app its own session lifecycle.
+
+---
+
+## Frontend — Vue 3 + Element Plus + Vite + TypeScript
+
+The platform itself (`../platform/web/platform/`), redirect (`../redirect/www/`), and future apps all share this stack. Matching it gives you:
+
+- Visual consistency with the Syncloud dashboard
+- A `vite.config.js` to crib from (including Element Plus auto-import)
+- Pinia for state, Vue Router, auto-imported components
+
+Scaffold:
+```bash
+npm create vite@latest www -- --template vue-ts
+cd www
+npm install element-plus pinia vue-router
+npm install -D unplugin-auto-import unplugin-vue-components
+```
+
+Keep SPA output in `www/dist/` and have nginx serve it statically from `/snap/<app>/current/www/dist/`.
+
+---
+
+## Database
+
+SQLite is the default for app-local state. Path: `/var/snap/<app>/current/database.db` or `/var/snap/<app>/common/db/data.db`. Use `modernc.org/sqlite` (pure Go) to keep `CGO_ENABLED=0`.
+
+Apps that need more (Postgres, MySQL) vendor the database engine inside the snap. See `../paperless` (Postgres via `cli/installer/database.go`).
+
+---
+
+## Testing
+
+Three tiers:
+
+### 1. Unit tests (Go)
+Standard `go test ./...` in `cli/` and `backend/`.
+
+### 2. Integration tests (Python + pytest)
+Install the snap on a fresh Syncloud image, exercise the API, assert behavior. Mirror `../owncast/test/` or `../owntracks/test/`.
+
+### 3. UI tests (Playwright)
+Mirror `../redirect/www/`:
+
+- `www/e2e/*.spec.js` — Playwright specs
+- `www/playwright.config.js` — desktop + mobile projects, `baseURL = https://<app>.${PLAYWRIGHT_DOMAIN}`, workers=1, retries=1 in CI, HTML report
+- `www/e2e/fixtures.js` — common fixtures (afterEach screenshot on failure)
+- `ci/ui.sh` — shell wrapper that CI invokes
+- CI image: `mcr.microsoft.com/playwright:v1.59.1-jammy`
+
+Reference: `../redirect/.drone.jsonnet` for the CI integration.
+
+---
+
+## CI — `.drone.jsonnet`
+
+Drone CI. Required coverage:
+
+- **Architectures**: `amd64`, `arm64` at minimum. `armhf` (arm/v7) is optional and has been dropped by newer apps — attempt it, drop if it breaks.
+- **Distros**: **`bookworm` AND `buster`**. Older devices still run buster, so coverage matters.
+
+### Buster pin pattern (from `../bitwarden/.drone.jsonnet`)
+
+```jsonnet
+local platform = '...';           // latest
+local platform_buster = '25.02';  // pinned: newer platform dropped buster
+local distros = ["bookworm", "buster"];
+
+// ...
+image: 'syncloud/platform-' + distro + '-' + arch + ':' +
+       (if distro == 'buster' then platform_buster else platform),
+```
+
+### Pipeline steps (typical)
+
+1. `version` — write build number
+2. `nginx` / `nginx test` — build and test bundled nginx
+3. `build web` — npm install, test, lint, build Vue frontend
+4. `build` — compile Go backend + CLI (`CGO_ENABLED=0`)
+5. `package` — create `.snap` file
+6. `test {distro}` — integration tests per distro
+7. `selenium` / `test-ui-desktop` / `test-ui-mobile` — Playwright UI tests (amd64 only typically)
+8. `test-upgrade` — upgrade path
+9. `upload` / `promote` — publish to release repo (stable / master only)
+10. `artifact` — upload test artifacts via SCP
+
+### Running locally
+
+```
+drone jsonnet --stdout --stream > .drone.yml
+drone exec --pipeline amd64 --trusted --include version --include build --include package .drone.yml
+```
+
+---
+
+## Install a package on a device
+
+```
 snap install --devmode /path/to/package.snap
-````
+```
 
-### Update version
+---
 
-Over time you need to update versions of the upstream app and repackage Syncloud snaps, you can do this by doing the following:
-1. change VERSION variable in `build.sh`
-2. build package which will run all the needed tests
-3. install package on your device
-4. create a PR (pull request) so we can review it and accept for the store publishing
+## Update upstream version
 
-### Request publishing to Syncloud store
+1. Change `VERSION` in `<upstream>/build.sh`.
+2. Build package locally; run tests.
+3. Install on your test device.
+4. Open a PR.
 
-Create an [issue](https://github.com/syncloud/platform/issues). You can link to your repository in the respective issue. It's functionality and compatibility will be reviewed, and to fit our guidelines (open source). If yes, it will then be published.
+---
 
-### Add badges to your website
+## Request publishing to Syncloud store
 
-If you are the owner of an app, you can refer from your website to Syncloud store.
+Open an [issue](https://github.com/syncloud/platform/issues) linking your repo. It'll be reviewed for functionality, compatibility, and open-source licensing.
 
-Bright version
+---
 
+## Add badges to your website
+
+Bright:
 ![](https://github.com/syncloud/syncloud.org/blob/master/images/badge_bright.svg)
 
-Dark version
-
+Dark:
 ![](https://github.com/syncloud/syncloud.org/blob/master/images/badge_dark.svg)

@@ -25,7 +25,7 @@ Follow these, in this priority order, when porting a new app. Each one illustrat
 | [`owncast`](https://github.com/syncloud/owncast) | Canonical modern shape: `snap.yaml` at repo root, Go + Cobra CLI in `cli/`, Unix-socket nginx, statically-built vendored upstream |
 | [`owntracks`](https://github.com/syncloud/owntracks) | Second reference for the owncast shape; useful nginx Unix-socket config |
 | [`paperless`](https://github.com/syncloud/paperless) | OIDC auth registration via `platformClient.RegisterOIDCClient(...)` — the only current reference for OIDC |
-| [`redirect`](https://github.com/syncloud/redirect) | Playwright UI test layout (`www/e2e/`, `playwright.config.js`, `ci/ui.sh`) and Vue 3 + Element Plus + Vite frontend stack |
+| [`redirect`](https://github.com/syncloud/redirect) | Playwright UI test layout (`web/e2e/`, `playwright.config.js`, `ci/ui.sh`) and Vue 3 + Element Plus + Vite frontend stack |
 | [`bitwarden`](https://github.com/syncloud/bitwarden) | CI matrix covering both `bookworm` and `buster` with pinned platform version for buster |
 
 Older apps (`openvpn`, `nextcloud`, `rocketchat`, `users`) are fine for *upstream-integration* reference but their packaging patterns (Python hooks, `meta/snap.yaml`, HTML templates) are outdated.
@@ -48,7 +48,7 @@ Mirror [`owncast`](https://github.com/syncloud/owncast/tree/4e5bf32875a10c1afdfc
 ├── backend/                   # Go HTTP backend (if app has custom business logic; many apps just wrap upstream)
 │   ├── main.go                # listens on unix:/var/snap/<app>/current/backend.sock
 │   └── build.sh               # CGO_ENABLED=0 go build ...
-├── www/                       # Vue 3 + Element Plus + Vite + TypeScript SPA (if app has custom UI)
+├── web/                       # Vue 3 + Element Plus + Vite + TypeScript SPA (if app has custom UI)
 │   ├── package.json
 │   ├── vite.config.js
 │   ├── playwright.config.js
@@ -153,7 +153,7 @@ upstream backend {
 server {
     listen unix:/var/snap/<app>/common/web.socket;
     location /api/ { proxy_pass http://backend; }
-    location /    { root /snap/<app>/current/www/dist; try_files $uri /index.html; }
+    location /    { root /snap/<app>/current/web/dist; try_files $uri /index.html; }
 }
 ```
 
@@ -221,7 +221,7 @@ The old openvpn app uses Authelia forward-auth with a shared session cookie. Do 
 
 ## Frontend — Vue 3 + Element Plus + Vite + TypeScript
 
-The platform itself ([`platform/web/platform/`](https://github.com/syncloud/platform/tree/1b258b288ec9477aea238954dfaa7f7b80b2bd5a/web/platform)), redirect ([`redirect/www/`](https://github.com/syncloud/redirect/tree/5af442658848f3aaa0636797321fa7e465f6d54b/www)), and future apps all share this stack. Matching it gives you:
+The platform itself ([`platform/web/platform/`](https://github.com/syncloud/platform/tree/1b258b288ec9477aea238954dfaa7f7b80b2bd5a/web/platform)), redirect ([`redirect/web/`](https://github.com/syncloud/redirect/tree/5af442658848f3aaa0636797321fa7e465f6d54b/web)), and future apps all share this stack. Matching it gives you:
 
 - Visual consistency with the Syncloud dashboard
 - A `vite.config.js` to crib from (including Element Plus auto-import)
@@ -229,13 +229,13 @@ The platform itself ([`platform/web/platform/`](https://github.com/syncloud/plat
 
 Scaffold:
 ```bash
-npm create vite@latest www -- --template vue-ts
-cd www
+npm create vite@latest web -- --template vue-ts
+cd web
 npm install element-plus pinia vue-router
 npm install -D unplugin-auto-import unplugin-vue-components
 ```
 
-Keep SPA output in `www/dist/` and have nginx serve it statically from `/snap/<app>/current/www/dist/`.
+Keep SPA output in `web/dist/` and have nginx serve it statically from `/snap/<app>/current/web/dist/`.
 
 ---
 
@@ -258,11 +258,11 @@ Standard `go test ./...` in `cli/` and `backend/`.
 Install the snap on a fresh Syncloud image, exercise the API, assert behavior. Mirror [`owncast/test/`](https://github.com/syncloud/owncast/tree/4e5bf32875a10c1afdfc35d02adef4cdde9e46f5/test) or [`owntracks/test/`](https://github.com/syncloud/owntracks/tree/6d42db4503076e4dd89f390beeecb0381eecf994/test).
 
 ### 3. UI tests (Playwright)
-Mirror [`redirect/www/`](https://github.com/syncloud/redirect/tree/5af442658848f3aaa0636797321fa7e465f6d54b/www):
+Mirror [`redirect/web/`](https://github.com/syncloud/redirect/tree/5af442658848f3aaa0636797321fa7e465f6d54b/web):
 
-- `www/e2e/*.spec.js` — Playwright specs
-- `www/playwright.config.js` — desktop + mobile projects, `baseURL = https://<app>.${PLAYWRIGHT_DOMAIN}`, workers=1, retries=1 in CI, HTML report
-- `www/e2e/fixtures.js` — common fixtures (afterEach screenshot on failure)
+- `web/e2e/*.spec.js` — Playwright specs
+- `web/playwright.config.js` — desktop + mobile projects, `baseURL = https://<app>.${PLAYWRIGHT_DOMAIN}`, workers=1, retries=1 in CI, HTML report
+- `web/e2e/fixtures.js` — common fixtures (afterEach screenshot on failure)
 - `ci/ui.sh` — shell wrapper that CI invokes
 - CI image: `mcr.microsoft.com/playwright:v1.59.1-jammy`
 
@@ -299,8 +299,8 @@ Why:
 - Changes to build logic are reviewed as diffs against `*.sh`, not buried in `.drone.jsonnet`.
 
 Script placement:
-- Build scripts: colocated with what they build — `./cli/build.sh`, `./backend/build.sh`, `./www/build.sh`, `./nginx/build.sh`, `./<upstream>/build.sh`.
-- Test scripts: `./cli/test.sh`, `./www/test.sh`, `./nginx/test.sh` etc., plus top-level `./ci/<step>.sh` for CI-orchestration steps that don't belong to a single component (e.g. `./ci/ui.sh`, `./ci/integration.sh`, `./ci/upload.sh`).
+- Build scripts: colocated with what they build — `./cli/build.sh`, `./backend/build.sh`, `./web/build.sh`, `./nginx/build.sh`, `./<upstream>/build.sh`.
+- Test scripts: `./cli/test.sh`, `./web/test.sh`, `./nginx/test.sh` etc., plus top-level `./ci/<step>.sh` for CI-orchestration steps that don't belong to a single component (e.g. `./ci/ui.sh`, `./ci/integration.sh`, `./ci/upload.sh`).
 
 Drone jsonnet then looks like:
 ```jsonnet
@@ -322,7 +322,7 @@ Reference: `../owncast/.drone.jsonnet` follows this pattern (one-line `commands:
 
 1. `version` — write build number (trivial inline `echo`)
 2. `nginx` / `nginx test` — `./nginx/build.sh` / `./nginx/test.sh`
-3. `build web` — `./www/build.sh`
+3. `build web` — `./web/build.sh`
 4. `cli` — `./cli/build.sh`
 5. `backend` — `./backend/build.sh`
 6. `package` — `./package.sh`

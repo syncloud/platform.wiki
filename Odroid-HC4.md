@@ -2,15 +2,11 @@
 
 ### Petitboot on older boards
 
-Older Odroid HC4 units ship with a Petitboot firmware in SPI flash that does not correctly boot the current Ubuntu 24.04 / kernel 6.6 based Syncloud image. When you power on, the Petitboot screen appears for about 5 seconds, starts loading the Ubuntu partition, and then hangs on a kernel log line.
+Older Odroid HC4 units (non-LCD revision) ship with a Petitboot firmware in SPI flash that does not correctly boot the current Syncloud image. When you power on, the Petitboot screen appears for about 5 seconds, starts loading the partition, and then hangs on a kernel log line.
 
-Release **25.12.1** is the last Syncloud HC4 image built on the older Debian Buster / kernel 5.11 base that Petitboot on these older boards boots correctly. The Syncloud userland on 25.12.1 is already Debian Bookworm (same as current releases) — only the kernel/base is older — so it is still a supported release.
+If your board is affected, flash the **legacy** HC4 image (linked from the [download list](https://github.com/syncloud/platform/wiki/Home#download-image)). It uses an older kernel that Petitboot on these boards boots correctly; the rootfs is the same as on all other Syncloud images.
 
-If your board is affected and you cannot use the button workaround below, flash 25.12.1:
-
-https://github.com/syncloud/image/releases/download/25.12.1/syncloud-odroid-hc4-25.12.1.img.xz
-
-Releases 26.01 and later use the Ubuntu 24.04 / kernel 6.6 base and require one of the workarounds below on affected boards.
+Alternatively, the standard image will boot on these boards using the button workaround below.
 
 ### Workaround: hold the boot button
 

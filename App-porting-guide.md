@@ -350,7 +350,7 @@ Drone jsonnet then looks like:
 },
 ```
 
-Reference: `../owncast/.drone.jsonnet` follows this pattern (one-line `commands:` invoking `./nginx/build.sh`, `./ffmpeg/build.sh`, etc.). `../redirect/.drone.jsonnet` still inlines — do not mirror that.
+Reference: [`owncast/.drone.jsonnet`](https://github.com/syncloud/owncast/blob/4e5bf32875a10c1afdfc35d02adef4cdde9e46f5/.drone.jsonnet) follows this pattern (one-line `commands:` invoking `./nginx/build.sh`, `./ffmpeg/build.sh`, etc.). [`redirect/.drone.jsonnet`](https://github.com/syncloud/redirect/blob/5af442658848f3aaa0636797321fa7e465f6d54b/.drone.jsonnet) still inlines — do not mirror that.
 
 ### Pipeline steps (typical)
 

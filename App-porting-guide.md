@@ -26,7 +26,7 @@ Follow these, in this priority order, when porting a new app. Each one illustrat
 | [`owntracks`](https://github.com/syncloud/owntracks) | Second reference for the owncast shape; useful nginx Unix-socket config |
 | [`paperless`](https://github.com/syncloud/paperless) | OIDC auth registration via `platformClient.RegisterOIDCClient(...)` — the only current reference for OIDC |
 | [`redirect`](https://github.com/syncloud/redirect) | Playwright UI test layout (`web/e2e/`, `playwright.config.js`, `ci/ui.sh`) and Vue 3 + Element Plus + Vite frontend stack |
-| [`bitwarden`](https://github.com/syncloud/bitwarden) | CI matrix covering both `bookworm` and `buster` with pinned platform version for buster |
+| [`bitwarden`](https://github.com/syncloud/bitwarden) | CI matrix covering both `bookworm` and `buster` |
 
 Older apps (`openvpn`, `nextcloud`, `rocketchat`, `users`) are fine for *upstream-integration* reference but their packaging patterns (Python hooks, `meta/snap.yaml`, HTML templates) are outdated.
 
@@ -309,17 +309,19 @@ Drone CI. Required coverage:
 - **Architectures**: `amd64`, `arm64` at minimum. `armhf` (arm/v7) is optional and has been dropped by newer apps — attempt it, drop if it breaks.
 - **Distros**: **`bookworm` AND `buster`**. Older devices still run buster, so coverage matters.
 
-### Buster pin pattern (from [`bitwarden/.drone.jsonnet`](https://github.com/syncloud/bitwarden/blob/147bea334cccc293b967c077debbd83e3ee8797f/.drone.jsonnet))
+### Single platform tag for both distros
+
+Buster apt repos are EOL, but [`rootfs`](https://github.com/syncloud/rootfs) refreshes the buster Docker test image on every release: it pulls a pinned `syncloud/platform-buster-<arch>:25.02` base, re-runs the snap-based platform install on top (no apt needed), and republishes as `syncloud/platform-buster-<arch>:<version>` at the same tag as bookworm. App pipelines therefore use **one `platform` variable for both distros** — no buster-specific pin:
 
 ```jsonnet
-local platform = '...';           // latest
-local platform_buster = '25.02';  // pinned: newer platform dropped buster
-local distros = ["bookworm", "buster"];
+local platform = '26.04.7';
+local distros = ['bookworm', 'buster'];
 
 // ...
-image: 'syncloud/platform-' + distro + '-' + arch + ':' +
-       (if distro == 'buster' then platform_buster else platform),
+image: 'syncloud/platform-' + distro + '-' + arch + ':' + platform,
 ```
+
+Older app pipelines still carry a `platform_buster = '25.02'` constant and a ternary on `distro`. That pattern is obsolete — drop it when you next touch those files.
 
 ### Every step calls a script — no inline commands in `.drone.jsonnet`
 

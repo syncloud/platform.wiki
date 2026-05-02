@@ -385,10 +385,20 @@ snap install --devmode /path/to/package.snap
 
 ## Update upstream version
 
-1. Change `VERSION` in `<upstream>/build.sh`.
-2. Build package locally; run tests.
-3. Install on your test device.
-4. Open a PR.
+"Upstream" = the third-party application the snap wraps (Vaultwarden inside `bitwarden`, Owncast inside `owncast`, Paperless-ngx inside `paperless`, etc.). Each Syncloud app pins a specific upstream release in a `<upstream>/build.sh` script — e.g. [`bitwarden/build.sh`](https://github.com/syncloud/bitwarden/blob/master/build.sh) pins `VERSION=1.35.4` of `vaultwarden/server`, [`owncast/owncast/build.sh`](https://github.com/syncloud/owncast/blob/master/owncast/build.sh) pins the Owncast release. The Syncloud package wraps that exact version with installer hooks, nginx, OIDC glue, etc.
+
+Upstream projects move faster than we do, so apps drift behind. **GitHub users can help by bumping the pin and reporting what breaks**, even if you don't fix it yourself — a clean repro on a test device is the bulk of the work.
+
+To bump:
+
+1. Fork the app repo (e.g. `syncloud/bitwarden`).
+2. Change `VERSION=...` in `<upstream>/build.sh` to the new upstream release tag.
+3. Build locally — `./build.sh` inside the upstream dir, then top-level `./package.sh <app> <build-number>`. Drone's per-step images (`syncloud/platform-bookworm-amd64:<version>`, etc.) reproduce the CI environment if you want closer parity.
+4. Install the resulting `.snap` on a test device: `snap install --devmode /path/to/<app>_<ver>_<arch>.snap`. A spare amd64 box, a Raspberry Pi, or a fresh VM with a Syncloud image works.
+5. Exercise the app — log in via the Syncloud dashboard, run through the main flows, check `snap logs <app>` for errors.
+6. Open a PR with the version bump. Even if integration breaks (config schema changed, new required env var, dropped flag), open the PR with a description of what fails — that's the highest-leverage contribution. A maintainer will pick up the integration work; the bisection of "what changed upstream" is the part outside contributors are best placed to do.
+
+If you don't have a test device, open an issue with the proposed version bump and what motivated it (CVE, feature, end-of-life of current pin) — that's still useful signal.
 
 ---
 

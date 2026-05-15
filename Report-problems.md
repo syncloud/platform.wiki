@@ -1,33 +1,35 @@
-Usually to help with issue we need logs from the device.
+To help with an issue we usually need logs from the device.
 
-You can send them to us from settings page by checking "Send a copy to support" and clicking on send logs button.
+# From the web UI (preferred)
 
-If that does not work by some reason try to gather more info manually:
-You will need to run these commands using SSH (preferable way as you can copy paste the output into the email) or hdmi and send the output to Syncloud support (support at syncloud.it):
- 
-    df -h
-    ifconfig
-    hostname -I
-    ping google.com -c1
-    systemctl status --state=failed snap.* --no-pager
-    journalctl -e | tail -100
-    journalctl -u snap.platform.backend
-    dmesg | tail -100
-    top -n 1
-    ip route
+On the settings page, tick **"Send a copy to support"** and click **Send logs**. This is the fastest path — it bundles the journal, snap state, service status and disk info and sends it to support@syncloud.it.
+
+# From SSH (when the web UI is not accessible)
+
+If you cannot reach the web UI, SSH into the device as `root` (use the device password set during activation, or `syncloud` if not yet activated) and paste the output of these commands into a forum post or email to support@syncloud.it:
+
+```
+snap list
+snap services
+snap changes
+systemctl --failed --no-pager
+df -h
+journalctl -u snap.platform.backend -n 200 --no-pager
+journalctl -u snap.platform.nginx-public -n 100 --no-pager
+```
+
 # SSH
-To run the commands above you will need to use SSH which is allows to run commands on a device and send us the output.
 
-On Windows use [Pytty](https://the.earth.li/~sgtatham/putty/latest/w64/putty-64bit-0.71-installer.msi)
+To run the commands above you need SSH, which lets you run commands on the device and copy the output back.
 
-Install and connect to your device by it's IP address. Use "root" as username and your device password set during the activation (or "syncloud" if not activated yet). Then you should see a terminal window where you can enter (or paste) SSH commands and use Enter key to execute them.
+On Windows use [PuTTY](https://the.earth.li/~sgtatham/putty/latest/w64/putty-64bit-0.71-installer.msi). On macOS and Linux, the built-in `ssh` command works.
 
-# IP
+Connect to your device by its IP address. Use `root` as the username and your device password.
 
-IP address of the device should be taken from the router or the output of this command on the device using attached screen (HDMI):
+# Finding the device IP
 
-````
+From the router's DHCP lease list, or from the device itself with an attached screen (HDMI):
+
+```
 hostname -I
-````
-
-
+```

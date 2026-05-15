@@ -8,25 +8,7 @@ ln -s /data/nextcloud/<user>/files /data/photoprism/photos/originals/<user>
 
 Replace `<user>` with the Nextcloud username. Repeat for each user whose photos you want to index.
 
-Then either click `Index` from the PhotoPrism Library UI, or enable auto-indexing (next section).
-
-## Auto-index new photos
-
-Edit `/var/snap/photoprism/current/config/options.yml` and add:
-
-```
-IndexSchedule: "@every 3h"
-```
-
-Then restart:
-
-```
-sudo snap restart photoprism
-```
-
-PhotoPrism will rescan the originals folder on the schedule and pick up anything new uploaded to Nextcloud.
-
-Note: `options.yml` will be overwritten on the next PhotoPrism upgrade — re-add the line after upgrades.
+PhotoPrism re-indexes the originals folder every 3 hours by default, so anything new uploaded to Nextcloud will be picked up on the next run. To trigger an immediate index, click `Index` in the PhotoPrism Library UI.
 
 ## Replacing Nextcloud Recognize
 
@@ -39,7 +21,7 @@ sudo snap run nextcloud.occ app:disable recognize
 sudo snap restart nextcloud
 ```
 
-Then install PhotoPrism from the Syncloud App Store and follow the symlink + auto-index sections above.
+Then install PhotoPrism from the Syncloud App Store and follow the symlink section above.
 
 ## WebDAV access
 

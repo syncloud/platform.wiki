@@ -363,8 +363,82 @@ Reference: [`owncast/.drone.jsonnet`](https://github.com/syncloud/owncast/blob/4
 7. `test {distro}` — `./ci/integration.sh {distro}`
 8. `test-ui-desktop` / `test-ui-mobile` — `./ci/ui.sh desktop` / `./ci/ui.sh mobile`
 9. `test-upgrade` — `./ci/upgrade.sh`
-10. `upload` / `promote` — `./ci/upload.sh` / `./ci/promote.sh`
-11. `artifact` — `./ci/artifact.sh`
+10. `publish` — store-publisher image, `snap -c ${DRONE_BRANCH}` (see below)
+11. `artifact` — `appleboy/drone-scp` to the artifact host
+
+### Publishing — the `syncloud/store-publisher` image
+
+New apps publish to the store with a **single `publish` step** built on the
+`syncloud/store-publisher` Docker image. This replaces the older pattern of
+`wget`-ing a `syncloud-release` binary and running separate `upload` and
+`promote` steps authenticated with AWS keys.
+
+```jsonnet
+local publisher_image = 'syncloud/store-publisher:stable-291';
+
+// ...
+{
+    name: 'publish',
+    image: publisher_image,
+    environment: {
+        SYNCLOUD_TOKEN: { from_secret: 'SYNCLOUD_TOKEN' },
+    },
+    command: ['snap', '-c', '${DRONE_BRANCH}'],
+    when: {
+        branch: ['master', 'stable'],
+        event: ['push'],
+    },
+},
+```
+
+Notes:
+- The image entrypoint takes `snap -c <channel>`; `${DRONE_BRANCH}` selects the
+  channel (`master` and `stable` map to the corresponding store channels), so
+  the **same step covers both** what `upload` and `promote` used to do — no
+  separate promote step.
+- It reads the built package straight out of the build workspace, so it must run
+  **after** `package` (and after the tests you want to gate on).
+- Use Drone's `command:` (the container entrypoint args), **not** `commands:`
+  (shell lines) — this step runs the image's own entrypoint, not a shell script.
+- **Only one secret is required: `SYNCLOUD_TOKEN`.** `AWS_ACCESS_KEY_ID` and
+  `AWS_SECRET_ACCESS_KEY` are **no longer needed** — drop them when migrating an
+  app to the publisher image.
+
+Pin the publisher image to a specific tag (`stable-<n>`) rather than a floating
+tag, and bump it deliberately.
+
+Reference: [`games/.drone.jsonnet`](https://github.com/syncloud/games/blob/master/.drone.jsonnet).
+
+#### Obsolete: `syncloud-release` deployer + AWS keys
+
+Older apps (e.g. `bitwarden`) download a release binary and run two steps:
+
+```jsonnet
+// upload step
+'wget ' + deployer + '-' + arch + ' -O release',
+'chmod +x release',
+'./release publish -f $PACKAGE -b $DRONE_BRANCH',
+// promote step (stable only)
+'./release promote -n ' + name + ' -a $(dpkg --print-architecture)',
+```
+
+…authenticated with `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` plus
+`SYNCLOUD_TOKEN`. **Do not mirror this for new apps** — use the store-publisher
+image above. Migrate existing apps when you next touch their CI.
+
+### Repo secrets
+
+A new app's Drone repo needs these secrets (set via `drone secret add` or the
+Drone UI):
+
+| Secret | Value |
+|---|---|
+| `SYNCLOUD_TOKEN` | store publishing token (same across apps) |
+| `artifact_host` | artifact server host/IP for the `artifact` scp step |
+| `artifact_key`  | SSH private key for the `artifact` user |
+
+Apps still on the obsolete deployer additionally carry `AWS_ACCESS_KEY_ID` and
+`AWS_SECRET_ACCESS_KEY`; new apps on the publisher image do not.
 
 ### Running locally
 

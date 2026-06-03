@@ -91,6 +91,24 @@ Everything the app needs to run, with **zero dependency on the host OS beyond th
 - Prefer copying pre-built static binaries from official Docker images over rebuilding from source.
 - If building from source, pin the upstream version in `build.sh` (`VERSION=...`) and re-build deterministically.
 
+### Non-Go runtimes (Node, Python, …)
+
+Not every app is a static Go binary. For an interpreted / dynamically-linked
+upstream (e.g. the Node server in [`actual-budget`](https://github.com/syncloud/actual-budget)):
+
+- **Bundle the whole runtime, not just the entry binary.** Copy the runtime
+  *plus its shared libraries and the dynamic loader* out of the upstream image
+  (`cp -r /usr /lib`), and launch through the bundled loader exactly like
+  `nginx/bin/nginx.sh` does (`ld-linux.so --library-path <bundled-libs> <binary>`).
+  The snap then depends only on the kernel ABI and runs unchanged on **bookworm
+  and buster** — and on **arm/v7**, where the platform image lacks libs the binary
+  needs (e.g. `libatomic`).
+- Don't run the binary directly against the host loader/libc: the upstream image's
+  glibc is usually newer than the target's, so you get `GLIBC_… not found`.
+  Invoking the *bundled* loader sidesteps that.
+- Native addons (`*.node`, etc.) ride along inside the copied tree, so there's no
+  per-arch rebuild — build each arch from that arch's upstream image.
+
 ### Code comments
 Default to **zero comments** in source — Go, Vue, TypeScript, shell, jsonnet. Well-named identifiers carry intent; rationale goes in commit messages and PR descriptions, which survive refactors and don't need synchronizing with the code they describe.
 
@@ -142,6 +160,8 @@ Note the absence of `confinement:`, `plugs:`, `slots:`, `meta:` nesting. These a
 
 **Every long-running daemon must set `restart-delay: 10s`** alongside `restart-condition: always` — without it, a crashing service will be restarted in a tight loop that spams logs and masks the underlying failure. 10 seconds is the repo convention.
 
+**App icon:** ship the official upstream logo as `meta/gui/icon.png`, a **128×128 PNG** (the repo convention — snapd auto-detects it, no `snap.yaml` reference needed). Make sure `package.sh` copies `meta/gui` into the snap.
+
 ---
 
 ## Logging — stdout/stderr or syslog, never files
@@ -190,6 +210,11 @@ server {
 ```
 
 **No HTTPS on the app itself** — the platform reverse proxy terminates TLS using Syncloud platform certs.
+
+Some upstreams that look TCP-only still accept a socket path — e.g. Node's
+`server.listen(path)` binds a Unix socket when the configured "port" is a
+filesystem path (actual-budget sets `"port": "…/actual.sock"`). Check before
+settling for a localhost TCP port.
 
 ### External ports
 
@@ -240,6 +265,37 @@ Working reference: [`paperless/cli/installer/installer.go#L275`](https://github.
 - Standard auth-code + PKCE flow using `golang.org/x/oauth2` + `github.com/coreos/go-oidc/v3`.
 - On callback: validate ID token → mint signed session cookie → redirect to SPA.
 - Middleware verifies session cookie on `/api/*`.
+
+### Wrapping an upstream that already speaks OIDC
+
+If the upstream has its own OpenID Connect support (paperless, actual-budget, …),
+don't reimplement the flow — register the client and hand the upstream its config:
+
+- `configure` still calls `RegisterOIDCClient(App, "<upstream-callback-path>", …)`,
+  then writes `issuer` / `client_id` / `client_secret` / redirect into the
+  upstream's own config (templated via `config.Generate`).
+- Some upstreams need a one-time **runtime bootstrap** to switch into OIDC mode (a
+  DB row, an API call) that env/config alone won't do. Run it from the `configure`
+  hook *after* the daemon is up — wait for the backend socket, then POST. See
+  [`actual-budget`'s `installer.BootstrapOpenID`](https://github.com/syncloud/actual-budget).
+- **Authelia implements RFC 9207** (`authorization_response_iss_parameter_supported`),
+  so strict OIDC clients *require* the `iss` response parameter; an upstream that
+  doesn't forward it fails the token exchange (`iss missing from the response`). If
+  you can't patch the upstream, use its non-strict / `oauth2` token-exchange path
+  (actual-budget sets `authMethod: oauth2`).
+
+### Trusting the platform CA (server → Authelia)
+
+The platform terminates TLS with its own CA. Runtimes that **don't read the OS
+trust store** (Node, Python `requests`, …) won't trust it even after
+`update-ca-certificates` — point them at the platform CA explicitly in the service
+script:
+
+- Node: `export NODE_EXTRA_CA_CERTS=/var/snap/platform/current/syncloud.ca.crt`
+- Python `requests`: `export REQUESTS_CA_BUNDLE=/var/snap/platform/current/syncloud.ca.crt`
+
+That file exists on real devices too (the platform signs its certs with it), so
+it's the correct permanent setting, not a CI-only workaround.
 
 ### Fallback: LDAP
 
@@ -365,6 +421,22 @@ Reference: [`owncast/.drone.jsonnet`](https://github.com/syncloud/owncast/blob/4
 9. `test-upgrade` — `./ci/upgrade.sh`
 10. `publish` — store-publisher image, `snap -c ${DRONE_BRANCH}` (see below)
 11. `artifact` — `appleboy/drone-scp` to the artifact host
+
+### Hold snapd auto-refresh on the test device
+
+A snapd auto-refresh firing mid-test swaps the platform out from under your app and
+flakes the run. Hold it on the platform **service** by overriding its entrypoint to
+drop a snapd `ExecStartPost` that sets `refresh.hold`, then `exec /sbin/init` (the
+[`photoprism`](https://github.com/syncloud/photoprism) pattern):
+
+```jsonnet
+entrypoint: ['/bin/sh', '-c',
+  "mkdir -p /etc/systemd/system/snapd.service.d && printf '[Service]\\nExecStartPost=/bin/sh -c \"/usr/bin/snap set system refresh.hold=2099-01-01T00:00:00Z\"\\n' > /etc/systemd/system/snapd.service.d/disable-refresh.conf && exec /sbin/init"],
+```
+
+This holds refresh before the app ever installs. An older approach runs
+`snap set system refresh.hold=…` from the integration test instead (paperless) —
+the service entrypoint is cleaner.
 
 ### Publishing — the `syncloud/store-publisher` image
 

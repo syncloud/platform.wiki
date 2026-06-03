@@ -274,10 +274,6 @@ don't reimplement the flow — register the client and hand the upstream its con
 - `configure` still calls `RegisterOIDCClient(App, "<upstream-callback-path>", …)`,
   then writes `issuer` / `client_id` / `client_secret` / redirect into the
   upstream's own config (templated via `config.Generate`).
-- Some upstreams need a one-time **runtime bootstrap** to switch into OIDC mode (a
-  DB row, an API call) that env/config alone won't do. Run it from the `configure`
-  hook *after* the daemon is up — wait for the backend socket, then POST. See
-  [`actual-budget`'s `installer.BootstrapOpenID`](https://github.com/syncloud/actual-budget).
 - **Authelia implements RFC 9207** (`authorization_response_iss_parameter_supported`),
   so strict OIDC clients *require* the `iss` response parameter; an upstream that
   doesn't forward it fails the token exchange (`iss missing from the response`). If

@@ -331,6 +331,14 @@ Apps that need more (Postgres, MySQL) vendor the database engine inside the snap
 
 ---
 
+## License
+
+License the packaging repo **GPL-3.0**, like the rest of the Syncloud app repos (and usually the upstream you're wrapping). Ship the full `GNU GENERAL PUBLIC LICENSE Version 3` text as `LICENSE` at the repo root — copy it from a sibling app (e.g. [`files/LICENSE`](https://github.com/syncloud/files/blob/master/LICENSE)).
+
+Don't use a permissive license like MIT: the snap bundles the upstream binary, which for most apps (Navidrome, Owncast, Paperless, …) is GPL, so the conveyed combined work is GPL anyway.
+
+---
+
 ## Testing
 
 Three tiers:

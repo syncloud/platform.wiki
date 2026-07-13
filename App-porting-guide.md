@@ -178,8 +178,10 @@ Platform-side tooling (the support-log bundle, the dashboard's log view) reads f
 Rules of thumb when porting:
 - Go backends: write to `os.Stdout` / `os.Stderr`. Don't add a file-rotation library.
 - Upstream binaries that default to a logfile: pass a flag or config option to redirect to stdout (`--log-file=-`, `ErrorLog stderr`, `log_destination = stderr`, etc.). If the upstream can only log to a file, point it at `/dev/stderr`.
-- nginx: `error_log /dev/stderr;` and `access_log /dev/stdout;`.
-- If stdout is genuinely impossible, use syslog (`logger`, Go `log/syslog`, upstream's syslog sink) — systemd-journald ingests syslog too.
+- nginx and php-fpm: **use syslog, not `/dev/stdout`|`/dev/stderr`.** As a snap systemd service the process's stdout/stderr are journald pipes, not character devices, so `access_log /dev/stdout;` / php-fpm `error_log = /dev/stderr` fail to *open the path* with `ENXIO` ("No such device or address") and crash-loop the daemon (`status=1/FAILURE`, php-fpm `status=78/CONFIG`). Instead:
+  - nginx: `error_log syslog:server=unix:/dev/log warn;` and `access_log syslog:server=unix:/dev/log;` (mirror [`owncast/config/nginx.conf`](https://github.com/syncloud/owncast/blob/master/config/nginx.conf)). nginx's `-e stderr` launcher flag is fine — nginx special-cases the literal `stderr`, unlike the `/dev/stdout` *path*.
+  - php-fpm: `error_log = syslog` + `syslog.ident = <app>.php-fpm` in the `[global]` block, and `catch_workers_output = yes` so worker output reaches the journal too (mirror the wordpress app).
+- If stdout is genuinely impossible, use syslog (`logger`, Go `log/syslog`, upstream's syslog sink) — systemd-journald ingests syslog too. This is the norm for bundled nginx/php-fpm, not just a fallback.
 - No `logrotate` configs, no `/var/snap/<app>/common/log/*.log`, no bespoke log directories.
 
 Why: log files inside the snap fill up the data partition silently, bypass `journalctl` retention policy, and make support triage harder.

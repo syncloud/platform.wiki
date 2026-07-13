@@ -371,6 +371,27 @@ Mirror [`redirect/web/`](https://github.com/syncloud/redirect/tree/5af442658848f
 
 Reference: [`redirect/.drone.jsonnet`](https://github.com/syncloud/redirect/blob/5af442658848f3aaa0636797321fa7e465f6d54b/.drone.jsonnet) for the CI integration.
 
+#### Wrapping an upstream UI (no custom SPA)
+
+`redirect` owns its Vue templates, so it selects by `data-testid`. When you're wrapping an
+**upstream** web UI (FreshRSS, Paperless, Audiobookshelf, Actual) you can't add
+`data-testid` — mirror [`audiobookshelf/web/e2e/`](https://github.com/syncloud/audiobookshelf/tree/master/web/e2e) or [`actual-budget/web/e2e/`](https://github.com/syncloud/actual-budget/tree/master/web/e2e) instead:
+
+- **Log in through Syncloud SSO, not an app account.** The specs drive the Authelia login
+  form (`#username-textfield` / `#password-textfield` / `#sign-in-button`) with
+  `PLAYWRIGHT_USER` / `PLAYWRIGHT_PASSWORD`, then assert a stable upstream element is
+  visible. Keep a `helpers/auth.ts` `loginViaSyncloud()` / `loginViaAuthelia()` that
+  navigates to `baseURL`, fills the Authelia form when the host is `auth.*`, and waits for
+  a known app selector. Never provision a local app user with a password just to test it.
+- **Select against upstream HTML with resilient selectors** — `getByRole`, `getByText`,
+  stable CSS ids/classes the upstream ships, and `.or(...)` fallback chains. Add a
+  `data-testid` only if the upstream already emits one.
+- `web/e2e/ci-ui.sh <project>` exports `PLAYWRIGHT_*`, adds the `getent … auth.$DOMAIN`
+  host alias, `npm ci`, `npx playwright test --project=<project>`. `global-teardown.ts`
+  ssh'es the device for `journalctl` and copies screenshots/videos into `artifact/`.
+- Specs cover the **key screens**: SSO login landing on the main view, and one core
+  navigation (settings/subscription/etc.).
+
 ---
 
 ## CI — `.drone.jsonnet`
@@ -425,17 +446,25 @@ Reference: [`owncast/.drone.jsonnet`](https://github.com/syncloud/owncast/blob/4
 
 ### Pipeline steps (typical)
 
-1. `version` — write build number (trivial inline `echo`)
-2. `nginx` / `nginx test` — `./nginx/build.sh` / `./nginx/test.sh`
-3. `build web` — `./web/build.sh`
-4. `cli` — `./cli/build.sh`
+1. `nginx` / `nginx test {distro}` — `./nginx/build.sh` / `./nginx/test.sh`
+2. `build web` — `./web/build.sh`
+3. `<upstream>` / `<upstream> test {distro}` — build the bundled upstream, then smoke-test its binaries
+4. `cli` / `cli test {distro}` — `./cli/build.sh` / `./cli/test.sh`
 5. `backend` — `./backend/build.sh`
-6. `package` — `./package.sh`
-7. `test {distro}` — `./ci/integration.sh {distro}`
-8. `test-ui-desktop` / `test-ui-mobile` — `./ci/ui.sh desktop` / `./ci/ui.sh mobile`
-9. `test-upgrade` — `./ci/upgrade.sh`
+6. `package` — `./package.sh <app> $DRONE_BUILD_NUMBER`
+7. `test {distro}` — `./test/ci-test.sh {distro} {arch}`
+8. `test-ui-desktop` / `test-ui-mobile` — `./web/e2e/ci-ui.sh desktop` / `./web/e2e/ci-ui.sh mobile`
+9. `test-upgrade` — `./web/e2e/ci-upgrade.sh`
 10. `publish` — store-publisher image, `snap -c ${DRONE_BRANCH}` (see below)
 11. `artifact` — `appleboy/drone-scp` to the artifact host
+
+**No `version` step.** The old pattern had a `version` step doing `echo $DRONE_BUILD_NUMBER > version` that later steps `cat`. Drop it — pass `$DRONE_BUILD_NUMBER` straight to `package.sh` (`./package.sh <app> $DRONE_BUILD_NUMBER`) and have `package.sh` write the `version` file itself (`echo ${VERSION} > ${DIR}/version`), as [`pihole/package.sh`](https://github.com/syncloud/pihole/blob/master/package.sh) does. One fewer step, one fewer inter-step file dependency.
+
+**Every step is a committed script — including the integration test.** Don't inline the `getent … auth.$DOMAIN` host-aliasing + `py.test` in the jsonnet; put it in `./test/ci-test.sh <distro> <arch>` (mirror [`actual-budget/test/ci-test.sh`](https://github.com/syncloud/actual-budget/blob/master/test/ci-test.sh)). Same for the upstream fetch — an `apt install wget && wget …` belongs inside `./<upstream>/build.sh`, not as an inline `commands:` line.
+
+### Test every bundled binary on every distro; run the device test on both
+
+The whole point of the `ld-linux` bundling is bookworm **and** buster compatibility, so **run a per-distro smoke test for each bundled binary** — `nginx test {bookworm,buster}`, `php test {bookworm,buster}`, `cli test {bookworm,buster}` — each on that distro's `platform-<distro>-<arch>` image (a step per distro via a `for distro in distros` comprehension). `nginx/test.sh` runs `nginx.sh -version`; a php `test.sh` runs `php.sh --version` + `php.sh -m` and greps for the required extensions; `cli/test.sh` runs the built binaries with `--help`. Then run the **pytest integration/device test on both distros** too (`test bookworm` + `test buster`), with a `platform-<distro>` service per distro. A binary that silently fails to load a shared lib on buster is invisible until you exercise it there.
 
 ### Hold snapd auto-refresh on the test device
 

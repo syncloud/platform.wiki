@@ -349,6 +349,15 @@ Standard `go test ./...` in `cli/` and `backend/`.
 ### 2. Integration tests (Python + pytest)
 Install the snap on a fresh Syncloud image, exercise the API, assert behavior. Mirror [`owncast/test/`](https://github.com/syncloud/owncast/tree/4e5bf32875a10c1afdfc35d02adef4cdde9e46f5/test) or [`owntracks/test/`](https://github.com/syncloud/owntracks/tree/6d42db4503076e4dd89f390beeecb0381eecf994/test).
 
+**`test/requirements.txt` — use `syncloud-lib>=366` and do NOT pin `selenium`.** UI testing has fully moved to Playwright (tier 3), and `syncloud-lib` **366+** dropped the top-level `from selenium import webdriver` in `syncloudlib/integration/conftest.py`. Older apps still list `selenium==4.21.0` alongside `syncloud-lib==365` (games, owntracks, actual-budget) — that pin only exists to satisfy that stale import and should be dropped when you touch those files. With `365` or earlier, omitting `selenium` fails at collection time with `ModuleNotFoundError: No module named 'selenium'`; with `366+` no selenium is needed. Mirror [`bitwarden/test/requirements.txt`](https://github.com/syncloud/bitwarden/blob/master/test/requirements.txt):
+
+```
+pytest==8.4.1
+syncloud-lib==367
+pytest-retry==1.6.3
+retrying==1.4.2
+```
+
 ### 3. UI tests (Playwright)
 Mirror [`redirect/web/`](https://github.com/syncloud/redirect/tree/5af442658848f3aaa0636797321fa7e465f6d54b/web):
 

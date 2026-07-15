@@ -415,9 +415,7 @@ local distros = ['bookworm', 'buster'];
 image: 'syncloud/platform-' + distro + ':' + platform,
 ```
 
-**Migration:** versions up to and including `26.06.01` are arch-in-the-repo-name — `syncloud/platform-<distro>-<arch>:<version>` — and stay frozen that way. From `26.07.01` on, use the bare `syncloud/platform-<distro>:<version>`. The new version is simply not published under the old name, so the version bump and the name change land in the **same** commit: when you bump `platform` to `26.07.01` or later, drop `+ '-' + arch` at the same time.
-
-Older app pipelines still carry a `platform_buster = '25.02'` constant and a ternary on `distro`. That pattern is obsolete — drop it (along with the `-<arch>` suffix) when you next touch those files.
+Older app pipelines still carry a `platform_buster = '25.02'` constant and a ternary on `distro`. That pattern is obsolete — drop it when you next touch those files.
 
 ### Every step calls a script — no inline commands in `.drone.jsonnet`
 
@@ -605,7 +603,7 @@ Upstream projects move faster than we do, so apps drift behind. **Bumping the pi
 
 1. Fork the app repo (e.g. `syncloud/bitwarden`).
 2. Bump the constant — in `.drone.jsonnet` or `<upstream>/build.sh`, whichever the app uses — to the new upstream release tag.
-3. Build locally. Top-level `./build.sh` or `./package.sh <app> <build-number>` is the usual entry point; the per-step Drone images (`syncloud/platform-bookworm:<version>`, etc. — multi-arch from `26.07.01`, arch-suffixed on older versions) reproduce the CI environment if you want closer parity.
+3. Build locally. Top-level `./build.sh` or `./package.sh <app> <build-number>` is the usual entry point; the per-step Drone images (`syncloud/platform-bookworm:<version>`, etc.) reproduce the CI environment if you want closer parity.
 4. Install the resulting `.snap` on a test device: `snap install --devmode /path/to/<app>_<ver>_<arch>.snap`. A spare amd64 box, a Raspberry Pi, or a fresh VM with a Syncloud image all work.
 5. Exercise the app — log in via the Syncloud dashboard, run through the main flows, check `snap logs <app>` for errors.
 6. Open a PR with the version bump. **Even if integration breaks** (config schema changed, new required env var, dropped flag), open the PR with a description of what fails — a maintainer can pick up the integration work from there.

@@ -401,19 +401,23 @@ Drone CI. Required coverage:
 - **Architectures**: `amd64`, `arm64` at minimum. `armhf` (arm/v7) is optional and has been dropped by newer apps — attempt it, drop if it breaks.
 - **Distros**: **`bookworm` AND `buster`**. Older devices still run buster, so coverage matters.
 
-### Single platform tag for both distros
+### One platform image for both distros and all arches
 
-Buster apt repos are EOL, but [`rootfs`](https://github.com/syncloud/rootfs) refreshes the buster Docker test image on every release: it pulls a pinned `syncloud/platform-buster-<arch>:25.02` base, re-runs the snap-based platform install on top (no apt needed), and republishes as `syncloud/platform-buster-<arch>:<version>` at the same tag as bookworm. App pipelines therefore use **one `platform` variable for both distros** — no buster-specific pin:
+Buster apt repos are EOL, but [`rootfs`](https://github.com/syncloud/rootfs) refreshes the buster Docker test image on every release: it pulls a pinned `syncloud/platform-buster-<arch>:25.02` base, re-runs the snap-based platform install on top (no apt needed), and republishes at the same tag as bookworm. App pipelines therefore use **one `platform` variable for both distros** — no buster-specific pin.
+
+As of rootfs **`26.07.01`** the platform (and bootstrap) images are **multi-arch manifest lists** — the arch is gone from the reference. `rootfs` pushes each arch as a tag suffix inside a single repo (`syncloud/platform-<distro>:<version>-<arch>`) and fuses them with a `plugins/manifest` step into `syncloud/platform-<distro>:<version>`. Docker resolves the right arch per CI node, so pipelines drop the `-<arch>`:
 
 ```jsonnet
-local platform = '26.04.7';
+local platform = '26.07.01';
 local distros = ['bookworm', 'buster'];
 
 // ...
-image: 'syncloud/platform-' + distro + '-' + arch + ':' + platform,
+image: 'syncloud/platform-' + distro + ':' + platform,
 ```
 
-Older app pipelines still carry a `platform_buster = '25.02'` constant and a ternary on `distro`. That pattern is obsolete — drop it when you next touch those files.
+**Migration:** versions up to and including `26.06.01` are arch-in-the-repo-name — `syncloud/platform-<distro>-<arch>:<version>` — and stay frozen that way. From `26.07.01` on, use the bare `syncloud/platform-<distro>:<version>`. The new version is simply not published under the old name, so the version bump and the name change land in the **same** commit: when you bump `platform` to `26.07.01` or later, drop `+ '-' + arch` at the same time.
+
+Older app pipelines still carry a `platform_buster = '25.02'` constant and a ternary on `distro`. That pattern is obsolete — drop it (along with the `-<arch>` suffix) when you next touch those files.
 
 ### Every step calls a script — no inline commands in `.drone.jsonnet`
 
@@ -464,7 +468,7 @@ Reference: [`owncast/.drone.jsonnet`](https://github.com/syncloud/owncast/blob/4
 
 ### Test every bundled binary on every distro; run the device test on both
 
-The whole point of the `ld-linux` bundling is bookworm **and** buster compatibility, so **run a per-distro smoke test for each bundled binary** — `nginx test {bookworm,buster}`, `php test {bookworm,buster}`, `cli test {bookworm,buster}` — each on that distro's `platform-<distro>-<arch>` image (a step per distro via a `for distro in distros` comprehension). `nginx/test.sh` runs `nginx.sh -version`; a php `test.sh` runs `php.sh --version` + `php.sh -m` and greps for the required extensions; `cli/test.sh` runs the built binaries with `--help`. Then run the **pytest integration/device test on both distros** too (`test bookworm` + `test buster`), with a `platform-<distro>` service per distro. A binary that silently fails to load a shared lib on buster is invisible until you exercise it there.
+The whole point of the `ld-linux` bundling is bookworm **and** buster compatibility, so **run a per-distro smoke test for each bundled binary** — `nginx test {bookworm,buster}`, `php test {bookworm,buster}`, `cli test {bookworm,buster}` — each on that distro's `platform-<distro>` image (a step per distro via a `for distro in distros` comprehension). `nginx/test.sh` runs `nginx.sh -version`; a php `test.sh` runs `php.sh --version` + `php.sh -m` and greps for the required extensions; `cli/test.sh` runs the built binaries with `--help`. Then run the **pytest integration/device test on both distros** too (`test bookworm` + `test buster`), with a `platform-<distro>` service per distro. A binary that silently fails to load a shared lib on buster is invisible until you exercise it there.
 
 ### Hold snapd auto-refresh on the test device
 
@@ -601,7 +605,7 @@ Upstream projects move faster than we do, so apps drift behind. **Bumping the pi
 
 1. Fork the app repo (e.g. `syncloud/bitwarden`).
 2. Bump the constant — in `.drone.jsonnet` or `<upstream>/build.sh`, whichever the app uses — to the new upstream release tag.
-3. Build locally. Top-level `./build.sh` or `./package.sh <app> <build-number>` is the usual entry point; the per-step Drone images (`syncloud/platform-bookworm-amd64:<version>`, etc.) reproduce the CI environment if you want closer parity.
+3. Build locally. Top-level `./build.sh` or `./package.sh <app> <build-number>` is the usual entry point; the per-step Drone images (`syncloud/platform-bookworm:<version>`, etc. — multi-arch from `26.07.01`, arch-suffixed on older versions) reproduce the CI environment if you want closer parity.
 4. Install the resulting `.snap` on a test device: `snap install --devmode /path/to/<app>_<ver>_<arch>.snap`. A spare amd64 box, a Raspberry Pi, or a fresh VM with a Syncloud image all work.
 5. Exercise the app — log in via the Syncloud dashboard, run through the main flows, check `snap logs <app>` for errors.
 6. Open a PR with the version bump. **Even if integration breaks** (config schema changed, new required env var, dropped flag), open the PR with a description of what fails — a maintainer can pick up the integration work from there.

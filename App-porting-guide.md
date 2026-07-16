@@ -22,13 +22,13 @@ Follow these, in this priority order, when porting a new app. Each one illustrat
 
 | App | What to crib |
 |---|---|
-| [`owncast`](https://github.com/syncloud/owncast) | Canonical modern shape: `snap.yaml` at repo root, Go + Cobra CLI in `cli/`, Unix-socket nginx, statically-built vendored upstream |
+| [`owncast`](https://github.com/syncloud/owncast) | Canonical modern shape: `meta/snap.yaml`, Go + Cobra CLI in `cli/`, Unix-socket nginx, statically-built vendored upstream |
 | [`owntracks`](https://github.com/syncloud/owntracks) | Second reference for the owncast shape; useful nginx Unix-socket config |
 | [`paperless`](https://github.com/syncloud/paperless) | OIDC auth registration via `platformClient.RegisterOIDCClient(...)` — the only current reference for OIDC |
 | [`redirect`](https://github.com/syncloud/redirect) | Playwright UI test layout (`web/e2e/`, `playwright.config.js`, `ci/ui.sh`) and Vue 3 + Element Plus + Vite frontend stack |
 | [`bitwarden`](https://github.com/syncloud/bitwarden) | CI matrix covering both `bookworm` and `buster` |
 
-Older apps (`openvpn`, `nextcloud`, `rocketchat`, `users`) are fine for *upstream-integration* reference but their packaging patterns (Python hooks, `meta/snap.yaml`, HTML templates) are outdated.
+Older apps (`openvpn`, `nextcloud`, `rocketchat`, `users`) are fine for *upstream-integration* reference but their packaging patterns (Python hooks, HTML templates) are outdated.
 
 ---
 
@@ -38,7 +38,7 @@ Mirror [`owncast`](https://github.com/syncloud/owncast/tree/4e5bf32875a10c1afdfc
 
 ```
 <app>/
-├── snap.yaml                  # snap metadata — at repo ROOT, not meta/snap.yaml
+├── meta/snap.yaml             # snap metadata (+ meta/gui/icon.png)
 ├── package.sh                 # builds the .snap via mksquashfs
 ├── build.sh                   # top-level build orchestrator (optional)
 ├── .drone.jsonnet             # CI pipeline
@@ -122,6 +122,8 @@ If removing a comment wouldn't confuse a future reader, remove it. No "// rewrit
 ---
 
 ## `snap.yaml` — modern minimal shape
+
+**It lives at `meta/snap.yaml`.** Every app (owncast, games, bitwarden, paperless, …) keeps it there, and the `store-publisher` `snap` command reads `meta/snap.yaml` by default — so the `publish` step fails with `open meta/snap.yaml: no such file or directory` if you put it at the repo root. (An earlier version of this guide wrongly said "repo root". If you do keep it at the root for some reason, you must pass `-y snap.yaml` to the publish command.) `package.sh` then copies `meta/` (snap.yaml + gui) into the built snap, appending `version:`/`architectures:` to `build/snap/meta/snap.yaml`.
 
 ```yaml
 name: <app>

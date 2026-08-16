@@ -512,7 +512,9 @@ Older app pipelines still carry a `platform_buster = '25.02'` constant and a ter
 
 ### Every step calls a script — no inline commands in `.drone.jsonnet`
 
-**All CI steps must invoke a shell script committed in the repo**, not inline `commands: [...]` blocks. This includes the Go CLI build, the web build, packaging, and tests. The only things allowed inline are trivial one-liners like `echo $DRONE_BUILD_NUMBER > version`.
+**All CI steps must invoke a shell script committed in the repo**, not inline `commands: [...]` blocks. This includes the Go CLI build, the web build, packaging, and tests. Anything longer than a single script call belongs in a `.sh` file.
+
+Don't add a `version` step that writes `$DRONE_BUILD_NUMBER` to a file for a later step to `cat` — pass the build number straight to `package.sh`, which writes the version into the snap itself (`files`, `freshrss`, `mattermost`). Older apps (`bitwarden`, `gogs`, `jellyfin`, `paperless`) still carry the step; drop it when touching them.
 
 Why:
 - Every step is reproducible locally with the same command CI runs — `./cli/build.sh` works on your laptop.
@@ -537,7 +539,7 @@ Drone jsonnet then looks like:
 },
 ```
 
-Reference: [`mattermost/.drone.jsonnet`](https://github.com/syncloud/mattermost/blob/master/.drone.jsonnet) — every step is a one-line `commands:` invoking a committed script, including packaging (`./ci/package.sh`) and the pytest runs (`./ci/test.sh <spec> <distro> <app>`).
+Reference: [`mattermost/.drone.jsonnet`](https://github.com/syncloud/mattermost/blob/master/.drone.jsonnet) — every step is a one-line `commands:` invoking a committed script, including packaging (`./package.sh <app> $DRONE_BUILD_NUMBER`) and the pytest runs (`./ci/test.sh <spec> <distro> <app>`).
 
 ### Build on push only
 

@@ -20,15 +20,17 @@ Because there's no confinement, apps **do not** declare `confinement:`, `plugs:`
 
 Follow these, in this priority order, when porting a new app. Each one illustrates a specific pattern.
 
+One app per pattern — go to that one, not to a survey of the repo.
+
 | App | What to crib |
 |---|---|
-| [`owncast`](https://github.com/syncloud/owncast) | Canonical modern shape: `meta/snap.yaml`, Go + Cobra CLI in `cli/`, Unix-socket nginx, statically-built vendored upstream |
-| [`owntracks`](https://github.com/syncloud/owntracks) | Second reference for the owncast shape; useful nginx Unix-socket config |
-| [`paperless`](https://github.com/syncloud/paperless) | OIDC auth registration via `platformClient.RegisterOIDCClient(...)` — the only current reference for OIDC |
-| [`redirect`](https://github.com/syncloud/redirect) | Playwright UI test layout (`web/e2e/`, `playwright.config.js`, `ci/ui.sh`) and Vue 3 + Element Plus + Vite frontend stack |
+| [`owncast`](https://github.com/syncloud/owncast) | Canonical modern shape: `meta/snap.yaml`, Go CLI + hooks in `cli/`, Unix-socket nginx, statically-built vendored upstream |
+| [`paperless`](https://github.com/syncloud/paperless) | OIDC auth registration via `platformClient.RegisterOIDCClient(...)` |
+| [`redirect`](https://github.com/syncloud/redirect) | Vue 3 + Element Plus + Vite frontend stack |
+| [`mattermost`](https://github.com/syncloud/mattermost) | Current CI reference: every step an extracted script, Playwright e2e + upgrade chain, apt/download retry helpers |
 | [`bitwarden`](https://github.com/syncloud/bitwarden) | CI matrix covering both `bookworm` and `buster` |
 
-Older apps (`openvpn`, `nextcloud`, `rocketchat`, `users`) are fine for *upstream-integration* reference but their packaging patterns (Python hooks, HTML templates) are outdated.
+Older apps (`openvpn` is the clearest example) are fine for *upstream-integration* reference but their packaging patterns (Python hooks, HTML templates) are outdated.
 
 ---
 
@@ -42,8 +44,13 @@ Mirror [`owncast`](https://github.com/syncloud/owncast/tree/4e5bf32875a10c1afdfc
 ├── package.sh                 # builds the .snap via mksquashfs
 ├── build.sh                   # top-level build orchestrator (optional)
 ├── .drone.jsonnet             # CI pipeline
-├── cli/                       # Go + Cobra CLI: install, configure, storage-change, access-change, pre/post-refresh, backup/restore hooks
-│   ├── cmd/cli/main.go
+├── cli/                       # Go: snap hooks (separate binaries) + the app CLI
+│   ├── build.sh               # builds each cmd/ below into meta/hooks/ or bin/
+│   ├── cmd/install/main.go    # → build/snap/meta/hooks/install
+│   ├── cmd/configure/main.go  # → build/snap/meta/hooks/configure
+│   ├── cmd/pre-refresh/main.go
+│   ├── cmd/post-refresh/main.go
+│   ├── cmd/cli/main.go        # → build/snap/bin/cli (Cobra: storage-change, access-change, backup/restore)
 │   └── installer/             # Install, Configure, Upgrade, UpdateConfigs, OIDC register
 ├── backend/                   # Go HTTP backend (if app has custom business logic; many apps just wrap upstream)
 │   ├── main.go                # listens on unix:/var/snap/<app>/current/backend.sock
@@ -123,7 +130,7 @@ If removing a comment wouldn't confuse a future reader, remove it. No "// rewrit
 
 ## `snap.yaml` — modern minimal shape
 
-**It lives at `meta/snap.yaml`.** Every app (owncast, games, bitwarden, paperless, …) keeps it there, and the `store-publisher` `snap` command reads `meta/snap.yaml` by default — so the `publish` step fails with `open meta/snap.yaml: no such file or directory` if you put it at the repo root. (An earlier version of this guide wrongly said "repo root". If you do keep it at the root for some reason, you must pass `-y snap.yaml` to the publish command.) `package.sh` then copies `meta/` (snap.yaml + gui) into the built snap, appending `version:`/`architectures:` to `build/snap/meta/snap.yaml`.
+**It lives at `meta/snap.yaml`.** Every app keeps it there, and the `store-publisher` `snap` command reads `meta/snap.yaml` by default — so the `publish` step fails with `open meta/snap.yaml: no such file or directory` if you put it at the repo root. (An earlier version of this guide wrongly said "repo root". If you do keep it at the root for some reason, you must pass `-y snap.yaml` to the publish command.) `package.sh` then copies `meta/` (snap.yaml + gui) into the built snap, appending `version:`/`architectures:` to `build/snap/meta/snap.yaml`.
 
 ```yaml
 name: <app>
@@ -228,7 +235,39 @@ If the app needs an external port (e.g. VPN UDP port, mail SMTP/IMAP), that's th
 
 ## Installer (Go + Cobra)
 
-Mirror [`paperless/cli/`](https://github.com/syncloud/paperless/tree/9529d07ce987191ad8a8abefe9bf0afb7636487f/cli) or [`owncast/cli/`](https://github.com/syncloud/owncast/tree/58d11c89adec0189612ab51f49196cab440db4dc/cli). Installer responsibilities:
+Mirror [`owncast/cli/`](https://github.com/syncloud/owncast/tree/master/cli).
+
+### Snap hooks are separate binaries, not CLI subcommands
+
+This trips people up. Snapd runs hooks **by filename** out of `meta/hooks/` inside the
+snap — it does not call your CLI with an argument. So the four lifecycle hooks are each
+their own `main` package, built to `build/snap/meta/hooks/<hook>`, while the *runtime*
+subcommands live in one Cobra binary at `bin/cli`:
+
+```sh
+# cli/build.sh
+HOOKS_OUT=${DIR}/../build/snap/meta/hooks
+BIN_OUT=${DIR}/../build/snap/bin
+mkdir -p ${HOOKS_OUT} ${BIN_OUT}
+
+CGO_ENABLED=0 go build -o ${HOOKS_OUT}/install      ./cmd/install
+CGO_ENABLED=0 go build -o ${HOOKS_OUT}/configure    ./cmd/configure
+CGO_ENABLED=0 go build -o ${HOOKS_OUT}/pre-refresh  ./cmd/pre-refresh
+CGO_ENABLED=0 go build -o ${HOOKS_OUT}/post-refresh ./cmd/post-refresh
+CGO_ENABLED=0 go build -o ${BIN_OUT}/cli            ./cmd/cli
+```
+
+Each `cmd/<hook>/main.go` stays a few lines — construct the installer and call the one
+method. All the logic belongs in `cli/installer/`, shared by both the hooks and `bin/cli`.
+
+The split follows who invokes what:
+
+| Invoked by | Where it lives | Declared in `snap.yaml`? |
+|---|---|---|
+| snapd lifecycle (`install`, `configure`, `pre-refresh`, `post-refresh`) | `meta/hooks/<name>` binary | no — snapd finds it by path |
+| platform (`storage-change`, `access-change`, `backup-pre-stop`, `restore-pre-start`, `restore-post-start`) | `bin/cli <subcommand>` | yes — one `apps:` entry each |
+
+Installer responsibilities:
 
 1. **Install hook** — initialize DB, lay out directories under `/var/snap/<app>/{current,common}/`.
 2. **Configure hook** — runs on every install/refresh:
@@ -254,14 +293,22 @@ Current recommendation is OIDC. The platform runs Authelia and exposes a full Op
 ```go
 password, err := i.platformClient.RegisterOIDCClient(
     App,                                 // app name, e.g. "amneziawg"
-    "/auth/callback",                    // redirect path on the app's domain
+    []string{"/auth/callback"},          // redirect URIs on the app's domain
     true,                                // require PKCE
     "client_secret_basic",               // token endpoint auth method
 )
 // Persist `password` (the client_secret) where the backend can read it.
 ```
 
-Working reference: [`paperless/cli/installer/installer.go#L275`](https://github.com/syncloud/paperless/blob/9529d07ce987191ad8a8abefe9bf0afb7636487f/cli/installer/installer.go#L275).
+**The second parameter is a slice.** It took a single string until golib
+[`RegisterOIDCClient takes a slice of redirect URIs`](https://github.com/syncloud/golib) —
+pass one element unless the upstream genuinely needs several callback URLs.
+
+Working reference: [`paperless/cli/installer/installer.go`](https://github.com/syncloud/paperless/blob/master/cli/installer/installer.go).
+
+Authelia puts `profile`, `email` and `groups` claims in the id_token for registered
+clients, so an upstream that maps users by email or authorizes by group works without
+extra scope configuration on your side.
 
 ### Backend side
 
@@ -272,10 +319,10 @@ Working reference: [`paperless/cli/installer/installer.go#L275`](https://github.
 
 ### Wrapping an upstream that already speaks OIDC
 
-If the upstream has its own OpenID Connect support (paperless, actual-budget, …),
+If the upstream has its own OpenID Connect support (paperless, for one),
 don't reimplement the flow — register the client and hand the upstream its config:
 
-- `configure` still calls `RegisterOIDCClient(App, "<upstream-callback-path>", …)`,
+- `configure` still calls `RegisterOIDCClient(App, []string{"<upstream-callback-path>"}, …)`,
   then writes `issuer` / `client_id` / `client_secret` / redirect into the
   upstream's own config (templated via `config.Generate`).
 - **Authelia implements RFC 9207** (`authorization_response_iss_parameter_supported`),
@@ -339,7 +386,7 @@ Apps that need more (Postgres, MySQL) vendor the database engine inside the snap
 
 License the packaging repo **GPL-3.0**, like the rest of the Syncloud app repos (and usually the upstream you're wrapping). Ship the full `GNU GENERAL PUBLIC LICENSE Version 3` text as `LICENSE` at the repo root — copy it from a sibling app (e.g. [`files/LICENSE`](https://github.com/syncloud/files/blob/master/LICENSE)).
 
-Don't use a permissive license like MIT: the snap bundles the upstream binary, which for most apps (Navidrome, Owncast, Paperless, …) is GPL, so the conveyed combined work is GPL anyway.
+Don't use a permissive license like MIT: the snap bundles the upstream binary, which for most apps is GPL, so the conveyed combined work is GPL anyway.
 
 ---
 
@@ -351,9 +398,9 @@ Three tiers:
 Standard `go test ./...` in `cli/` and `backend/`.
 
 ### 2. Integration tests (Python + pytest)
-Install the snap on a fresh Syncloud image, exercise the API, assert behavior. Mirror [`owncast/test/`](https://github.com/syncloud/owncast/tree/4e5bf32875a10c1afdfc35d02adef4cdde9e46f5/test) or [`owntracks/test/`](https://github.com/syncloud/owntracks/tree/6d42db4503076e4dd89f390beeecb0381eecf994/test).
+Install the snap on a fresh Syncloud image, exercise the API, assert behavior. Mirror [`owncast/test/`](https://github.com/syncloud/owncast/tree/master/test).
 
-**`test/requirements.txt` — use `syncloud-lib>=366` and do NOT pin `selenium`.** UI testing has fully moved to Playwright (tier 3), and `syncloud-lib` **366+** dropped the top-level `from selenium import webdriver` in `syncloudlib/integration/conftest.py`. Older apps still list `selenium==4.21.0` alongside `syncloud-lib==365` (games, owntracks, actual-budget) — that pin only exists to satisfy that stale import and should be dropped when you touch those files. With `365` or earlier, omitting `selenium` fails at collection time with `ModuleNotFoundError: No module named 'selenium'`; with `366+` no selenium is needed. Mirror [`bitwarden/test/requirements.txt`](https://github.com/syncloud/bitwarden/blob/master/test/requirements.txt):
+**`test/requirements.txt` — use `syncloud-lib>=366` and do NOT pin `selenium`.** UI testing has fully moved to Playwright (tier 3), and `syncloud-lib` **366+** dropped the top-level `from selenium import webdriver` in `syncloudlib/integration/conftest.py`. Older apps still list `selenium==4.21.0` alongside `syncloud-lib==365` — that pin only exists to satisfy that stale import and should be dropped when you touch those files. With `365` or earlier, omitting `selenium` fails at collection time with `ModuleNotFoundError: No module named 'selenium'`; with `366+` no selenium is needed. Mirror [`bitwarden/test/requirements.txt`](https://github.com/syncloud/bitwarden/blob/master/test/requirements.txt):
 
 ```
 pytest==8.4.1
@@ -363,21 +410,65 @@ retrying==1.4.2
 ```
 
 ### 3. UI tests (Playwright)
-Mirror [`redirect/web/`](https://github.com/syncloud/redirect/tree/5af442658848f3aaa0636797321fa7e465f6d54b/web):
 
-- `web/e2e/*.spec.js` — Playwright specs
-- `web/playwright.config.js` — desktop + mobile projects, `baseURL = https://<app>.${PLAYWRIGHT_DOMAIN}`, workers=1, retries=1 in CI, HTML report
-- `web/e2e/fixtures.js` — common fixtures (afterEach screenshot on failure)
-- `ci/ui.sh` — shell wrapper that CI invokes
+**Where they go depends on whether the app ships its own SPA:**
+
+| App has… | Specs live in | CI wrapper |
+|---|---|---|
+| its own `web/` SPA | `web/e2e/` | `ci/ui.sh` |
+| no SPA (wraps an upstream UI entirely) | `test/e2e/` | `test/e2e/run.sh` |
+
+`test/e2e/run.sh` is the newer of the two and what to copy when in doubt — mirror
+[`mattermost/test/e2e/`](https://github.com/syncloud/mattermost/tree/master/test/e2e).
+
+Either way you need:
+
+- `e2e/*.spec.ts` — Playwright specs
+- `playwright.config.ts` — desktop + mobile projects, `baseURL = https://<app>.${PLAYWRIGHT_DOMAIN}`, workers=1, retries=1 in CI, HTML report
+- `e2e/fixtures.ts` — common fixtures (afterEach screenshot on failure)
 - CI image: `mcr.microsoft.com/playwright:v1.59.1-jammy`
 
-Reference: [`redirect/.drone.jsonnet`](https://github.com/syncloud/redirect/blob/5af442658848f3aaa0636797321fa7e465f6d54b/.drone.jsonnet) for the CI integration.
+The runner script owns all the environment — CI passes only the artifact subdir and the
+spec, so the same command reproduces locally:
+
+```sh
+# test/e2e/run.sh <artifact-subdir> <spec>
+export PLAYWRIGHT_APP_DOMAIN=<app>.bookworm.com
+export PLAYWRIGHT_ARTIFACT_DIR=/drone/src/artifact/${ARTIFACT_SUBDIR}
+# … PLAYWRIGHT_DEVICE_USER / _PASSWORD / _SSH_USER / _SSH_PASSWORD / _PROJECT
+
+${DIR}/../../apt.sh sshpass openssh-client curl
+${DIR}/wait-app.sh ${PLAYWRIGHT_APP_DOMAIN}
+npm ci --no-audit --no-fund
+npx playwright test --project=${PLAYWRIGHT_PROJECT} "$SPEC"
+```
+
+**Wait for the app before the first spec.** A freshly installed snap answers the port
+before it answers requests, and Playwright's own retries burn the whole budget on a
+still-booting app. A `wait-app.sh` that polls `https://$APP_DOMAIN` for HTTP 200 (120
+attempts, 5s apart) turns that class of flake into a clear timeout.
+
+#### Upgrade coverage: specs on both sides of the refresh
+
+A version bump can break an app only *after* upgrading over real data, which a
+single post-install spec never sees. Interleave Playwright and pytest so the specs
+straddle the refresh (mirror [`mattermost/.drone.jsonnet`](https://github.com/syncloud/mattermost/blob/master/.drone.jsonnet)):
+
+| Step | Runs |
+|---|---|
+| `e2e` | `specs/01-smoke.spec.ts` on the new build |
+| `test-upgrade-prev` | installs the **previous released** version |
+| `e2e-before-upgrade` | `specs/02-pre-upgrade.spec.ts` — create the data that must survive |
+| `test-upgrade` | refreshes to the build under test |
+| `e2e-after-upgrade` | `specs/03-post-upgrade.spec.ts` — assert it survived |
+
+Number the spec files so the order is obvious from `ls`.
 
 #### Wrapping an upstream UI (no custom SPA)
 
 `redirect` owns its Vue templates, so it selects by `data-testid`. When you're wrapping an
-**upstream** web UI (FreshRSS, Paperless, Audiobookshelf, Actual) you can't add
-`data-testid` — mirror [`audiobookshelf/web/e2e/`](https://github.com/syncloud/audiobookshelf/tree/master/web/e2e) or [`actual-budget/web/e2e/`](https://github.com/syncloud/actual-budget/tree/master/web/e2e) instead:
+**upstream** web UI you can't add `data-testid` — mirror
+[`audiobookshelf/web/e2e/`](https://github.com/syncloud/audiobookshelf/tree/master/web/e2e) instead:
 
 - **Log in through Syncloud SSO, not an app account.** The specs drive the Authelia login
   form (`#username-textfield` / `#password-textfield` / `#sign-in-button`) with
@@ -388,7 +479,7 @@ Reference: [`redirect/.drone.jsonnet`](https://github.com/syncloud/redirect/blob
 - **Select against upstream HTML with resilient selectors** — `getByRole`, `getByText`,
   stable CSS ids/classes the upstream ships, and `.or(...)` fallback chains. Add a
   `data-testid` only if the upstream already emits one.
-- `web/e2e/ci-ui.sh <project>` exports `PLAYWRIGHT_*`, adds the `getent … auth.$DOMAIN`
+- The runner script exports `PLAYWRIGHT_*`, adds the `getent … auth.$DOMAIN`
   host alias, `npm ci`, `npx playwright test --project=<project>`. `global-teardown.ts`
   ssh'es the device for `journalctl` and copies screenshots/videos into `artifact/`.
 - Specs cover the **key screens**: SSO login landing on the main view, and one core
@@ -410,7 +501,7 @@ Buster apt repos are EOL, but [`rootfs`](https://github.com/syncloud/rootfs) ref
 As of rootfs **`26.07.01`** the platform (and bootstrap) images are **multi-arch manifest lists** — the arch is gone from the reference. `rootfs` pushes each arch as a tag suffix inside a single repo (`syncloud/platform-<distro>:<version>-<arch>`) and fuses them with a `plugins/manifest` step into `syncloud/platform-<distro>:<version>`. Docker resolves the right arch per CI node, so pipelines drop the `-<arch>`:
 
 ```jsonnet
-local platform = '26.07.01';
+local platform = '26.08.01';
 local distros = ['bookworm', 'buster'];
 
 // ...
@@ -430,7 +521,7 @@ Why:
 
 Script placement:
 - Build scripts: colocated with what they build — `./cli/build.sh`, `./backend/build.sh`, `./web/build.sh`, `./nginx/build.sh`, `./<upstream>/build.sh`.
-- Test scripts: `./cli/test.sh`, `./web/test.sh`, `./nginx/test.sh` etc., plus top-level `./ci/<step>.sh` for CI-orchestration steps that don't belong to a single component (e.g. `./ci/ui.sh`, `./ci/integration.sh`, `./ci/upload.sh`).
+- Test scripts: `./cli/test.sh`, `./nginx/test.sh` etc., plus top-level `./ci/<step>.sh` for CI-orchestration steps that don't belong to a single component (e.g. `./ci/test.sh`).
 
 Drone jsonnet then looks like:
 ```jsonnet
@@ -446,7 +537,21 @@ Drone jsonnet then looks like:
 },
 ```
 
-Reference: [`owncast/.drone.jsonnet`](https://github.com/syncloud/owncast/blob/4e5bf32875a10c1afdfc35d02adef4cdde9e46f5/.drone.jsonnet) follows this pattern (one-line `commands:` invoking `./nginx/build.sh`, `./ffmpeg/build.sh`, etc.). [`redirect/.drone.jsonnet`](https://github.com/syncloud/redirect/blob/5af442658848f3aaa0636797321fa7e465f6d54b/.drone.jsonnet) still inlines — do not mirror that.
+Reference: [`mattermost/.drone.jsonnet`](https://github.com/syncloud/mattermost/blob/master/.drone.jsonnet) — every step is a one-line `commands:` invoking a committed script, including packaging (`./ci/package.sh`) and the pytest runs (`./ci/test.sh <spec> <distro> <app>`).
+
+### Build on push only
+
+Set the pipeline trigger to `push` alone:
+
+```jsonnet
+trigger: {
+  event: ['push'],
+},
+```
+
+With `pull_request` in the list every branch that has an open PR builds twice for
+one commit — same workspace, same tests, double the CI time and double the flake
+surface. Drone already builds the branch on push, which is what the PR shows.
 
 ### Pipeline steps (typical)
 
@@ -457,14 +562,42 @@ Reference: [`owncast/.drone.jsonnet`](https://github.com/syncloud/owncast/blob/4
 5. `backend` — `./backend/build.sh`
 6. `package` — `./package.sh <app> $DRONE_BUILD_NUMBER`
 7. `test {distro}` — `./test/ci-test.sh {distro} {arch}`
-8. `test-ui-desktop` / `test-ui-mobile` — `./web/e2e/ci-ui.sh desktop` / `./web/e2e/ci-ui.sh mobile`
-9. `test-upgrade` — `./web/e2e/ci-upgrade.sh`
+8. `e2e` — `./test/e2e/run.sh e2e specs/01-smoke.spec.ts`
+9. `test-upgrade-prev` / `e2e-before-upgrade` / `test-upgrade` / `e2e-after-upgrade` — the upgrade chain (see Testing)
 10. `publish` — store-publisher image, `snap -c ${DRONE_BRANCH}` (see below)
 11. `artifact` — `appleboy/drone-scp` to the artifact host
 
 **No `version` step.** The old pattern had a `version` step doing `echo $DRONE_BUILD_NUMBER > version` that later steps `cat`. Drop it — pass `$DRONE_BUILD_NUMBER` straight to `package.sh` (`./package.sh <app> $DRONE_BUILD_NUMBER`) and have `package.sh` write the `version` file itself (`echo ${VERSION} > ${DIR}/version`), as [`pihole/package.sh`](https://github.com/syncloud/pihole/blob/master/package.sh) does. One fewer step, one fewer inter-step file dependency.
 
-**Every step is a committed script — including the integration test.** Don't inline the `getent … auth.$DOMAIN` host-aliasing + `py.test` in the jsonnet; put it in `./test/ci-test.sh <distro> <arch>` (mirror [`actual-budget/test/ci-test.sh`](https://github.com/syncloud/actual-budget/blob/master/test/ci-test.sh)). Same for the upstream fetch — an `apt install wget && wget …` belongs inside `./<upstream>/build.sh`, not as an inline `commands:` line.
+**Every step is a committed script — including the integration test.** Don't inline the `getent … auth.$DOMAIN` host-aliasing + `py.test` in the jsonnet; put it in `./ci/test.sh <spec> <distro> <app>` (mirror [`mattermost/ci/test.sh`](https://github.com/syncloud/mattermost/blob/master/ci/test.sh)). Same for the upstream fetch — an `apt install wget && wget …` belongs inside `./<upstream>/build.sh`, not as an inline `commands:` line.
+
+### Retry anything that crosses the network
+
+Debian mirrors time out, GitHub release downloads stall, npm registry fetches race.
+None of these are your bug, and every one of them fails a build that would have passed
+on the next attempt. Wrap them once and call the wrapper everywhere — mirror
+[`mattermost/apt.sh`](https://github.com/syncloud/mattermost/blob/master/apt.sh):
+
+```sh
+#!/bin/bash -e
+# apt.sh <packages…>
+for i in $(seq 1 10); do
+  if apt-get update && apt-get install -y "$@"; then
+    exit 0
+  fi
+  echo "retry apt"
+  sleep 5
+done
+echo "apt failed"
+exit 1
+```
+
+The same shape covers downloads (`download-retry.sh <url> <target>`, wrapping
+`wget --tries=3 --timeout=60`, 10 attempts 10s apart). Build scripts then call
+`../apt.sh build-essential cmake` instead of `apt-get install -y build-essential cmake`.
+
+A retried step that still fails is a real failure — the retry loop makes the signal
+*more* trustworthy, not less. Don't reach for it to paper over a genuinely broken step.
 
 ### Test every bundled binary on every distro; run the device test on both
 
@@ -494,7 +627,7 @@ New apps publish to the store with a **single `publish` step** built on the
 `promote` steps authenticated with AWS keys.
 
 ```jsonnet
-local publisher_image = 'syncloud/store-publisher:stable-291';
+local publisher_image = 'syncloud/store-publisher:stable-346';
 
 // ...
 {
@@ -589,13 +722,12 @@ Examples (pinned to current `master` — open them and look for the obvious vers
 
 | App | Where | Constant |
 |---|---|---|
-| [`bitwarden/.drone.jsonnet`](https://github.com/syncloud/bitwarden/blob/master/.drone.jsonnet) | jsonnet | `local version = "1.35.4";` (Vaultwarden) |
-| [`paperless/.drone.jsonnet`](https://github.com/syncloud/paperless/blob/master/.drone.jsonnet) | jsonnet | `local version = '2.20.7';` (Paperless-ngx) |
-| [`owntracks/.drone.jsonnet`](https://github.com/syncloud/owntracks/blob/master/.drone.jsonnet) | jsonnet | `local version = '6.1.0';` (Recorder) |
-| [`amneziawg/.drone.jsonnet`](https://github.com/syncloud/amneziawg/blob/master/.drone.jsonnet) | jsonnet | `local amneziawg_go_version = '0.2.17';` + `local amneziawg_tools_version = '...';` |
-| [`owncast/owncast/build.sh`](https://github.com/syncloud/owncast/blob/master/owncast/build.sh) | shell | `VERSION=...` |
+| [`bitwarden/.drone.jsonnet`](https://github.com/syncloud/bitwarden/blob/master/.drone.jsonnet) | jsonnet | `local version = '1.37.0';` (Vaultwarden) |
+| [`pihole/core/build.sh`](https://github.com/syncloud/pihole/blob/master/core/build.sh) | shell | `VERSION=6.4.3` (Pi-hole core) |
 
-Some apps have **multiple** upstream components (e.g. amneziawg pins both `amneziawg-go` and `amneziawg-tools`). Bump them together if the upstream cuts paired releases, separately otherwise.
+Some apps have **multiple** upstream components — `amneziawg` pins both `amneziawg-go`
+and `amneziawg-tools`, `pihole` pins core, FTL and web separately. Bump them together if
+the upstream cuts paired releases, separately otherwise.
 
 If you can't find the version constant in either place, **ask first on the [Syncloud forum](https://syncloud.discourse.group)** before opening a PR — packaging conventions evolve and an app may have moved the pin somewhere unusual.
 

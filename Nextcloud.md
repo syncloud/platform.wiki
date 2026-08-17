@@ -105,36 +105,51 @@ Nextcloud only allows one major version step at a time. If your device has been
 offline for a while it may be several majors behind, and a single refresh would
 try to skip versions.
 
-Step through the majors that are still on the store, one at a time. Connect with
-[SSH](https://github.com/syncloud/platform/wiki/SSH) and run:
+Check which version you are on:
+
+````
+snap run nextcloud.occ status
+````
+
+Then run the commands below starting with the version next to your current one
+and continue to the end of the list. Connect with
+[SSH](https://github.com/syncloud/platform/wiki/SSH) to run them.
+
+Version 32
+
+````
+snap refresh nextcloud --revision=968
+````
+
+Version 33
 
 ````
 snap refresh nextcloud --revision=996
 ````
 
-Wait for it to finish before going further. The web page shows "Nextcloud is
-upgrading" while the database migration runs, and
+Version 34
 
 ````
-snap run nextcloud.repair-status
+snap refresh nextcloud --revision=1011
 ````
 
-reports every step and any error. When it reports `"done":true` with no errors,
-continue:
+Latest
 
 ````
 snap refresh nextcloud
 ````
 
-Revisions currently on the store:
+Wait for each step to finish before running the next one. While the database
+migration runs the web page shows "Nextcloud is upgrading", and this reports
+every step and any error:
 
-| revision | Nextcloud |
-| -------- | --------- |
-| 968      | 32        |
-| 996      | 33        |
-| 1011     | 34        |
+````
+snap run nextcloud.repair-status
+````
 
-Only the most recent revisions are kept; older ones are removed from the store.
-If your device is older than the oldest revision listed above there is no upgrade
-path left through the store - back up your data, remove and reinstall the app,
-then restore.
+It is done when the output ends with `"done":true` and no step has an `error`.
+
+Only the most recent revisions are kept on the store, so versions older than the
+first one listed above are no longer available. If your device is older than
+that there is no upgrade path left through the store - back up your data, remove
+and reinstall the app, then restore.

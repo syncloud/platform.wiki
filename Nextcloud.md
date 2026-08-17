@@ -101,119 +101,40 @@ With two letter code (Alpha 2) from here: [Country codes](https://en.m.wikipedia
 
 ## Cannot upgrade from UI
 
-For Nextcloud app if you skip more than one version you need to run the following commands to the end of the list starting with the version next to your current one. For example if you are on v17 you need to run commands starting from Version 18 and continue to the end.
+Nextcloud only allows one major version step at a time. If your device has been
+offline for a while it may be several majors behind, and a single refresh would
+try to skip versions.
 
-To run the commands use [SSH](https://github.com/syncloud/platform/wiki/SSH)
-
-Version 15
-
-````
-wget apps.syncloud.org/apps/nextcloud_19102646_$(dpkg --print-architecture).snap
-
-snap install nextcloud_19102646_$(dpkg --print-architecture).snap --devmode
-````
-
-Version 16
+Step through the majors that are still on the store, one at a time. Connect with
+[SSH](https://github.com/syncloud/platform/wiki/SSH) and run:
 
 ````
-wget apps.syncloud.org/apps/nextcloud_19111297_$(dpkg --print-architecture).snap
-
-snap install nextcloud_19111297_$(dpkg --print-architecture).snap --devmode
-````
-Version 17
-
-````
-wget apps.syncloud.org/apps/nextcloud_200109121_$(dpkg --print-architecture).snap
-
-snap install nextcloud_200109121_$(dpkg --print-architecture).snap --devmode
-````
-Version 18
-```
-wget apps.syncloud.org/apps/nextcloud_200414143_$(dpkg --print-architecture).snap
-
-snap install nextcloud_200414143_$(dpkg --print-architecture).snap --devmode
-```
-
-Version 19
-```
-wget apps.syncloud.org/apps/nextcloud_200724171_$(dpkg --print-architecture).snap
-
-snap install nextcloud_200724171_$(dpkg --print-architecture).snap --devmode
-```
-
-Version 20
-```
-wget apps.syncloud.org/apps/nextcloud_210214199_$(dpkg --print-architecture).snap
-
-snap install nextcloud_210214199_$(dpkg --print-architecture).snap --devmode
-```
-
-Version 21
-```
-wget apps.syncloud.org/apps/nextcloud_210624280_$(dpkg --print-architecture).snap
-
-snap install nextcloud_210624280_$(dpkg --print-architecture).snap --devmode
-```
-
-Version 22
-```
-wget apps.syncloud.org/apps/nextcloud_211101376_$(dpkg --print-architecture).snap
-
-snap install nextcloud_211101376_$(dpkg --print-architecture).snap --devmode
-```
-
-Version 23
-```
-wget apps.syncloud.org/apps/nextcloud_588_$(dpkg --print-architecture).snap
-
-snap install nextcloud_588_$(dpkg --print-architecture).snap --devmode
-```
-
-Version 24
-```
-wget apps.syncloud.org/apps/nextcloud_621_$(dpkg --print-architecture).snap
-
-snap install nextcloud_621_$(dpkg --print-architecture).snap --devmode
-```
-
-Version 25
-```
-wget apps.syncloud.org/apps/nextcloud_676_$(dpkg --print-architecture).snap
-
-snap install nextcloud_676_$(dpkg --print-architecture).snap --devmode
-```
-
-Version 26 (last arm 32b)
-```
-wget apps.syncloud.org/apps/nextcloud_706_$(dpkg --print-architecture).snap
-
-snap install nextcloud_706_$(dpkg --print-architecture).snap --devmode
-```
-
-Version 27
-```
-wget apps.syncloud.org/apps/nextcloud_747_$(dpkg --print-architecture).snap
-
-snap install nextcloud_747_$(dpkg --print-architecture).snap --devmode
-```
-
-Version 28
-```
-wget apps.syncloud.org/apps/nextcloud_775_$(dpkg --print-architecture).snap
-
-snap install nextcloud_775_$(dpkg --print-architecture).snap --devmode
-```
-
-Version 29
-```
-wget apps.syncloud.org/apps/nextcloud_815_$(dpkg --print-architecture).snap
-
-snap install nextcloud_815_$(dpkg --print-architecture).snap --devmode
-```
-
-Latest
-
-````
-snap refresh nextcloud --channel=latest/stable --amend
+snap refresh nextcloud --revision=996
 ````
 
+Wait for it to finish before going further. The web page shows "Nextcloud is
+upgrading" while the database migration runs, and
+
+````
+snap run nextcloud.repair-status
+````
+
+reports every step and any error. When it reports `"done":true` with no errors,
+continue:
+
+````
+snap refresh nextcloud
+````
+
+Revisions currently on the store:
+
+| revision | Nextcloud |
+| -------- | --------- |
+| 968      | 32        |
+| 996      | 33        |
+| 1011     | 34        |
+
+Only the most recent revisions are kept; older ones are removed from the store.
+If your device is older than the oldest revision listed above there is no upgrade
+path left through the store - back up your data, remove and reinstall the app,
+then restore.

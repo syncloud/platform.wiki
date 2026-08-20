@@ -317,6 +317,76 @@ extra scope configuration on your side.
 - On callback: validate ID token → mint signed session cookie → redirect to SPA.
 - Middleware verifies session cookie on `/api/*`.
 
+#### Discovery must never be fatal, and must not depend on DNS
+
+Two rules, both learned from shipping an app that 502'd for users the moment it
+auto-refreshed.
+
+**1. Never exit on a failed discovery.** A backend that returns an error from
+`main` when discovery fails gets restarted by systemd forever, nginx has no
+upstream, and *the entire app* serves 502 — not just sign-in. Retry in the
+background and serve regardless:
+
+```go
+oidc.InitWithRetry(ctx, 30*time.Second)   // never blocks startup
+// Login/Callback return 503 until ready; do not dereference a nil provider.
+```
+
+Sessions already issued keep working through an outage, because they are
+validated from the cookie HMAC alone and never touch Authelia. Render any
+config the app's other daemons wait on *before* touching auth, so a failure
+here cannot stop the app's real work.
+
+**2. Reach Authelia over the local socket, not the public hostname.** Plenty of
+devices cannot resolve their own subdomains — the router is the resolver and
+knows nothing about `auth.<device>.syncloud.it` (see [NAT-Loopback](NAT-Loopback)
+and [DNS-override](DNS-override)). The device is then perfectly healthy from
+outside while every server-side call to Authelia fails:
+
+```
+lookup auth.<device>.syncloud.it on 192.168.10.1:53: no such host
+```
+
+`platformClient.GetAuthLocalSocket()` returns
+`/var/snap/platform/current/authelia.socket`, which the platform's nginx serves
+the whole Authelia app on. Dial that instead, keeping the public host in the
+URL so issuer validation still matches:
+
+```go
+// route only the auth host over the socket; everything else unchanged
+viaSocket := r.Clone(r.Context())
+viaSocket.URL.Scheme = "http"
+viaSocket.Host = authHost
+viaSocket.Header.Set("X-Forwarded-Proto", "https")
+viaSocket.Header.Set("X-Forwarded-Host", authHost)
+```
+
+**The forwarded headers are not optional.** Authelia derives its issuer from
+them, and over the bare socket it advertises
+
+```json
+{"issuer":"http://localhost","jwks_uri":"http://localhost/jwks.json"}
+```
+
+which `go-oidc` rejects against the public issuer, so discovery fails just as
+surely as a DNS error. With the headers set it returns the real
+`https://auth.<device>.syncloud.it`. Try the socket first and fall back to the
+network at the *provider* level, not per request — a per-request fallback only
+catches dial errors and cannot recover from a valid response carrying the wrong
+issuer.
+
+**Test it.** Once discovery is non-fatal a broken OIDC is invisible: the crash
+loop that used to make it obvious is gone, and the app happily serves an SPA
+nobody can log into. Assert it in the device test:
+
+```python
+def test_auth_login_redirects_to_authelia(app_domain):
+    r = requests.get('https://{0}/auth/login'.format(app_domain),
+                     verify=False, allow_redirects=False)
+    assert r.status_code == 302, r.text      # 503 means discovery never succeeded
+    assert 'auth.' in r.headers.get('Location', '')
+```
+
 ### Wrapping an upstream that already speaks OIDC
 
 If the upstream has its own OpenID Connect support (paperless, for one),
@@ -343,6 +413,34 @@ script:
 
 That file exists on real devices too (the platform signs its certs with it), so
 it's the correct permanent setting, not a CI-only workaround.
+
+**Go is not exempt, despite reading the OS trust store.** The trap is that the
+platform CA is never *installed into* that store, so a `CGO_ENABLED=0` binary
+fails with
+
+```
+x509: certificate signed by unknown authority
+```
+
+on the first HTTPS call to any platform service. Build a client that trusts it
+alongside the system roots and use that client everywhere:
+
+```go
+pool, _ := x509.SystemCertPool()
+if pool == nil { pool = x509.NewCertPool() }
+pem, err := os.ReadFile("/var/snap/platform/current/syncloud.ca.crt")
+if err != nil { return nil, err }          // be loud; a silent fallback to
+if !pool.AppendCertsFromPEM(pem) { … }     // system roots just fails later
+client := &http.Client{Transport: &http.Transport{
+    TLSClientConfig: &tls.Config{RootCAs: pool},
+}}
+```
+
+For go-oidc/oauth2, pass it through the context (`oidc.ClientContext`) so
+discovery, the token exchange, JWKS *and* userinfo all use it — not just the
+first call. Routing auth traffic over the local socket (above) sidesteps this
+for Authelia specifically, but any other platform HTTPS endpoint still needs
+the CA.
 
 ### Fallback: LDAP
 
@@ -400,6 +498,29 @@ Standard `go test ./...` in `cli/` and `backend/`.
 ### 2. Integration tests (Python + pytest)
 Install the snap on a fresh Syncloud image, exercise the API, assert behavior. Mirror [`owncast/test/`](https://github.com/syncloud/owncast/tree/master/test).
 
+**Two quoting rules for `device.run_ssh`,** both of which fail in ways that look
+like product bugs rather than test bugs:
+
+- syncloudlib prepends `SNAP=… SNAP_COMMON=…` to your command, and in bash an
+  assignment prefix is only legal before a *simple* command. A compound `if`/
+  `for` dies with `syntax error near unexpected token 'then'` and the assertion
+  never runs. Wrap it: `sh -c '…'`.
+- The command is embedded in a double-quoted ssh argument and run through
+  `shell=True`, so `$1`/`$2` are expanded **locally** before they ever reach the
+  device — single quotes inside double quotes do not protect them. `awk '{print
+  $1}'` silently becomes `awk '{print }'` and prints the whole line. Use `cut -d'
+  ' -f1`, or anything with no `$` in it.
+
+Check a command survives the wrapper before trusting it:
+`bash -n -c "SNAP=x SNAP_COMMON=y  $cmd"`.
+
+**Assert on a slow first boot, not an instant one.** Anything the app generates
+at first start — keys, a CA, a database — takes seconds on armv7 that it does
+not take on amd64, so a bare `test -f` passes on fast hardware and fails on a
+real board. Give those assertions `retries=100`, and gate them behind an
+explicit readiness check so a genuine startup failure is reported as *that*
+rather than as a puzzling missing file several tests later.
+
 **`test/requirements.txt` — use `syncloud-lib>=366` and do NOT pin `selenium`.** UI testing has fully moved to Playwright (tier 3), and `syncloud-lib` **366+** dropped the top-level `from selenium import webdriver` in `syncloudlib/integration/conftest.py`. Older apps still list `selenium==4.21.0` alongside `syncloud-lib==365` — that pin only exists to satisfy that stale import and should be dropped when you touch those files. With `365` or earlier, omitting `selenium` fails at collection time with `ModuleNotFoundError: No module named 'selenium'`; with `366+` no selenium is needed. Mirror [`bitwarden/test/requirements.txt`](https://github.com/syncloud/bitwarden/blob/master/test/requirements.txt):
 
 ```
@@ -427,6 +548,19 @@ Either way you need:
 - `playwright.config.ts` — desktop + mobile projects, `baseURL = https://<app>.${PLAYWRIGHT_DOMAIN}`, workers=1, retries=1 in CI, HTML report
 - `e2e/fixtures.ts` — common fixtures (afterEach screenshot on failure)
 - CI image: `mcr.microsoft.com/playwright:v1.59.1-jammy`
+- **Pin `@playwright/test` to exactly that image version** — `"1.59.1"`, no caret.
+  The browsers are baked into the image, so a caret range lets `npm ci` drift to a
+  newer Playwright on some unrelated future day and the run dies before the first
+  spec with `Executable doesn't exist at /ms-playwright/…`. Bump the pin and the
+  image together, in the same commit.
+- **Screenshots need an explicit call.** `screenshot: 'only-on-failure'` means a
+  *green* run leaves nothing to look at, which is backwards when someone wants to
+  review the UI. Add a `shoot(page, info, name)` helper called at each screen plus
+  a `global-teardown` collecting PNGs and videos into
+  `artifact/screenshots-<project>/` — see
+  [`audiobookshelf/web/e2e/`](https://github.com/syncloud/audiobookshelf/tree/master/web/e2e).
+  Run the specs for both the `desktop` and `mobile` projects so the artifact shows
+  both form factors.
 
 The runner script owns all the environment — CI passes only the artifact subdir and the
 spec, so the same command reproduces locally:
@@ -463,6 +597,21 @@ straddle the refresh (mirror [`mattermost/.drone.jsonnet`](https://github.com/sy
 | `e2e-after-upgrade` | `specs/03-post-upgrade.spec.ts` — assert it survived |
 
 Number the spec files so the order is obvious from `ls`.
+
+**"Previously released" changes meaning the moment you publish.** `snap install
+<app>` fetches whatever is in the store *now*, so after your first release it
+returns your own app, not the one you replaced. A fixture that reaches into the
+old app's layout then breaks — ours shelled out to the bundled `easy-rsa` to
+create pre-upgrade data and started failing with exit 127 the day it was no
+longer shipped.
+
+Create pre-upgrade data **through the app's own UI** in the `02-pre-upgrade`
+spec rather than through implementation details of the version you are replacing,
+and make it idempotent so a Playwright retry does not trip over the row it
+created on the first attempt. Note also that a one-off migration from a
+predecessor can only ever be exercised from the store *before* you publish —
+afterwards it is a one-way door, so verify that path on a real device with real
+data while you still can.
 
 #### Wrapping an upstream UI (no custom SPA)
 
@@ -620,6 +769,33 @@ entrypoint: ['/bin/sh', '-c',
 This holds refresh before the app ever installs. An older approach runs
 `snap set system refresh.hold=…` from the integration test instead (paperless) —
 the service entrypoint is cleaner.
+
+**The entrypoint alone is not sufficient, and `refresh.hold` cannot stop a
+refresh that has already begun.** The `ExecStartPost` lands after snapd has
+started, so snapd can kick off an auto-refresh in that window, and the hold only
+prevents *future* ones. Activation then fails with
+
+```
+{"success":false,"message":"error: snap \"platform\" has \"auto-refresh\" change in progress"}
+```
+
+Retrying does not help: the refresh outlives any sane retry budget, so a run
+that waits is just a slower failure. Do both — keep the entrypoint, and have the
+test settle snapd before it touches the device:
+
+```python
+def settle(device):
+    device.run_ssh('snap wait system seed.loaded', retries=100, throw=False)
+    device.run_ssh('snap set system refresh.hold=2099-01-01T00:00:00Z', retries=20, throw=False)
+    device.run_ssh('snap abort --last=auto-refresh', throw=False)   # bounded; undoes cleanly
+    device.run_ssh('snap watch --last=auto-refresh', throw=False)
+```
+
+`abort` makes snapd undo back to the previous revision, which terminates;
+waiting does not. Every step tolerates there being no such change. Call it from
+both the install and upgrade specs. Symptom to recognise: the same device test
+passing and failing on alternate runs with no code change between them — that is
+this race, not a flake in your app.
 
 ### Publishing — the `syncloud/store-publisher` image
 

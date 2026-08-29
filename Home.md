@@ -1,26 +1,23 @@
-Syncloud is a private server you run yourself. It takes a small computer you already
-have, or one you buy ready made, and turns it into a place to keep your files, mail,
-photos, passwords and notes, on hardware you own, in a room you control.
+Syncloud is a private server you run yourself. It turns a small computer, one you
+already have or one you buy ready made, into a place to keep your files, mail, photos,
+passwords and notes, on hardware you own.
 
-It is open source, and it is meant to be run by people who are not system
-administrators: the platform handles the domain, the certificate, the backups and the
-updates, and applications install from an app store in one click.
+It is open source, and meant for people who are not system administrators: the platform
+handles the domain, the certificate, backups and updates, and applications install from
+an app store in one click.
 
-### Getting a device running
+### Start here
 
-The setup guide walks through picking a board, writing the image and activating the
-device, and it always offers the current release:
+**https://syncloud.org/setup** — pick a board, write the image, activate the device.
 
-**https://syncloud.org/setup**
+### The rest of this wiki
 
-### What is on this wiki
+Technical detail and known gotchas, for when something is not straightforward: a
+particular application, external access, disks, moving a device to new hardware,
+packaging a new app.
 
-The pages on the right cover everything after that first boot: individual
-applications, external access, backups, disks, migration between devices, and the
-guide to packaging a new application.
+### Ask
 
-### Where to ask
+https://syncloud.discourse.group
 
-Questions are welcome at https://syncloud.discourse.group
-
-Source is at https://github.com/syncloud
+Source: https://github.com/syncloud

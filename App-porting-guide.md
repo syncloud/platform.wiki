@@ -98,6 +98,38 @@ Everything the app needs to run, with **zero dependency on the host OS beyond th
 - Prefer copying pre-built static binaries from official Docker images over rebuilding from source.
 - If building from source, pin the upstream version in `build.sh` (`VERSION=...`) and re-build deterministically.
 
+#### Don't add new dependencies on `syncloud/3rdparty`
+
+[`syncloud/3rdparty`](https://github.com/syncloud/3rdparty) is a repo of prebuilt
+tarballs (nginx, php, postgresql, openldap, …) published as GitHub release assets.
+**It is being decommissioned — no new consumers.** Every tarball there is a binary we
+build ourselves, for a distro and arch set we then have to maintain by hand, with no
+provenance and no upstream security updates.
+
+Take the runtime out of the official image instead. The nginx step runs *in*
+`nginx:<version>` and copies the tree out, and `nginx/bin/nginx.sh` launches it
+through the bundled loader — see [`jellyfin/nginx/`](https://github.com/syncloud/jellyfin/tree/master/nginx)
+(alpine) or [`bitwarden/nginx/`](https://github.com/syncloud/bitwarden/tree/master/nginx)
+(debian). The two layouts differ, so match the launcher to the image:
+
+```sh
+# alpine: single musl loader, libs in usr/lib
+${DIR}/lib/ld-*.so* --library-path ${DIR}/usr/lib ${DIR}/usr/sbin/nginx "$@"
+
+# debian: glibc loader, libs under the multiarch triplet dirs
+LIBS=$(echo ${DIR}/lib/*-linux-gnu*):$(echo ${DIR}/usr/lib/*-linux-gnu*)
+${DIR}/lib/*-linux*/ld-*.so --library-path $LIBS ${DIR}/usr/sbin/nginx "$@"
+```
+
+`mime.types` and friends move with the layout — from the 3rdparty tarball's `conf/`
+to the image's `etc/nginx/`. Update `include {{ .AppDir }}/nginx/…` accordingly.
+
+**When porting an old app, this is the easy thing to miss:** the 3rdparty fetch is
+already in `download.sh` and it still works, so it survives the rewrite untouched.
+Grep for `3rdparty` before you call a port finished. As of the syncthing port the
+only remaining consumers are `nextcloud` (php, and others) and `platform` itself
+(openldap, btrfs).
+
 ### Non-Go runtimes (Node, Python, …)
 
 Not every app is a static Go binary. For an interpreted / dynamically-linked

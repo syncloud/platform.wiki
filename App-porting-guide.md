@@ -567,6 +567,35 @@ Three tiers:
 ### 1. Unit tests (Go)
 Standard `go test ./...` in `cli/` and `backend/`.
 
+**Assert with [`stretchr/testify`](https://github.com/stretchr/testify), not bare `if err != nil`.**
+It is what every Go repo here already uses — `platform`, `redirect`, `store` and
+`golib` itself — so a hand-rolled test reads as foreign and loses the failure
+message testify prints for free. `cli/build.sh` should run `go test ./...` before
+it builds anything, so a broken test fails the `cli` step rather than surfacing
+later on a device.
+
+```go
+import (
+	"github.com/stretchr/testify/assert"
+)
+
+func TestCreateMissingDirs(t *testing.T) {
+	tempDir := t.TempDir()
+	testDir := path.Join(tempDir, "test1")
+
+	err := CreateMissingDirs(testDir)
+	assert.NoError(t, err)
+
+	info, err := os.Stat(testDir)
+	assert.NoError(t, err)
+	assert.True(t, info.IsDir())
+}
+```
+
+`assert` continues after a failure and reports every problem in the run; `require`
+stops at the first. Prefer `assert` unless a later line would panic on the failure
+— mirror [`golib/linux/dirs_test.go`](https://github.com/syncloud/golib/blob/master/linux/dirs_test.go).
+
 ### 2. Integration tests (Python + pytest)
 Install the snap on a fresh Syncloud image, exercise the API, assert behavior. Mirror [`owncast/test/`](https://github.com/syncloud/owncast/tree/master/test).
 

@@ -974,12 +974,20 @@ touch the pin:
 Then make the upgrade test prove it, rather than asserting the app answers HTTP 200
 after the refresh — a database that silently rebuilt from empty also answers 200.
 
-### Retiring Selenium
+### Keep syncloud-lib in step with the platform image
 
-`syncloudlib.integration.conftest` imports `selenium` at module level, and app
-`conftest.py` files do `from syncloudlib.integration.conftest import *`. Deleting the
-last Selenium spec therefore does **not** let you drop `selenium` from
-`test/requirements.txt` — every pytest step fails at import. Leave the pin in place.
+`syncloud-lib` and `syncloud/platform-<distro>` are versioned together, and an old
+lib against a new image fails in ways that look like your app's fault. Pinning
+`platform` at `26.08.01` while leaving `syncloud-lib==296` makes `activate_custom()`
+shell out to `/snap/platform/current/bin/upgrade-snapd.sh`, which newer images no
+longer ship, and `test_activate_device` dies with exit 127 before your app is even
+installed. Bump both together — apps on `26.08.01` are on `syncloud-lib` 366/367.
+
+Retiring Selenium is only a `requirements.txt` edit on **366+**, where the Selenium
+fixtures live in their own `syncloudlib/integration/selenium_conftest.py`. On older
+libs they sit in `integration/conftest.py`, which every app's `conftest.py` star-imports,
+so dropping the `selenium` pin there breaks collection for every spec. Check which
+layout your pinned lib has before removing it.
 
 ### How GitHub users can help
 

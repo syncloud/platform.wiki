@@ -472,6 +472,46 @@ Keep SPA output in `web/dist/` and have nginx serve it statically from `/snap/<a
 
 ---
 
+## Config the upstream owns — never regenerate it on refresh
+
+`UpdateConfigs()` regenerating everything under `config/` on every `post-refresh`
+is the common shape (see [`owncast`](https://github.com/syncloud/owncast/blob/master/cli/installer/installer.go)),
+and it is only safe because nothing but the installer ever writes those files.
+
+Plenty of upstreams **rewrite their own config file at runtime** — Syncthing stores
+its device keys, API key, GUI credentials and the user's entire folder list in the
+same `config.xml` we seed at install time. Regenerating that on refresh silently
+destroys the device's identity and every folder the user configured. The app comes
+back up, serves HTTP 200, and looks fine.
+
+Split the two kinds of file so the mistake is impossible rather than merely avoided:
+
+```
+config/           # ours: nginx.conf, *.env — regenerated on install and refresh
+config-default/   # upstream's: seeded only when the file does not exist yet
+```
+
+```go
+func (i *Installer) InitHome() error {
+	configFile := path.Join(i.homeDir, "config.xml")
+	if _, err := os.Stat(configFile); err == nil {
+		return nil
+	}
+	return config.Generate(path.Join(i.appDir, "config-default"), i.configDir, i.variables())
+}
+```
+
+Two directories beats a conditional inside one loop: a new template lands in
+whichever directory the author picks, and the naming makes the choice obvious.
+
+Note `config.Generate` preserves the *subdirectory* under the input root, so
+`config-default/<app>/config.xml` with output `.../current/config` lands at
+`.../current/config/<app>/config.xml`. Point the output at the config dir, not at
+the app's home dir, or you get a level of nesting the app will not find. Worth a
+unit test — it is invisible until a device fails to start.
+
+---
+
 ## Database
 
 SQLite is the default for app-local state. Path: `/var/snap/<app>/current/database.db` or `/var/snap/<app>/common/db/data.db`. Use `modernc.org/sqlite` (pure Go) to keep `CGO_ENABLED=0`.
@@ -908,6 +948,38 @@ and `amneziawg-tools`, `pihole` pins core, FTL and web separately. Bump them tog
 the upstream cuts paired releases, separately otherwise.
 
 If you can't find the version constant in either place, **ask first on the [Syncloud forum](https://syncloud.discourse.group)** before opening a PR — packaging conventions evolve and an app may have moved the pin somewhere unusual.
+
+### Crossing a major version
+
+A major bump is rarely a one-line change, and the things it breaks are cheap to check
+up front and expensive to debug in CI. Download the new binary and run it before you
+touch the pin:
+
+- **Does our launch command still parse?** Modernised CLIs drop single-dash long
+  options, so `-home <dir>` becomes clustered short flags and the daemon exits
+  instantly (`unknown flag -o`). `syncthing 2.x` did exactly this — `bin/service.*.sh`
+  and every diagnostic call in the tests needed `--`. Grep the repo for the binary
+  name and run each invocation.
+- **Are there still prebuilt binaries for every arch we build?** `syncthing 2.0`
+  dropped several platforms because SQLite cross-compilation got hard. Check the
+  release assets cover amd64, arm and arm64 before assuming `download.sh` still works.
+- **Is there a data migration, and is it one-way?** Start the old version against a
+  real home directory, put data in it, then start the new one on the same directory
+  and read the log. `snap revert` is still safe — `$SNAP_DATA` is per-revision, so the
+  previous revision keeps its pre-migration copy — but the migration may be slow
+  enough on a real index to blow a `start-timeout`.
+- **Did the config schema change?** If the upstream rewrites its own config, confirm
+  it migrates rather than rejects (see *Config the upstream owns*, above).
+
+Then make the upgrade test prove it, rather than asserting the app answers HTTP 200
+after the refresh — a database that silently rebuilt from empty also answers 200.
+
+### Retiring Selenium
+
+`syncloudlib.integration.conftest` imports `selenium` at module level, and app
+`conftest.py` files do `from syncloudlib.integration.conftest import *`. Deleting the
+last Selenium spec therefore does **not** let you drop `selenium` from
+`test/requirements.txt` — every pytest step fails at import. Leave the pin in place.
 
 ### How GitHub users can help
 

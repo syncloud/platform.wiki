@@ -86,6 +86,41 @@ Everything the app needs to run, with **zero dependency on the host OS beyond th
 - For C dependencies in vendored upstreams: build with `-ldflags "-linkmode external -extldflags -static"` (see [`owncast/backend/build.sh`](https://github.com/syncloud/owncast/blob/fdb4bdd62d257621cbc46f0f317f9db70b3c71d9/backend/build.sh)).
 - SQLite driver: **`modernc.org/sqlite`** (pure Go) — `mattn/go-sqlite3` requires cgo and breaks the `CGO_ENABLED=0` story.
 
+#### One type per file, and don't let the installer swell
+
+A type's methods all live in the file named after it — `Installer` in `installer.go`,
+`Executor` in `executor.go`. Do not scatter methods of one type across
+`http.go`, `yaml.go`, `snapconfig.go` and so on: the reader should find every
+method on a type in one place, and a grep for the receiver should not need to
+cross files.
+
+When that file starts growing, the fix is a new *type*, not a new file for the
+same one. `Installer` is the usual victim — hooks accumulate config file
+writing, `snapctl` calls and upstream-config surgery until the lifecycle is
+buried in low-level detail. Give that work its own type, with its own file, and
+inject it:
+
+```go
+type Installer struct {
+	ha   *Ha
+	otbr *Otbr
+	...
+}
+
+func New(logger *zap.Logger) *Installer {
+	snap := NewSnap()
+	return &Installer{
+		ha:   NewHa(appDir, haConfigDir, logger),
+		otbr: NewOtbr(dataDir, snap),
+		...
+	}
+}
+```
+
+The hooks then read as orchestration — `i.otbr.ApplyConfig()`,
+`i.ha.EnsureHttpStore()` — and each collaborator is testable on its own with a
+temp dir, instead of every test needing a whole `Installer`.
+
 ### CLI framework
 - [cobra](https://github.com/spf13/cobra) — all sibling apps use it.
 

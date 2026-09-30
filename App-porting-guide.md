@@ -539,6 +539,67 @@ Keep SPA output in `web/dist/` and have nginx serve it statically from `/snap/<a
 
 ---
 
+## Prefer the upstream's read-only override mechanism
+
+Before seeding any config file into `$SNAP_DATA`, find out whether the upstream
+will take the same setting from somewhere it can never write back to. Settings
+**we** impose are ours, and ours belong in the read-only snap — not in the app's
+mutable state where the app is free to rewrite them.
+
+Preference order, best first:
+
+1. **Command-line flags** on the service command in `bin/service.<app>.sh`.
+2. **Environment variables** exported by that launcher.
+3. **A vendor/system config file the upstream layers underneath the user's**, if it ships one.
+4. **A file seeded into `$SNAP_DATA`** — last resort, and then never regenerate it (next section).
+
+The first three live in `/snap/<app>/current`, which is a read-only squashfs. They
+cannot drift, cannot be edited away, need no migration, and are reapplied by
+definition on every refresh because they *are* the launch command.
+
+Why it matters more than it looks: a value we persist into `$SNAP_DATA` is a value
+the upstream may rewrite whenever the user saves anything else in the same file, so
+ours drifts for reasons unrelated to us. And the persisted copy outlives the version
+that wrote it — an upstream schema change can leave a file the new version refuses
+to load, at which point we own a migration for a file we never wanted to own.
+
+Jellyfin is the worked example, and it has both kinds. Its **startup** configuration
+is layered, with the precedence spelled out in `Jellyfin.Server/Program.cs`:
+
+```
+in-memory defaults
+  → logging.default.json
+  → logging.json
+  → JELLYFIN_ environment variables
+  → command line
+```
+
+Later wins, so `--ffmpeg` and `JELLYFIN_kestrel__socketPath` in `bin/service.server.sh`
+are authoritative and unreachable from the UI. That is the mechanism to reach for.
+The keys it covers are a fixed list in `MediaBrowser.Controller/Extensions/ConfigurationExtensions.cs`
+(`ffmpeg`, `kestrel:socket*`, `PublishedServerUrl`, `hostwebclient`, `FFmpeg:*`,
+`sqlite:cacheSize`, `DetectNetworkChange`, `DefaultRedirectPath`) — check it before
+assuming a setting is out of reach.
+
+Its **server** configuration is a different system with no such layer.
+`BaseConfigurationManager.GetConfigurationFile()` resolves a key to exactly one path,
+`<configdir>/<key>.xml`, which the web UI writes straight back on save. There is no
+vendor file underneath `system.xml`, `network.xml` or `encoding.xml`.
+
+What that cost, concretely, on the 10.11 → 12 upgrade: Jellyfin 10.11 writes
+`<EncoderPreset xsi:nil="true" />` into its own `encoding.xml`; in 12 that field
+became a non-nullable enum, so the file fails to deserialize. `LoadConfiguration`
+catches the error, logs it, and returns `Activator.CreateInstance(configurationType)`
+— a defaults object — which the server then saves back over the user's file. Every
+device silently lost its transcoding settings, and the fix had to be a migration shim
+in `post-refresh` stripping the element before the server starts. A flag would have
+had none of that failure surface.
+
+So for each setting you need, read the upstream's own configuration precedence in its
+source and find where it will accept the value. Seed only what has nowhere else to live.
+
+---
+
 ## Config the upstream owns — never regenerate it on refresh
 
 `UpdateConfigs()` regenerating everything under `config/` on every `post-refresh`

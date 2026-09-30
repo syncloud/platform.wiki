@@ -764,6 +764,18 @@ data while you still can.
 - **Select against upstream HTML with resilient selectors** — `getByRole`, `getByText`,
   stable CSS ids/classes the upstream ships, and `.or(...)` fallback chains. Add a
   `data-testid` only if the upstream already emits one.
+- **Navigate like a user: open the URL once, then click.** Load `baseURL` a single
+  time and reach every other screen through the app's own navigation — click the menu,
+  the sidebar entry, the settings link — never `page.goto('/settings/admin/server')`
+  or any other inner route. A direct URL hit bypasses the nav, routing guards and
+  session handling, so it passes while the path a real user takes is broken. Cross the
+  SSO redirect and back the same way — click the sign-in button, fill the Authelia
+  form, let it redirect back — and after every click **wait for a specific expected
+  element to appear** (`expect(locator).toBeVisible()` / `locator.waitFor()`), never a
+  fixed `waitForTimeout` or `networkidle`. **No context manipulation** — no fresh
+  context per test, no `storageState` injection, no cookie forging; a real user has one
+  session, so drive one `page` from login onward (use `test.step` to structure it).
+  These tricks only hide the bugs the test exists to catch.
 - The runner script exports `PLAYWRIGHT_*`, adds the `getent … auth.$DOMAIN`
   host alias, `npm ci`, `npx playwright test --project=<project>`. `global-teardown.ts`
   ssh'es the device for `journalctl` and copies screenshots/videos into `artifact/`.

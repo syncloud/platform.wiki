@@ -11,7 +11,7 @@ What the subscription provides is everything around the device:
 
 When a subscription ends the name is removed, so the device can no longer be opened by its address, the certificate is not renewed, and both relays stop. Nothing on the device is deleted.
 
-This page is how to do those things yourself. It is manual, it has to be repeated, and it is not covered by support. Questions go to the [forum](https://syncloud.discourse.group).
+Dev mode is doing those things yourself. It is for people who know what they are doing: it is manual, it has to be repeated, it is not covered by support, and these instructions can change without warning. Questions go to the [forum](https://syncloud.discourse.group).
 
 ## What you need
 
@@ -74,7 +74,7 @@ Apps that have nothing to update print an error saying the command is not found.
 
 ## 5. Install a certificate
 
-The device cannot get a certificate for your domain by itself in this mode. It tries, fails, and signs one itself.
+The device cannot get a certificate for your domain by itself in dev mode. It tries, fails, and signs one itself.
 
 Get a certificate with your tool for these two names, in this order, so that `example.com` is the certificate's common name:
 

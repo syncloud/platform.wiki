@@ -742,7 +742,7 @@ retrying==1.4.2
 Either way you need:
 
 - `e2e/*.spec.ts` — Playwright specs
-- `playwright.config.ts` — a single `desktop` project, `baseURL = https://<app>.${PLAYWRIGHT_DOMAIN}`, workers=1, retries=1 in CI, HTML report
+- `playwright.config.ts` — a single `desktop` project, `baseURL = https://<app>.${PLAYWRIGHT_DOMAIN}`, workers=1, retries=1 in CI, `list` reporter — no HTML report, trace or video
 - `e2e/fixtures.ts` — common fixtures (afterEach screenshot on failure)
 - CI image: `mcr.microsoft.com/playwright:v1.59.1-jammy`
 - **Pin `@playwright/test` to exactly that image version** — `"1.59.1"`, no caret.
@@ -750,20 +750,23 @@ Either way you need:
   newer Playwright on some unrelated future day and the run dies before the first
   spec with `Executable doesn't exist at /ms-playwright/…`. Bump the pin and the
   image together, in the same commit.
-- **Screenshots need an explicit call.** `screenshot: 'only-on-failure'` means a
-  *green* run leaves nothing to look at, which is backwards when someone wants to
-  review the UI. Add a `shoot(page, info, name)` helper called at each screen plus
-  a `global-teardown` collecting PNGs and videos into
-  `artifact/screenshots-<project>/` — see
-  [`audiobookshelf/web/e2e/`](https://github.com/syncloud/audiobookshelf/tree/master/web/e2e).
+- **Screenshots need an explicit call, and they are the only UI artifact.**
+  `screenshot: 'only-on-failure'` means a *green* run leaves nothing to look at,
+  which is backwards when someone wants to review the UI. Add a `shoot(page, name)`
+  helper called at each screen that writes `artifact/screenshots/<name>.png`
+  directly — one directory for all specs, short names chosen at the call
+  (`server.png`, `devices-after-upgrade.png`), no per-spec or per-project
+  subdirectories and no Playwright-generated names. The failure fixture adds
+  `failed-<spec>-line-<n>.png` to the same directory. Do not upload
+  `playwright-report/`, `test-results/` or videos — see
+  [`rustdesk/web/e2e/`](https://github.com/syncloud/rustdesk/tree/master/web/e2e).
 
-The runner script owns all the environment — CI passes only the artifact subdir and the
-spec, so the same command reproduces locally:
+The runner script owns all the environment — CI passes only the spec, so the same command reproduces locally:
 
 ```sh
-# test/e2e/run.sh <artifact-subdir> <spec>
+# test/e2e/run.sh <spec>
 export PLAYWRIGHT_APP_DOMAIN=<app>.bookworm.com
-export PLAYWRIGHT_ARTIFACT_DIR=/drone/src/artifact/${ARTIFACT_SUBDIR}
+export PLAYWRIGHT_ARTIFACT_DIR=/drone/src/artifact/screenshots
 # … PLAYWRIGHT_DEVICE_USER / _PASSWORD / _SSH_USER / _SSH_PASSWORD / _PROJECT
 
 ${DIR}/../../apt.sh sshpass openssh-client curl
@@ -836,8 +839,8 @@ data while you still can.
   session, so drive one `page` from login onward (use `test.step` to structure it).
   These tricks only hide the bugs the test exists to catch.
 - The runner script exports `PLAYWRIGHT_*`, adds the `getent … auth.$DOMAIN`
-  host alias, `npm ci`, `npx playwright test --project=<project>`. `global-teardown.ts`
-  ssh'es the device for `journalctl` and copies screenshots/videos into `artifact/`.
+  host alias, `npm ci`, `npx playwright test --project=<project>`. Specs write their
+  screenshots into `artifact/screenshots/` themselves; there is no global teardown.
 - Specs cover the **key screens**: SSO login landing on the main view, and one core
   navigation (settings/subscription/etc.).
 
@@ -920,7 +923,7 @@ surface. Drone already builds the branch on push, which is what the PR shows.
 5. `backend` — `./backend/build.sh`
 6. `package` — `./package.sh <app> $DRONE_BUILD_NUMBER`
 7. `test {distro}` — `./test/ci-test.sh {distro} {arch}`
-8. `e2e` — `./test/e2e/run.sh e2e specs/01-smoke.spec.ts`
+8. `e2e` — `./test/e2e/run.sh specs/01-smoke.spec.ts`
 9. `test-upgrade-prev` / `e2e-before-upgrade` / `test-upgrade` / `e2e-after-upgrade` — the upgrade chain (see Testing)
 10. `publish` — store-publisher image, `snap -c ${DRONE_BRANCH}` (see below)
 11. `artifact` — `appleboy/drone-scp` to the artifact host

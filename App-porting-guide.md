@@ -742,7 +742,7 @@ retrying==1.4.2
 Either way you need:
 
 - `e2e/*.spec.ts` — Playwright specs
-- `playwright.config.ts` — desktop + mobile projects, `baseURL = https://<app>.${PLAYWRIGHT_DOMAIN}`, workers=1, retries=1 in CI, HTML report
+- `playwright.config.ts` — a single `desktop` project, `baseURL = https://<app>.${PLAYWRIGHT_DOMAIN}`, workers=1, retries=1 in CI, HTML report
 - `e2e/fixtures.ts` — common fixtures (afterEach screenshot on failure)
 - CI image: `mcr.microsoft.com/playwright:v1.59.1-jammy`
 - **Pin `@playwright/test` to exactly that image version** — `"1.59.1"`, no caret.
@@ -756,8 +756,6 @@ Either way you need:
   a `global-teardown` collecting PNGs and videos into
   `artifact/screenshots-<project>/` — see
   [`audiobookshelf/web/e2e/`](https://github.com/syncloud/audiobookshelf/tree/master/web/e2e).
-  Run the specs for both the `desktop` and `mobile` projects so the artifact shows
-  both form factors.
 
 The runner script owns all the environment — CI passes only the artifact subdir and the
 spec, so the same command reproduces locally:

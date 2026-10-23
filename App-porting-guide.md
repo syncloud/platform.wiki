@@ -152,9 +152,17 @@ through the bundled loader — see [`jellyfin/nginx/`](https://github.com/synclo
 ${DIR}/lib/ld-*.so* --library-path ${DIR}/usr/lib ${DIR}/usr/sbin/nginx "$@"
 
 # debian: glibc loader, libs under the multiarch triplet dirs
-LIBS=$(echo ${DIR}/lib/*-linux-gnu*):$(echo ${DIR}/usr/lib/*-linux-gnu*)
-${DIR}/lib/*-linux*/ld-*.so --library-path $LIBS ${DIR}/usr/sbin/nginx "$@"
+LIBS=$(echo ${DIR}/lib/*-linux-gnu* ${DIR}/usr/lib/*-linux-gnu* | tr ' ' ':')
+LOADER=$(ls ${DIR}/lib/*-linux-gnu*/ld-linux*.so* ${DIR}/lib/ld-linux*.so* 2>/dev/null | head -1)
+exec "${LOADER}" --library-path "${LIBS}" ${DIR}/usr/sbin/nginx "$@"
 ```
+
+Don't glob the loader as `ld-*.so`. That only matched while images shipped
+`ld-2.xx.so`; current images (trixie, so `nginx:1.30` and `node:24-trixie`)
+only have `ld-linux-x86-64.so.2` / `ld-linux-aarch64.so.1`, and the step dies
+with `lib/*-linux*/ld-*.so: No such file or directory`. They are also merged-usr
+— `/lib` and `/bin` are symlinks into `/usr` — so `cp -a /lib` copies a symlink
+that resolves only once `/usr` is copied next to it. Copy `/usr` too.
 
 `mime.types` and friends move with the layout — from the 3rdparty tarball's `conf/`
 to the image's `etc/nginx/`. Update `include {{ .AppDir }}/nginx/…` accordingly.
@@ -182,6 +190,24 @@ upstream (e.g. the Node server in [`actual-budget`](https://github.com/syncloud/
   Invoking the *bundled* loader sidesteps that.
 - Native addons (`*.node`, etc.) ride along inside the copied tree, so there's no
   per-arch rebuild — build each arch from that arch's upstream image.
+- **`process.execPath` is the loader, not the runtime.** Started as
+  `ld-linux.so … node app.js`, Node reports `/proc/self/exe` — the loader — as
+  its own executable, so anything that re-spawns `process.execPath` runs the
+  loader with no program and fails. The `tsx` CLI does exactly that, and so does
+  `prisma db seed` (it runs `tsx prisma/seed.ts`). Load such tools in-process
+  instead: `node.sh --import tsx prisma/seed.ts`. Call a CLI's JS entry through
+  the launcher (`node.sh node_modules/prisma/build/index.js migrate deploy`),
+  never its `node_modules/.bin` shim, which needs `node` on `PATH`.
+- **When building a pnpm upstream from source, reinstall production deps; don't
+  prune.** `pnpm prune --prod` left every devDependency in place, and an upstream
+  `supportedArchitectures` that lists `darwin` pulls macOS binaries too. After
+  `pnpm build`, `rm -rf node_modules` and
+  `pnpm install --frozen-lockfile --prod --os linux --cpu <x64|arm64> --libc glibc`.
+  pnpm's layout is strict, so a transitive native module (`better-sqlite3` under
+  a Prisma adapter) is not `require`-able from the app root. Smoke-test it from
+  `node_modules/.pnpm/<pkg>@*/node_modules/<pkg>`, or better, run the upstream's
+  real startup (migrations, seed, listen on the socket) in the per-distro test.
+  [`wishlist/wishlist/test.sh`](https://github.com/syncloud/wishlist/blob/master/wishlist/test.sh) does that.
 
 ### Code comments
 Default to **zero comments** in source — Go, Vue, TypeScript, shell, jsonnet. Well-named identifiers carry intent; rationale goes in commit messages and PR descriptions, which survive refactors and don't need synchronizing with the code they describe.
@@ -737,7 +763,10 @@ retrying==1.4.2
 | no SPA (wraps an upstream UI entirely) | `test/e2e/` | `test/e2e/run.sh` |
 
 `test/e2e/run.sh` is the newer of the two and what to copy when in doubt — mirror
-[`mattermost/test/e2e/`](https://github.com/syncloud/mattermost/tree/master/test/e2e).
+[`mattermost/test/e2e/`](https://github.com/syncloud/mattermost/tree/master/test/e2e)
+for the runner, but not for screenshots: its per-step artifact subdirectories and
+`playwright/<project>/screenshot/` layout predate the rule below. Take the
+screenshot helper and failure fixture from [`rustdesk/web/e2e/`](https://github.com/syncloud/rustdesk/tree/master/web/e2e).
 
 Either way you need:
 
@@ -757,7 +786,11 @@ Either way you need:
   directly — one directory for all specs, short names chosen at the call
   (`server.png`, `devices-after-upgrade.png`), no per-spec or per-project
   subdirectories and no Playwright-generated names. The failure fixture adds
-  `failed-<spec>-line-<n>.png` to the same directory. Do not upload
+  `failed-<spec>-line-<n>.png` to the same directory. Upgrade specs put the
+  phase in the name itself (`wishes-before-upgrade`, `wishes-after-upgrade`);
+  don't have the runner prepend a per-step prefix, which stacks into names like
+  `pre-upgrade-pre-upgrade.png`. A prefix is only for one spec run twice in one
+  pipeline (rustdesk's `store-` run), where the names would otherwise collide. Do not upload
   `playwright-report/`, `test-results/` or videos — see
   [`rustdesk/web/e2e/`](https://github.com/syncloud/rustdesk/tree/master/web/e2e).
 

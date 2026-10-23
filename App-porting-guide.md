@@ -375,6 +375,32 @@ Installer responsibilities:
 5. **Pre-refresh / post-refresh** — DB backup and restore.
 6. **Backup-pre-stop / restore-pre-start / restore-post-start** — data backup/restore hooks.
 
+### On refresh, services start before `configure`
+
+On install the order is install → configure → services. **On refresh it is not:**
+snapd starts the new revision's services first and runs `configure` after. A
+service that reads anything `configure` writes therefore starts on the copy
+inherited from the old revision.
+
+That bites hardest with OIDC: `RegisterOIDCClient` rotates the client secret on
+every call and restarts Authelia. The app comes up with the old secret,
+`configure` replaces it a second later, and every sign-in after the upgrade fails
+with `The provided client secret did not match the registered client secret`.
+The app still answers 200, so only an upgrade test that actually signs in
+catches it.
+
+Make the service wait for `configure`:
+
+- `configure` writes `$SNAP_DATA/version` (copied from `$SNAP/version`) as its
+  last step;
+- `post-refresh` deletes it, because the stamp inherited from the old revision
+  would otherwise satisfy the wait whenever the build number did not change;
+- the service launcher starts with `${SNAP}/bin/wait-for-configure.sh`, which
+  loops until `$SNAP/version` and `$SNAP_DATA/version` match.
+
+See [`wishlist/bin/wait-for-configure.sh`](https://github.com/syncloud/wishlist/blob/master/bin/wait-for-configure.sh)
+and `cli/installer/installer.go` (`Configure`, `PostRefresh`).
+
 ---
 
 ## Auth — OIDC via the platform (Authelia)

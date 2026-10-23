@@ -393,6 +393,17 @@ password, err := i.platformClient.RegisterOIDCClient(
 // Persist `password` (the client_secret) where the backend can read it.
 ```
 
+**The token endpoint auth method must be the one the upstream's OIDC library
+sends.** Authelia enforces the registered method exactly, and a mismatch only
+shows up at the code exchange, after a successful Authelia login: the app's
+callback fails with `invalid_client` and Authelia logs "the request was
+determined to be using 'token_endpoint_auth_method' method 'client_secret_post',
+however the OAuth 2.0 client registration does not allow this method". Node's
+`openid-client` v6 defaults to `client_secret_post`
+([`wishlist`](https://github.com/syncloud/wishlist/blob/master/cli/installer/installer.go));
+Go's `golang.org/x/oauth2` auto-detects and works with `client_secret_basic`.
+Check the library's default before copying the snippet above.
+
 **The second parameter is a slice.** It took a single string until golib
 [`RegisterOIDCClient takes a slice of redirect URIs`](https://github.com/syncloud/golib) —
 pass one element unless the upstream genuinely needs several callback URLs.

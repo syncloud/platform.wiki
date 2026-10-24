@@ -204,10 +204,17 @@ upstream (e.g. the Node server in [`actual-budget`](https://github.com/syncloud/
   `pnpm build`, `rm -rf node_modules` and
   `pnpm install --frozen-lockfile --prod --os linux --cpu <x64|arm64> --libc glibc`.
   pnpm's layout is strict, so a transitive native module (`better-sqlite3` under
-  a Prisma adapter) is not `require`-able from the app root. Smoke-test it from
-  `node_modules/.pnpm/<pkg>@*/node_modules/<pkg>`, or better, run the upstream's
-  real startup (migrations, seed, listen on the socket) in the per-distro test.
-  [`wishlist/wishlist/test.sh`](https://github.com/syncloud/wishlist/blob/master/wishlist/test.sh) does that.
+  a Prisma adapter) is not `require`-able from the app root.
+- **Keep the per-distro binary test trivial.** `<upstream>/test.sh` proves the
+  bundled runtime starts on that distro (`node.sh --version`) and nothing more.
+  Loading native modules, running migrations or starting the server belongs in
+  the pytest device test against the installed snap, where it is plain Python
+  and runs the real launcher. Resolve a transitive module from
+  `node_modules/.pnpm/<pkg>@*/node_modules/<pkg>` and pass the path as an
+  argument (`node.sh -e require\(process.argv[1]\) <path>`) so no JS quoting
+  has to survive the `run_ssh` wrapper. See
+  [`wishlist/test/test.py`](https://github.com/syncloud/wishlist/blob/master/test/test.py)
+  (`test_native_module_loads`).
 
 ### Code comments
 Default to **zero comments** in source — Go, Vue, TypeScript, shell, jsonnet. Well-named identifiers carry intent; rationale goes in commit messages and PR descriptions, which survive refactors and don't need synchronizing with the code they describe.

@@ -375,21 +375,29 @@ Installer responsibilities:
 5. **Pre-refresh / post-refresh** — DB backup and restore.
 6. **Backup-pre-stop / restore-pre-start / restore-post-start** — data backup/restore hooks.
 
-### On refresh, services start before `configure`
+### Services start before `configure` — on install and on refresh
 
-On install the order is install → configure → services. **On refresh it is not:**
-snapd starts the new revision's services first and runs `configure` after. A
-service that reads anything `configure` writes therefore starts on the copy
-inherited from the old revision.
+snapd starts the snap's services **before** it runs the `configure` hook, on
+first install as well as on refresh (snapd 671, checked on a device:
+`snap.<app>.*.service` start, then `snap.<app>.hook.configure` a moment later).
+Only the `install` hook is guaranteed to run before the services exist. Two
+consequences:
 
-That bites hardest with OIDC: `RegisterOIDCClient` rotates the client secret on
-every call and restarts Authelia. The app comes up with the old secret,
-`configure` replaces it a second later, and every sign-in after the upgrade fails
-with `The provided client secret did not match the registered client secret`.
-The app still answers 200, so only an upgrade test that actually signs in
-catches it.
+**Create the app user in the `install` hook.** Every `snap.yaml` daemon runs as
+`user: <app>`, and systemd resolves that user when it spawns the service. If the
+user is only created in `configure`, the first start fails with
+`status=217/USER` ("Failed to determine user credentials"). `restart-delay: 10s`
+brings it back once `configure` has run, so it looks like a slow start: every
+CI check polls with retries and passes. `wishlist` shipped that way through ten
+green builds; its `install` hook now calls `linux.CreateUser(App)`.
 
-Make the service wait for `configure`:
+**Make anything that reads `configure` output wait for it.** On refresh the
+service starts on the config inherited from the old revision. That bites hardest
+with OIDC: `RegisterOIDCClient` rotates the client secret on every call and
+restarts Authelia. The app comes up with the old secret, `configure` replaces it
+a second later, and every sign-in after the upgrade fails with
+`The provided client secret did not match the registered client secret`, while
+the app still answers 200. So:
 
 - `configure` writes `$SNAP_DATA/version` (copied from `$SNAP/version`) as its
   last step;
@@ -398,8 +406,20 @@ Make the service wait for `configure`:
 - the service launcher starts with `${SNAP}/bin/wait-for-configure.sh`, which
   loops until `$SNAP/version` and `$SNAP_DATA/version` match.
 
-See [`wishlist/bin/wait-for-configure.sh`](https://github.com/syncloud/wishlist/blob/master/bin/wait-for-configure.sh)
-and `cli/installer/installer.go` (`Configure`, `PostRefresh`).
+**Assert that services started cleanly.** Because systemd hides a crash behind
+`Restart=`, check it directly in the device test after install, reinstall and
+upgrade:
+
+```python
+restarts = device.run_ssh('systemctl show -p NRestarts --value snap.<app>.<daemon>.service')
+assert restarts.strip() == '0'
+```
+
+`NRestarts` counts only automatic restarts, so a deliberate restart from
+`access-change` does not trip it. See
+[`wishlist/test/settle.py`](https://github.com/syncloud/wishlist/blob/master/test/settle.py),
+[`wishlist/bin/wait-for-configure.sh`](https://github.com/syncloud/wishlist/blob/master/bin/wait-for-configure.sh)
+and `cli/installer/installer.go` (`Install`, `Configure`, `PostRefresh`).
 
 ---
 

@@ -391,7 +391,11 @@ brings it back once `configure` has run, so it looks like a slow start: every
 CI check polls with retries and passes. `wishlist` shipped that way through ten
 green builds; its `install` hook now calls `linux.CreateUser(App)`.
 
-**Make anything that reads `configure` output wait for it.** On refresh the
+**Make anything that reads `configure` output wait for it — nginx included.**
+`service.nginx.sh` reads `$SNAP_DATA/config/nginx.conf`, which `configure`
+renders, so on first install it dies with `open() ".../config/nginx.conf"
+failed` and is restarted. Older apps' nginx launchers do not wait and very
+likely carry this hidden restart. On refresh the
 service starts on the config inherited from the old revision. That bites hardest
 with OIDC: `RegisterOIDCClient` rotates the client secret on every call and
 restarts Authelia. The app comes up with the old secret, `configure` replaces it

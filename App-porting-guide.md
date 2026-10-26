@@ -876,10 +876,34 @@ npm ci --no-audit --no-fund
 npx playwright test --project=${PLAYWRIGHT_PROJECT} "$SPEC"
 ```
 
+**No fallback defaults — fail fast on a missing variable.** Since the runner owns the
+environment, specs, helpers and `playwright.config.ts` must never paper over a missing
+value with `process.env.X ?? 'user'`, `?? 'Password1'`, `?? '<app>.bookworm.com'` or a
+relative artifact dir. A default turns a broken runner into a run that silently logs in
+as the wrong user, hits the wrong host or writes screenshots nowhere, and still goes
+green. Read every value through one helper that throws:
+
+```ts
+// helpers/env.ts
+export function env(name: string): string {
+  const value = process.env[name]
+  if (!value) {
+    throw new Error(`${name} is not set`)
+  }
+  return value
+}
+```
+
+The same goes for the runner itself: `SPEC=${1:?usage: run.sh <spec>}`, not a default
+spec. Older references (`rustdesk`, `mattermost`) still carry `??` fallbacks; drop them
+when you touch those files.
+
 **Wait for the app before the first spec.** A freshly installed snap answers the port
 before it answers requests, and Playwright's own retries burn the whole budget on a
 still-booting app. A `wait-app.sh` that polls `https://$APP_DOMAIN` for HTTP 200 (120
-attempts, 5s apart) turns that class of flake into a clear timeout.
+attempts, 5s apart) turns that class of flake into a clear timeout. Use `curl -skL`:
+an app whose root is behind Authelia's `auth_request` (pihole) always answers 302, so
+without `-L` the wait never ends; following the redirect ends it on the login page's 200.
 
 #### Upgrade coverage: specs on both sides of the refresh
 

@@ -985,7 +985,7 @@ Buster apt repos are EOL, but [`rootfs`](https://github.com/syncloud/rootfs) ref
 As of rootfs **`26.07.01`** the platform (and bootstrap) images are **multi-arch manifest lists** — the arch is gone from the reference. `rootfs` pushes each arch as a tag suffix inside a single repo (`syncloud/platform-<distro>:<version>-<arch>`) and fuses them with a `plugins/manifest` step into `syncloud/platform-<distro>:<version>`. Docker resolves the right arch per CI node, so pipelines drop the `-<arch>`:
 
 ```jsonnet
-local platform = '26.08.01';
+local platform = '26.10.02';
 local distros = ['bookworm', 'buster'];
 
 // ...
@@ -1131,6 +1131,44 @@ waiting does not. Every step tolerates there being no such change. Call it from
 both the install and upgrade specs. Symptom to recognise: the same device test
 passing and failing on alternate runs with no code change between them — that is
 this race, not a flake in your app.
+
+### Keep the platform image on the store's snapd
+
+`refresh.hold` and `settle()` stop snap refreshes. They do not stop the
+platform's own **snapd upgrade job**: the backend cron (`SnapdUpgradeJob`,
+daily at hour 5 UTC) compares the device's snapd with the store's and, if they
+differ, runs the new tarball's `upgrade.sh`, which stops `snapd.service` and
+`snapd.socket`, copies the binaries over the old ones and starts snapd again.
+Any `snap` command running in that window loses the daemon; if the copy hits
+`cp: cannot create regular file '/usr/bin/snap': Text file busy` the script
+exits before the restart and snapd stays down for the rest of the run.
+
+The job is a no-op when the image already ships the store's snapd, so pin the
+**latest** `platform` image and bump it when a new one is published.
+`platform` `26.08.01` ships snapd 669; `26.10.01` and later ship 671. Check with
+
+```
+docker run --rm --entrypoint /usr/bin/snap syncloud/platform-buster:<version> --version
+```
+
+Symptom to recognise: a device test that fails only when the run crosses
+05:00 UTC, with `dial unix /run/snapd.socket: connect: connection refused` or
+`write unix @->/run/snapd.socket: write: broken pipe` from `snap install`, and
+`upgrading snapd {"from": ..., "to": ...}` from `platform.backend` in the
+device journal just before it.
+
+Keep the entrypoint as a named variable next to `platform_image` and reference
+it from the service, as in immich and paperless:
+
+```jsonnet
+local snapd_hold = "mkdir -p /etc/systemd/system/snapd.service.d && printf '[Service]\\nExecStartPost=/bin/sh -c \"/usr/bin/snap set system refresh.hold=2099-01-01T00:00:00Z\"\\n' > /etc/systemd/system/snapd.service.d/disable-refresh.conf && exec /sbin/init";
+
+// ...
+entrypoint: ['/bin/sh', '-c', snapd_hold],
+```
+
+and put `settle()` in its own `test/snapd.py`, called as `snapd.settle(device)`
+from `test_start` in `test.py`, `upgrade_prev.py` and `upgrade.py`.
 
 ### Publishing — the `syncloud/store-publisher` image
 

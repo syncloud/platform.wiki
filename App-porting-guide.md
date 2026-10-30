@@ -824,7 +824,7 @@ assert types.splitlines() == ['socket'], types
 When the device itself has to do the work (talking to a unix socket only it can
 reach), commit a small script under `test/`, copy it with `device.scp_to_device`
 and run it with arguments; have it print raw data (hex, JSON) and assert in the
-test. See the matrix app's `test/stun_probe.py`.
+test. See the matrix app's `test/stream_probe.py`.
 
 **Assert on a slow first boot, not an instant one.** Anything the app generates
 at first start — keys, a CA, a database — takes seconds on armv7 that it does

@@ -821,10 +821,13 @@ types = device.run_ssh('stat -c %F /var/snap/<app>/current/app.sock')
 assert types.splitlines() == ['socket'], types
 ```
 
-When the device itself has to do the work (talking to a unix socket only it can
-reach), commit a small script under `test/`, copy it with `device.scp_to_device`
-and run it with arguments; have it print raw data (hex, JSON) and assert in the
-test. See the matrix app's `test/stream_probe.py`.
+Don't move the logic onto the device as a script either: the buster platform
+image has no `python3` (`exit status 127`), so a helper that runs there passes on
+bookworm and fails on buster. To talk to a unix socket only the device can reach,
+forward it to the test container with OpenSSH
+(`ssh -N -L 127.0.0.1:<port>:/var/snap/<app>/common/<name>.socket root@<device>`,
+through `sshpass`) and speak the protocol from the test itself. See the matrix
+app's `test/remote_socket.py`.
 
 **Assert on a slow first boot, not an instant one.** Anything the app generates
 at first start — keys, a CA, a database — takes seconds on armv7 that it does

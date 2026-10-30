@@ -805,6 +805,27 @@ like product bugs rather than test bugs:
 Check a command survives the wrapper before trusting it:
 `bash -n -c "SNAP=x SNAP_COMMON=y  $cmd"`.
 
+**Keep the logic in Python, not in the `run_ssh` command.** Fetch raw output with
+one plain command and parse and assert on it in the test, where a failure prints the
+actual value. Pipelines, `grep -q`, `test`, `awk`, `base64 -d | python3` or an
+inline script on the device turn a wrong value into an exit code or a blank string,
+hide what the device returned, and run into both quoting rules above.
+
+```python
+# don't
+device.run_ssh('ls /var/snap/<app>/current/app.sock | grep -q sock && echo ok')
+device.run_ssh('echo {0} | base64 -d | python3'.format(script))
+
+# do
+types = device.run_ssh('stat -c %F /var/snap/<app>/current/app.sock')
+assert types.splitlines() == ['socket'], types
+```
+
+When the device itself has to do the work (talking to a unix socket only it can
+reach), commit a small script under `test/`, copy it with `device.scp_to_device`
+and run it with arguments; have it print raw data (hex, JSON) and assert in the
+test. See the matrix app's `test/stun_probe.py`.
+
 **Assert on a slow first boot, not an instant one.** Anything the app generates
 at first start — keys, a CA, a database — takes seconds on armv7 that it does
 not take on amd64, so a bare `test -f` passes on fast hardware and fails on a

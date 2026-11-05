@@ -1231,6 +1231,18 @@ Notes:
 - **Only one secret is required: `SYNCLOUD_TOKEN`.** `AWS_ACCESS_KEY_ID` and
   `AWS_SECRET_ACCESS_KEY` are **no longer needed** — drop them when migrating an
   app to the publisher image.
+- **The publisher needs a repo-root `./version` file.** It derives the snap path
+  `<name>_<version>_<arch>.snap` from `meta/snap.yaml` plus `./version`; without
+  that file it aborts with `read version: open version: no such file or
+  directory`. `package.sh` must write it — `echo $VERSION > $DIR/version`, where
+  `$VERSION` is the `$DRONE_BUILD_NUMBER` you pass in (see "No `version` step"
+  above). This is the single most common — and most deceptive — migration
+  failure: **`publish` is usually gated `branch: ['stable']`, so branch and
+  master builds never run it. A modernization that drops the old `version` step
+  without teaching `package.sh` to write `./version` stays green through every
+  branch build, review and merge, and fails only when you push to `stable`.**
+  Before promoting, confirm `package.sh` writes `./version` (grep it, or check
+  the merged tree) — a green PR proves nothing about the publish.
 
 Pin the publisher image to a specific tag (`stable-<n>`) rather than a floating
 tag, and bump it deliberately.

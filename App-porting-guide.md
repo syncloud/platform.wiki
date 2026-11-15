@@ -993,6 +993,29 @@ data while you still can.
 - Specs cover the **key screens**: SSO login landing on the main view, and one core
   navigation (settings/subscription/etc.).
 
+#### A second user — create it with the platform CLI, not the `users` app
+
+Some apps need to prove a **non-owner** device user can sign in too (shared instance,
+per-user data, admin-vs-member). Create that account on the device with the platform
+CLI, from a test helper over ssh:
+
+```
+snap run platform.cli user add <username> --password=<pw>   # add --admin for an admin, --email to override
+snap run platform.cli user remove <username>
+```
+
+It writes the LDAP entry directly (`cn=<username>,ou=users,dc=syncloud,dc=org`), needs
+no session, and is exactly what the platform's own e2e uses (`platform` `test/test.py`).
+
+Do **not** `snap install users`. The standalone users app was folded into the platform
+(platform `28b70976`) and is no longer in the store, so the install resolves to nothing,
+fails silently, and your later sign-in just times out with no clue why.
+
+Signing in *as* that second user is the one place the "one session, no fresh context"
+rule above does not apply: a genuinely different person is a genuinely different
+session, so open a second `browser.newContext()` for them. That is modelling a real
+second user, not forging state for the first one.
+
 ---
 
 ## CI — `.drone.jsonnet`

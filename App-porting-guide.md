@@ -972,6 +972,16 @@ data while you still can.
   visible. Keep a `helpers/auth.ts` `loginViaSyncloud()` / `loginViaAuthelia()` that
   navigates to `baseURL`, fills the Authelia form when the host is `auth.*`, and waits for
   a known app selector. Never provision a local app user with a password just to test it.
+- **Dismiss the Authelia passkey-enrolment nudge after sign-in.** The platform turned on
+  passkey upgrade (`webauthn.experimental_enable_passkey_upgrade`), so after the password
+  form Authelia shows a *"Save a passkey on this device"* screen with **Save a passkey** /
+  **Not now** before it redirects back to the app. A helper that waits only for the app
+  element times out there. The screen renders on Authelia *before* the OIDC redirect, so it
+  is app-independent and hits every SSO app the moment the newer platform reaches the store —
+  a suite that was green hours earlier goes red with no app change. After submitting the
+  form, race `getByRole('button', { name: 'Not now' })` against the post-redirect element,
+  click **Not now** when visible, and tolerate its absence so the helper still passes where
+  the nudge is not shown. Mirror [`rocketchat/test/e2e/helpers/auth.ts`](https://github.com/syncloud/rocketchat/blob/master/test/e2e/helpers/auth.ts) `signInSso`.
 - **Select against upstream HTML with resilient selectors** — `getByRole`, `getByText`,
   stable CSS ids/classes the upstream ships, and `.or(...)` fallback chains. Add a
   `data-testid` only if the upstream already emits one.
